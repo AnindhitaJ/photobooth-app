@@ -947,7 +947,7 @@
         }
       }
 
-      if (btn) btn.textContent = failedSlots.length ? '⚠ Sebagian gagal' : '✓ Diterapkan ke semua!';
+      if (btn) btn.textContent = failedSlots.length ? 'Sebagian gagal' : '✓ Diterapkan ke semua!';
       if (failedSlots.length) {
         statusBar.textContent = `Filter gagal pada foto ${failedSlots.join(', ')}; foto asli dipertahankan.`;
       }

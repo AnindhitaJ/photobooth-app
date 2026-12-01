@@ -87,7 +87,7 @@
         </div>
         <div class="local-camera-bottom">
           <button type="button" class="local-camera-retake" onclick="LocalCamera.restart()">↺ Ulang timer</button>
-          <button type="button" class="local-camera-now" onclick="LocalCamera.captureNow()">📸 Ambil sekarang</button>
+          <button type="button" class="local-camera-now" onclick="LocalCamera.captureNow()">Ambil sekarang</button>
         </div>
       </div>
     `;

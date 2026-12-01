@@ -64,7 +64,7 @@
 <div class="wrap">
   <div class="top">
     <div>
-      <div class="brand"><img data-auth-logo src="/logo.png" alt="Lux"><div><h1>📚 Tutorial Lux Photobooth</h1><div class="sub">Pilih panduan sesuai kebutuhan. Tutorial ini dibuat step-by-step, ada tooltip/pop up, dan bisa langsung diarahkan ke halaman terkait.</div></div></div>
+      <div class="brand"><img data-auth-logo src="/logo.png" alt="Lux"><div><h1>Tutorial Lux Photobooth</h1><div class="sub">Pilih panduan sesuai kebutuhan. Tutorial ini dibuat step-by-step, ada tooltip/pop up, dan bisa langsung diarahkan ke halaman terkait.</div></div></div>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a class="btn secondary" href="/admin">← Admin</a>
@@ -98,7 +98,7 @@
         <button class="btn secondary" onclick="restartStep()">↺ Ulang</button>
       </div>
       <div class="right">
-        <button class="btn dark" onclick="openCoach()">💬 Pop up panduan</button>
+        <button class="btn dark" onclick="openCoach()">Pop up panduan</button>
         <button class="btn" onclick="nextStep()">Lanjut →</button>
         <button class="btn secondary" id="goTargetBtn" onclick="goTarget()">Buka halaman terkait</button>
       </div>
@@ -123,12 +123,12 @@ if (!Auth.getSession()) location.href = '/login';
 
 const tutorials = {
   all: {
-    icon:'🚀', title:'Tutorial Semua / End-to-End', desc:'Dari daftar/login, admin, upload template, ambil foto, filter, hasil, galeri, sampai print.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>', title:'Tutorial Semua / End-to-End', desc:'Dari daftar/login, admin, upload template, ambil foto, filter, hasil, galeri, sampai print.',
     target:'/app',
     steps:[
       ['Masuk akun', 'Login atau daftar akun photobooth. Untuk owner baru, isi nama photobooth, email, password, dan nomor WhatsApp aktif.', 'Kalau masih Free, fitur tetap bisa dicoba tapi hasil foto memakai watermark properti Lux.', '/login'],
       ['Kenali Free vs Pro', '<b>Free</b>: bisa pakai app, tapi hasil foto diberi watermark dan beberapa fitur bisnis bisa dibatasi. <b>Pro</b>: watermark hilang, akses event, template manager, analytics, consent, dan fitur owner lebih lengkap.', 'Kalau butuh upgrade, hubungi admin Lux untuk aktivasi PRO.', '/admin'],
-      ['Buka Admin', 'Dari beranda klik tombol <b>⚙️ Admin</b>. Di sidebar ada Profil Photobooth, Ganti Password, Template Manager, Business Analytics, Content Sharing, dan Tutorial.', 'Admin adalah pusat pengaturan owner.', '/admin'],
+      ['Buka Admin', 'Dari beranda klik tombol <b>Admin</b>. Di sidebar ada Profil Photobooth, Ganti Password, Template Manager, Business Analytics, Content Sharing, dan Tutorial.', 'Admin adalah pusat pengaturan owner.', '/admin'],
       ['Upload template', 'Masuk <b>Template Manager</b>, pilih jenis template Photostrip atau Photobox 4R, upload PNG/JPG template, lalu atur slot foto.', 'Gunakan tombol duplicate slot kalau bentuk slot sama.', '/admin#template-manager'],
       ['Mulai foto', 'Kembali ke Beranda, pilih Photostrip atau Photobox 4R, pilih template, lalu masuk kamera.', 'Photostrip biasanya 5×15; Photobox 4R langsung 10×15.', '/app'],
       ['Filter dan hasil', 'Setelah foto selesai, user bisa edit filter per foto, apply ke semua, lalu lihat hasil.', 'Tombol action di filter sudah sticky agar tidak hilang saat scroll.', '/filter'],
@@ -137,10 +137,10 @@ const tutorials = {
     ]
   },
   upload: {
-    icon:'⚙️', title:'Tutorial Upload Template', desc:'Panduan khusus upload template, setting slot, duplicate slot, dan simpan template.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>', title:'Tutorial Upload Template', desc:'Panduan khusus upload template, setting slot, duplicate slot, dan simpan template.',
     target:'/admin#template-manager',
     steps:[
-      ['Buka Template Manager', 'Masuk ke Admin lalu pilih submenu <b>⚙️ Template Manager</b>.', 'Pastikan akun Pro kalau fitur template custom dibatasi.', '/admin#template-manager'],
+      ['Buka Template Manager', 'Masuk ke Admin lalu pilih submenu <b>Template Manager</b>.', 'Pastikan akun Pro kalau fitur template custom dibatasi.', '/admin#template-manager'],
       ['Pilih jenis template', 'Pilih apakah template ini <b>Photostrip</b> atau <b>Photobox 4R</b>. Ini penting supaya galeri, print, dan analytics tidak tercampur.', 'Photobox 4R = 10×15; Photostrip = strip 5×15.', '/admin#template-manager'],
       ['Upload gambar template', 'Upload file template PNG/JPG. Disarankan PNG transparan kalau ingin area foto terlihat rapi.', 'Gunakan ukuran besar agar hasil print tidak pecah.', '/admin#template-manager'],
       ['Atur slot foto', 'Buat slot foto, geser, resize, rotate, dan sesuaikan dengan area kosong di template.', 'Tombol ⧉ bisa duplicate slot supaya ukuran sama.', '/admin#template-manager'],
@@ -148,7 +148,7 @@ const tutorials = {
     ]
   },
   photo: {
-    icon:'📸', title:'Tutorial Ambil Foto', desc:'Panduan buat user akhir dari pilih produk sampai download hasil.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>', title:'Tutorial Ambil Foto', desc:'Panduan buat user akhir dari pilih produk sampai download hasil.',
     target:'/app',
     steps:[
       ['Pilih produk', 'Di beranda pilih <b>Photostrip</b> atau <b>Photobox 4R</b>.', 'Photostrip bisa cetak 1/2 strip. Photobox langsung 4R.', '/app'],
@@ -160,17 +160,17 @@ const tutorials = {
     ]
   },
   event: {
-    icon:'🎉', title:'Tutorial Event', desc:'Cara buat event, pilih welcome screen, pilih template khusus event, dan mulai event.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>', title:'Tutorial Event', desc:'Cara buat event, pilih welcome screen, pilih template khusus event, dan mulai event.',
     target:'/event',
     steps:[
-      ['Buka Event', 'Dari beranda klik <b>🎉 Event</b>.', 'Fitur Event bisa dibatasi untuk akun Pro.', '/event'],
+      ['Buka Event', 'Dari beranda klik <b>Event</b>.', 'Fitur Event bisa dibatasi untuk akun Pro.', '/event'],
       ['Create Event', 'Klik Create Event, isi nama event, upload welcome screen jika perlu, lalu pilih template yang boleh muncul.', 'Welcome screen PNG transparan bisa dipakai sebagai overlay kamera.', '/event'],
       ['Pilih produk event', 'Saat event dimulai, user bisa pilih Photostrip atau Photobox 4R sesuai yang diaktifkan.', 'Event hanya menampilkan template yang sudah dipilih owner.', '/event'],
       ['Mulai sesi event', 'Klik Mulai Event. Alur user mirip beranda biasa, tapi template lebih terkontrol.', 'Cocok untuk wedding, birthday, corporate, dan booth ramai.', '/event']
     ]
   },
   gallery: {
-    icon:'🖼️', title:'Tutorial Galeri & Print', desc:'Cara lihat hasil, filter Photostrip/Photobox, print, dan hapus sesi.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>', title:'Tutorial Galeri & Print', desc:'Cara lihat hasil, filter Photostrip/Photobox, print, dan hapus sesi.',
     target:'/gallery',
     steps:[
       ['Buka Galeri', 'Dari beranda klik <b>Galeri</b>. Masukkan password kalau diminta.', 'Galeri berisi hasil final yang tersimpan.', '/gallery'],
@@ -181,7 +181,7 @@ const tutorials = {
     ]
   },
   analytics: {
-    icon:'📊', title:'Tutorial Analytics & Consent', desc:'Cara aktifkan consent repost, lihat analytics, dan export data.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>', title:'Tutorial Analytics & Consent', desc:'Cara aktifkan consent repost, lihat analytics, dan export data.',
     target:'/content-sharing',
     steps:[
       ['Content Sharing', 'Masuk Admin > Content Sharing. Aktifkan consent kalau owner ingin minta izin repost otomatis.', 'User tetap bisa download walau tidak memberi izin.', '/content-sharing'],
@@ -191,7 +191,7 @@ const tutorials = {
     ]
   },
   firstSetup: {
-    icon:'🧭', title:'Setup Awal Owner Baru', desc:'Panduan awal setelah daftar: profil, WA, logo, template pertama, dan tes hasil.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>', title:'Setup Awal Owner Baru', desc:'Panduan awal setelah daftar: profil, WA, logo, template pertama, dan tes hasil.',
     target:'/admin',
     steps:[
       ['Lengkapi profil', 'Buka Admin > Profil Photobooth. Isi nama photobooth, email, nomor WhatsApp aktif, dan upload logo.', 'Logo akan tampil di header/user flow kalau auth logo aktif.', '/admin'],
@@ -202,7 +202,7 @@ const tutorials = {
     ]
   },
   photostrip: {
-    icon:'🎞️', title:'Tutorial Photostrip', desc:'Fokus alur photostrip 5×15, cetak 1 strip, cetak 2 strip, dan galeri.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 9h4"/><path d="M3 15h4"/><path d="M17 9h4"/><path d="M17 15h4"/></svg>', title:'Tutorial Photostrip', desc:'Fokus alur photostrip 5×15, cetak 1 strip, cetak 2 strip, dan galeri.',
     target:'/app',
     steps:[
       ['Pilih Photostrip', 'Dari Beranda klik Photostrip.', 'Photostrip cocok untuk booth klasik 5×15.', '/app'],
@@ -214,7 +214,7 @@ const tutorials = {
     ]
   },
   photobox: {
-    icon:'🖼️', title:'Tutorial Photobox 4R', desc:'Fokus alur Photobox ukuran 10×15 / 4R dan cara print tanpa pilih 2 strip.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>', title:'Tutorial Photobox 4R', desc:'Fokus alur Photobox ukuran 10×15 / 4R dan cara print tanpa pilih 2 strip.',
     target:'/app',
     steps:[
       ['Pilih Photobox 4R', 'Dari Beranda klik Photobox 4R.', 'Photobox langsung hasil 10×15, bukan strip 5×15.', '/app'],
@@ -225,7 +225,7 @@ const tutorials = {
     ]
   },
   cameraTroubleshoot: {
-    icon:'🎥', title:'Troubleshooting Kamera', desc:'Kalau kamera tidak muncul, blur, salah kamera, atau permission ditolak.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>', title:'Troubleshooting Kamera', desc:'Kalau kamera tidak muncul, blur, salah kamera, atau permission ditolak.',
     target:'/camera',
     steps:[
       ['Izinkan permission', 'Saat browser/app meminta izin kamera, pilih Allow/Izinkan.', 'Kalau terlanjur blokir, reset permission dari setting browser.', '/camera'],
@@ -236,7 +236,7 @@ const tutorials = {
     ]
   },
   printTroubleshoot: {
-    icon:'🖨️', title:'Troubleshooting Print', desc:'Panduan ukuran 10×15, 4R, margin, scale, dan hasil kepotong.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>', title:'Troubleshooting Print', desc:'Panduan ukuran 10×15, 4R, margin, scale, dan hasil kepotong.',
     target:'/result',
     steps:[
       ['Pilih mode print', 'Photostrip punya Cetak 1 Strip dan Cetak 2 Strip. Photobox punya Cetak 4R.', 'Jangan pakai Cetak 2 Strip untuk Photobox.', '/result'],
@@ -247,7 +247,7 @@ const tutorials = {
     ]
   },
   freePro: {
-    icon:'⭐', title:'Free vs Pro', desc:'Penjelasan fitur Free/Pro untuk owner dan apa yang dibatasi.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>', title:'Free vs Pro', desc:'Penjelasan fitur Free/Pro untuk owner dan apa yang dibatasi.',
     target:'/admin',
     steps:[
       ['Free', 'Free bisa dipakai mencoba alur utama photobooth, tapi hasil foto memakai watermark properti Lux dan beberapa fitur bisnis bisa dibatasi.', 'Cocok untuk testing awal.', '/admin'],
@@ -258,7 +258,7 @@ const tutorials = {
     ]
   },
   consentCustomer: {
-    icon:'🤍', title:'Tutorial Consent Pelanggan', desc:'Apa yang pelanggan lihat dan bagaimana data consent masuk dashboard.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>', title:'Tutorial Consent Pelanggan', desc:'Apa yang pelanggan lihat dan bagaimana data consent masuk dashboard.',
     target:'/content-sharing',
     steps:[
       ['Aktifkan consent', 'Owner aktifkan Content Sharing dari admin.', 'Kalau nonaktif, pelanggan langsung download tanpa popup.', '/content-sharing'],
@@ -269,7 +269,7 @@ const tutorials = {
     ]
   },
   qrDownload: {
-    icon:'📱', title:'Tutorial QR & Download Page', desc:'Cara QR membawa final foto, foto satuan, GIF, dan consent.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>', title:'Tutorial QR & Download Page', desc:'Cara QR membawa final foto, foto satuan, GIF, dan consent.',
     target:'/download',
     steps:[
       ['Scan QR', 'Di halaman hasil klik Scan QR, lalu user scan dari HP.', 'QR membuka halaman download publik.', '/result'],
@@ -280,7 +280,7 @@ const tutorials = {
     ]
   },
   maintenance: {
-    icon:'🧹', title:'Tutorial Maintenance Data', desc:'Cleanup galeri, restore metadata, dan hal yang dicek kalau data kosong.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>', title:'Tutorial Maintenance Data', desc:'Cleanup galeri, restore metadata, dan hal yang dicek kalau data kosong.',
     target:'/gallery',
     steps:[
       ['Cleanup 14 hari', 'Galeri bisa dibersihkan otomatis setiap 14 hari lewat Supabase cron.', 'Cleanup bisa hapus metadata dan/atau storage sesuai query yang dipasang.', '/gallery'],
@@ -291,7 +291,7 @@ const tutorials = {
     ]
   },
   dbSetup: {
-    icon:'🗄️', title:'Tutorial Setup Supabase', desc:'Panduan tabel/kolom penting agar fitur owner berjalan.',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>', title:'Tutorial Setup Supabase', desc:'Panduan tabel/kolom penting agar fitur owner berjalan.',
     target:'/admin',
     steps:[
       ['Profiles', 'profiles menyimpan booth_name, email, logo, membership, dan whatsapp_number.', 'WA perlu trigger signup agar tidak null.', '/admin'],

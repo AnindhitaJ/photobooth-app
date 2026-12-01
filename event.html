@@ -71,17 +71,17 @@
 <div class="wrap">
   <div class="top">
     <div>
-      <h1>🎉 Event Photobooth</h1>
+      <h1>Event Photobooth</h1>
       <div class="sub">Buat event, pilih template yang boleh tampil, lalu jalankan mode event.</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn secondary" onclick="location.href='/app'">← Home</button>
-      <button class="btn secondary" onclick="location.href='/admin'">⚙️ Template</button>
+      <button class="btn secondary" onclick="location.href='/admin'">Template</button>
     </div>
   </div>
 
   <div id="accessBlock" class="pro-block" style="display:none">
-    <div class="icon">🔒</div>
+    <div class="icon"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
     <h2>Anda tidak memiliki akses ke Event ini</h2>
     <p class="sub" style="margin:8px 0 16px">Ganti jadi PRO dengan hubungi admin.</p>
     <button class="btn" onclick="location.href='/app'">Kembali</button>
@@ -126,7 +126,7 @@
         <div class="template-list" id="templateList"></div>
       </div>
 
-      <button class="btn" id="btnSaveEvent" onclick="saveEvent()">💾 Simpan Event</button>
+      <button class="btn" id="btnSaveEvent" onclick="saveEvent()">Simpan Event</button>
       <button class="btn secondary" id="btnCancelEdit" onclick="resetForm()" style="display:none;margin-left:8px">Batal Edit</button>
     </div>
 
@@ -346,7 +346,7 @@
 
     const btn = document.getElementById('btnSaveEvent');
     btn.disabled = true;
-    btn.textContent = '⏫ Menyimpan...';
+    btn.textContent = 'Menyimpan...';
 
     try {
       const id = document.getElementById('eventId').value || '';
@@ -386,7 +386,7 @@
       toast('Gagal simpan event: ' + (e.message || e), true);
     } finally {
       btn.disabled = false;
-      btn.textContent = '💾 Simpan Event';
+      btn.textContent = 'Simpan Event';
     }
   }
 

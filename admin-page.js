@@ -955,7 +955,7 @@
 
     const btn = document.getElementById('btnSave');
     btn.disabled = true;
-    btn.textContent = '⏫ Mengupload ke R2...';
+    btn.textContent = 'Mengupload ke R2...';
 
     try {
       // Upload langsung dari browser ke R2, lalu simpan URL publiknya
@@ -1031,11 +1031,11 @@
       console.error(e);
       // Kalau error, tombol tetap tampil supaya user bisa retry
       btn.disabled = false;
-      btn.textContent = '💾 Simpan Template';
+      btn.textContent = 'Simpan Template';
       return;
     }
     btn.disabled = false;
-    btn.textContent = '💾 Simpan Template';
+    btn.textContent = 'Simpan Template';
   }
 
   function customTemplateThumbURL(src) {

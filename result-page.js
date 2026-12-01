@@ -2237,7 +2237,7 @@ async function uploadToSupabase(blob, filename, options = {}) {
         await navigator.share({
           files: [file],
           title: title || 'LUX Photobooth',
-          text: options.text || 'Hasil foto dari LUX Photobooth ✨'
+          text: options.text || 'Hasil foto dari LUX Photobooth'
         });
         return 'shared';
       } catch (e) {
@@ -2603,7 +2603,7 @@ async function uploadToSupabase(blob, filename, options = {}) {
 
   async function shareStripBlob(blob, filename, label) {
     const mode = await shareOrDownloadBlob(blob, filename, `LUX Photobooth - ${label}`, {
-      text: `${label} dari LUX Photobooth ✨`,
+      text: `${label} dari LUX Photobooth`,
       suppressCancel: true
     });
 

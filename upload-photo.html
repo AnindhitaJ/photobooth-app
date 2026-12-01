@@ -78,8 +78,8 @@
     <div class="slots" id="slots"></div>
 
     <div class="sources">
-      <button class="src" onclick="pilihDariPerangkat()"><span>📱</span>Dari Perangkat<small>galeri HP / file komputer</small></button>
-      <button class="src" onclick="bukaGaleriApp()"><span>🖼️</span>Galeri Aplikasi<small>foto sesi sebelumnya</small></button>
+      <button class="src" onclick="pilihDariPerangkat()"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span>Dari Perangkat<small>galeri HP / file komputer</small></button>
+      <button class="src" onclick="bukaGaleriApp()"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>Galeri Aplikasi<small>foto sesi sebelumnya</small></button>
     </div>
     <div class="hint">Foto mengisi slot kosong secara berurutan. Tap slot untuk mengganti foto, ✕ untuk menghapus.<br>Foto dipotong otomatis di tengah sesuai bentuk slot, sama seperti hasil kamera.</div>
   </div>
@@ -90,7 +90,7 @@
 
   <div class="overlay" id="galOverlay" onclick="if(event.target===this)tutupGaleri()">
     <div class="sheet">
-      <div class="sheet-head"><h3>🖼️ Galeri Aplikasi</h3><button class="sheet-close" onclick="tutupGaleri()">✕</button></div>
+      <div class="sheet-head"><h3>Galeri Aplikasi</h3><button class="sheet-close" onclick="tutupGaleri()">✕</button></div>
       <div class="sheet-body" id="galBody"></div>
       <div class="sheet-foot" id="galFoot" style="display:none"><button class="btn-go" id="btnPakai" onclick="pakaiFotoGaleri()" disabled>Pakai foto</button></div>
     </div>
@@ -260,7 +260,7 @@
     document.getElementById('galFoot').style.display = 'none';
     document.getElementById('galBody').innerHTML = `
       <div class="lock">
-        <p>🔒 Masukkan password login untuk membuka galeri aplikasi.</p>
+        <p>Masukkan password login untuk membuka galeri aplikasi.</p>
         <input type="password" id="galPw" placeholder="Password" autocomplete="current-password">
         <div class="err" id="galErr"></div>
         <button class="btn-go" onclick="verifikasiGaleri()">Buka Galeri</button>
@@ -277,7 +277,7 @@
     const email = session?.user?.email || localStorage.getItem('sb_user_email') || '';
     const uid = session?.user?.id;
     if (!uid || !email) { window.location.replace('/login'); return; }
-    if (!pw) { err.textContent = '❌ Masukkan password login.'; err.style.display = 'block'; return; }
+    if (!pw) { err.textContent = 'Masukkan password login.'; err.style.display = 'block'; return; }
     try {
       const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
         method: 'POST',
@@ -291,7 +291,7 @@
       galUnlocked = true;
       await tampilkanGaleri();
     } catch (e) {
-      err.textContent = '❌ ' + (e?.message || 'Gagal verifikasi'); err.style.display = 'block';
+      err.textContent = (e?.message || 'Gagal verifikasi'); err.style.display = 'block';
     }
   }
 
@@ -371,7 +371,7 @@
       document.getElementById('galFoot').style.display = 'block';
       updatePakai();
     } catch (e) {
-      body.innerHTML = `<div class="empty">⚠️ ${e.message}<br><br><button class="btn-go" style="width:auto;padding:10px 24px;font-size:13px" onclick="tampilkanGaleri()">Coba Lagi</button></div>`;
+      body.innerHTML = `<div class="empty">${e.message}<br><br><button class="btn-go" style="width:auto;padding:10px 24px;font-size:13px" onclick="tampilkanGaleri()">Coba Lagi</button></div>`;
     }
   }
 

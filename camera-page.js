@@ -327,7 +327,7 @@
     if (!allDone) {
       const next = photos.findIndex(p => p === null);
       document.getElementById('titleText').textContent = isGanciMode ? 'Foto Ganci' : 'Foto ' + (next+1) + '/' + slotCount;
-      btnAmbil.textContent = isGanciMode ? '📷 Ambil Foto' : '📷 Ambil';
+      btnAmbil.innerHTML = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> ${isGanciMode ? 'Ambil Foto' : 'Ambil'}`;
       btnAmbil.style.display = '';
       btnLanjut.style.display = 'none';
       document.getElementById('btnSkip').style.visibility = 'hidden';
@@ -763,7 +763,7 @@
     // melalui blok lanjutan di ambilFoto().
     btnAmbil.style.display = '';
     btnAmbil.disabled = true;
-    btnAmbil.textContent = mode === 'auto' ? '📷 Mulai Foto' : '📷 Ambil';
+    btnAmbil.innerHTML = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> ${mode === 'auto' ? 'Mulai Foto' : 'Ambil'}`;
     statusMsg.textContent = mode === 'auto'
       ? 'Klik Mulai Foto untuk foto pertama. Foto berikutnya akan otomatis.'
       : 'Klik Ambil saat sudah siap.';
@@ -885,9 +885,11 @@
     const filterBtn = document.getElementById('btnEditFilter');
     const directBtn = document.getElementById('btnDirectResult');
 
-    if (backBtn) backBtn.textContent = isGanciMode ? '↺ Retake' : '↺ Retake Foto';
+    if (backBtn) backBtn.innerHTML = `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> ${isGanciMode ? 'Retake' : 'Retake Foto'}`;
     if (filterBtn) {
-      filterBtn.textContent = isGanciMode ? 'Lanjut ke Filter →' : '✨ Edit Filter';
+      filterBtn.innerHTML = isGanciMode
+        ? 'Lanjut ke Filter <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+        : '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg> Edit Filter';
     }
 
     // Jalur langsung ke result hanya untuk Photostrip/Photobox.
@@ -898,7 +900,7 @@
     if (isVintageMode) {
       // Vintage: tidak ada Edit Filter, langsung ke hasil.
       if (filterBtn) filterBtn.style.display = 'none';
-      if (directBtn) directBtn.textContent = '✅ Lanjut ke Hasil';
+      if (directBtn) directBtn.innerHTML = '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Lanjut ke Hasil';
     }
     const big   = document.getElementById('previewBig');
     const thumbs = document.getElementById('previewThumbs');

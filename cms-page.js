@@ -120,7 +120,7 @@
       renderStats();
       renderTable(allUsers);
     } catch(e) {
-      document.getElementById('tableWrap').innerHTML = `<div class="empty">❌ Gagal memuat data: ${e.message}</div>`;
+      document.getElementById('tableWrap').innerHTML = `<div class="empty">Gagal memuat data: ${e.message}</div>`;
     }
   }
 
@@ -151,12 +151,13 @@
       document.getElementById('tableWrap').innerHTML = '<div class="empty">Belum ada akun terdaftar</div>';
       return;
     }
+    const cmsIco = (d, s = 14) => `<svg class="ico" style="width:${s}px;height:${s}px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     const rows = users.map(u => {
       const status = getPlanStatus(u);
       const badgeMap = {
-        pro:      '<span class="badge badge-pro">⭐ PRO</span>',
-        free:     '<span class="badge badge-free">🆓 Free</span>',
-        inactive: '<span class="badge badge-inactive">⛔ Nonaktif</span>',
+        pro:      `<span class="badge badge-pro">${cmsIco('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>', 13)} PRO</span>`,
+        free:     `<span class="badge badge-free">${cmsIco('<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>', 13)} Free</span>`,
+        inactive: `<span class="badge badge-inactive">${cmsIco('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>', 13)} Nonaktif</span>`,
       };
       const badge = badgeMap[status] || badgeMap.free;
 
@@ -164,26 +165,26 @@
       const endInfo = status === 'pro' ? (u.pro_ends_at ? `s/d ${endDate}` : 'PRO aktif') : '—';
 
       const activeBtn = u.is_active
-        ? `<button class="btn-sm btn-deactivate" onclick="toggleActive('${u.id}', false)">⛔ Nonaktifkan</button>`
-        : `<button class="btn-sm btn-activate" onclick="toggleActive('${u.id}', true)">✅ Aktifkan</button>`;
+        ? `<button class="btn-sm btn-deactivate" onclick="toggleActive('${u.id}', false)">${cmsIco('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>')} Nonaktifkan</button>`
+        : `<button class="btn-sm btn-activate" onclick="toggleActive('${u.id}', true)">${cmsIco('<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>')} Aktifkan</button>`;
 
       const safeEmail = (u.email || '').replace(/'/g, '&#39;');
       const proBtn = status !== 'pro'
-        ? `<button class="btn-sm btn-pro" onclick="openProModal('${u.id}','${safeEmail}')">⭐ Aktifkan PRO</button>`
-        : `<button class="btn-sm btn-pro" onclick="openProModal('${u.id}','${safeEmail}')">⏳ Perpanjang PRO</button><button class="btn-sm btn-free" onclick="setFree('${u.id}')">🆓 Jadikan Free</button>`;
+        ? `<button class="btn-sm btn-pro" onclick="openProModal('${u.id}','${safeEmail}')">${cmsIco('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>')} Aktifkan PRO</button>`
+        : `<button class="btn-sm btn-pro" onclick="openProModal('${u.id}','${safeEmail}')">${cmsIco('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>')} Perpanjang PRO</button><button class="btn-sm btn-free" onclick="setFree('${u.id}')">Jadikan Free</button>`;
 
-      const passBtn = `<button class="btn-sm btn-password" onclick="openPasswordModal('${u.id}','${(u.email||'').replace(/'/g, '&#39;')}')">🔑 Ganti Password</button>`;
-      const permissionBtn = `<button class="btn-sm btn-permission" onclick="openPermissionModal('${u.id}','${safeEmail}')">🔐 Permission</button>`;
+      const passBtn = `<button class="btn-sm btn-password" onclick="openPasswordModal('${u.id}','${(u.email||'').replace(/'/g, '&#39;')}')">${cmsIco('<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/>')} Ganti Password</button>`;
+      const permissionBtn = `<button class="btn-sm btn-permission" onclick="openPermissionModal('${u.id}','${safeEmail}')">${cmsIco('<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>')} Permission</button>`;
       const permissionInfo = formatPermissionSummary(u.permissions);
       const waBtn = u.whatsapp_number
-        ? `<button class="btn-sm btn-free" onclick="copyWhatsapp('${String(u.whatsapp_number || '').replace(/'/g, '&#39;')}')">📱 Copy WA</button>`
+        ? `<button class="btn-sm btn-free" onclick="copyWhatsapp('${String(u.whatsapp_number || '').replace(/'/g, '&#39;')}')">${cmsIco('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>')} Copy WA</button>`
         : '';
 
       return `<tr>
         <td data-label="Akun">
-          <div style="font-weight:700">${u.booth_name || '—'}</div>
-          <div style="font-size:11px;color:var(--text2)">${u.email || '—'}</div>
-          <div style="font-size:11px;color:var(--text2);margin-top:3px">📱 ${u.whatsapp_number || 'Belum ada nomor WA'}</div>
+          <div style="font-weight:800">${u.booth_name || '—'}</div>
+          <div style="font-size:11.5px;color:var(--text2)">${u.email || '—'}</div>
+          <div style="font-size:11.5px;color:var(--text2);margin-top:3px;display:inline-flex;align-items:center;gap:4px;">${cmsIco('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>', 12)} ${u.whatsapp_number || 'Belum ada nomor WA'}</div>
         </td>
         <td data-label="Status">${badge}</td>
         <td data-label="Berlaku" style="font-size:12px;color:var(--text2)">${endInfo}</td>
@@ -216,8 +217,8 @@
 
   function formatPermissionSummary(value) {
     const permissions = normalizePermissions(value);
-    if (permissions.includes('all')) return '✅ Semua fitur';
-    return `🔐 ${permissions.length} fitur aktif`;
+    if (permissions.includes('all')) return 'Semua fitur';
+    return `${permissions.length} fitur aktif`;
   }
 
   function openPermissionModal(userId, email) {
@@ -279,9 +280,9 @@
       if (idx !== -1) allUsers[idx] = { ...allUsers[idx], permissions: data.permissions || permissions };
       renderTable(allUsers);
       closePermissionModal();
-      showToast('✅ Permission berhasil diperbarui', 'success');
+      showToast('Permission berhasil diperbarui', 'success');
     } catch (error) {
-      showToast('❌ Gagal menyimpan permission: ' + error.message, 'error');
+      showToast('Gagal menyimpan permission: ' + error.message, 'error');
     } finally {
       btn.disabled = false;
       btn.textContent = 'Simpan Permission';
@@ -384,11 +385,11 @@
       if (idx !== -1) allUsers[idx] = { ...allUsers[idx], is_active: active };
       renderStats();
       renderTable(allUsers);
-      showToast(active ? '✅ Akun diaktifkan' : '⛔ Akun dinonaktifkan', 'success');
+      showToast(active ? 'Akun diaktifkan' : 'Akun dinonaktifkan', 'success');
       setTimeout(loadUsers, 600);
     } catch(e) {
       console.error('toggleActive error:', e);
-      showToast('❌ Gagal update status: ' + e.message, 'error');
+      showToast('Gagal update status: ' + e.message, 'error');
     }
   }
 
@@ -404,11 +405,11 @@
       if (idx !== -1) allUsers[idx] = { ...allUsers[idx], plan: 'free', pro_ends_at: null };
       renderStats();
       renderTable(allUsers);
-      showToast('🆓 Akun dijadikan Free', 'success');
+      showToast('Akun dijadikan Free', 'success');
       setTimeout(loadUsers, 600);
     } catch(e) {
       console.error('setFree error:', e);
-      showToast('❌ Gagal jadikan Free: ' + e.message, 'error');
+      showToast('Gagal jadikan Free: ' + e.message, 'error');
     }
   }
 
@@ -431,7 +432,7 @@
     const password = document.getElementById('newPasswordInput').value.trim();
     if (!selectedPasswordUserId) return;
     if (password.length < 6) {
-      showToast('❌ Password minimal 6 karakter', 'error');
+      showToast('Password minimal 6 karakter', 'error');
       return;
     }
 
@@ -459,11 +460,11 @@
         throw new Error(data.error || `HTTP ${res.status}`);
       }
 
-      showToast(data.message || '✅ Password berhasil diganti dan terverifikasi', 'success');
+      showToast(data.message || 'Password berhasil diganti dan terverifikasi', 'success');
       closePasswordModal();
     } catch(e) {
       console.error(e);
-      showToast('❌ Gagal ganti password: ' + e.message, 'error');
+      showToast('Gagal ganti password: ' + e.message, 'error');
     } finally {
       btn.disabled = false;
       btn.textContent = 'Simpan Password';
@@ -482,11 +483,11 @@
     const sub = document.getElementById('proModalSub');
     const btn = document.getElementById('btnConfirmPro');
 
-    if (title) title.textContent = isExtend ? '⏳ Perpanjang PRO' : '⭐ Aktifkan PRO';
+    if (title) title.textContent = isExtend ? 'Perpanjang PRO' : 'Aktifkan PRO';
     if (sub) sub.innerHTML = isExtend
       ? `Pilih durasi perpanjangan PRO untuk <span class="modal-user" id="modalUserEmail">${email || user.email || userId}</span>`
       : `Pilih durasi PRO untuk <span class="modal-user" id="modalUserEmail">${email || user.email || userId}</span>`;
-    if (btn) btn.textContent = isExtend ? '⏳ Perpanjang PRO' : '⭐ Aktifkan PRO';
+    if (btn) btn.textContent = isExtend ? 'Perpanjang PRO' : 'Aktifkan PRO';
 
     document.querySelector('input[value="1week"]').checked = true;
     document.querySelectorAll('.duration-opt').forEach(el => el.classList.remove('selected'));
@@ -639,7 +640,7 @@
     const text = document.getElementById('proReceiptText').value || '';
     try {
       await navigator.clipboard.writeText(text);
-      showToast('📋 Bukti disalin', 'success');
+      showToast('Bukti disalin', 'success');
     } catch(e) {
       document.getElementById('proReceiptText').select();
       showToast('Silakan copy manual dari textarea', 'error');
@@ -774,7 +775,7 @@
 
   function downloadProReceipt() {
     if (!currentProReceipt) {
-      showToast('❌ Data bukti belum tersedia', 'error');
+      showToast('Data bukti belum tersedia', 'error');
       return;
     }
 
@@ -799,7 +800,7 @@
     if (val === '3month') proEnd = new Date(now.getTime() + 90*24*60*60*1000);
     if (val === 'custom') {
       const d = document.getElementById('customDate').value;
-      if (!d) { showToast('❌ Pilih tanggal custom', 'error'); return; }
+      if (!d) { showToast('Pilih tanggal custom', 'error'); return; }
       proEnd = new Date(d + 'T23:59:59');
     }
 
@@ -814,7 +815,7 @@
       : (userBefore.is_active === false ? 'Nonaktif / Free' : 'Free');
 
     btn.disabled = true;
-    btn.textContent = wasPro ? '⏳ Memperpanjang...' : '⏳ Mengaktifkan...';
+    btn.textContent = wasPro ? 'Memperpanjang...' : 'Mengaktifkan...';
 
     try {
       const session = Auth.getSession();
@@ -880,15 +881,15 @@
       renderTable(allUsers);
       closeProModal();
       showProReceiptModal(receipt);
-      showToast(wasPro ? '✅ Perpanjangan PRO berhasil' : '✅ Aktivasi PRO berhasil', 'success');
+      showToast(wasPro ? 'Perpanjangan PRO berhasil' : 'Aktivasi PRO berhasil', 'success');
       setTimeout(loadUsers, 800);
     } catch(e) {
       console.error('confirmActivatePro error:', e);
-      showToast('❌ Gagal aktifkan/perpanjang PRO: ' + e.message, 'error');
+      showToast('Gagal aktifkan/perpanjang PRO: ' + e.message, 'error');
     } finally {
       btn.disabled = false;
       const userNow = allUsers.find(u => u.id === selectedUserId) || {};
-      btn.textContent = getPlanStatus(userNow) === 'pro' ? '⏳ Perpanjang PRO' : '⭐ Aktifkan PRO';
+      btn.textContent = getPlanStatus(userNow) === 'pro' ? 'Perpanjang PRO' : 'Aktifkan PRO';
     }
   }
 

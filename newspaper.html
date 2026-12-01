@@ -15,63 +15,156 @@
   <title>Newspaper Cover - Photobooth</title>
   <style>
     :root {
-      --pink:#D84B7E; --yellow:#E5B842; --navy:#1D3557;
-      --bg:#FFF8FC; --card:#fff; --border:#f5c6da;
-      --text:#1D3557; --text2:#6b7fa3;
+      --orange: #D84B7E; --pink: #D84B7E; --yellow: #E5B842;
+      --purple: #1D3557; --navy: #1D3557;
+      --bg: #FFF8FC; --soft: #FFF0F6; --card: #ffffff; --border: #f5c6da; --border2: #fad0e4;
+      --text: #1D3557; --text2: #6b7fa3;
     }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { min-height:100vh; font-family:'Segoe UI', system-ui, sans-serif; background:var(--bg); color:var(--text); padding-bottom:40px; }
-    body::before { content:''; position:fixed; inset:0; z-index:-1; background-image:radial-gradient(circle, rgba(216,75,126,.07) 1px, transparent 1px); background-size:28px 28px; }
-    .header { position:sticky; top:0; z-index:50; background:white; border-bottom:2px solid var(--border); padding:14px 18px; display:flex; align-items:center; gap:12px; box-shadow:0 2px 14px rgba(216,75,126,.1); }
-    .btn-back { width:40px; height:40px; border-radius:999px; border:2px solid var(--border); background:#fff8fc; display:flex; align-items:center; justify-content:center; text-decoration:none; color:var(--text); font-size:20px; font-weight:950; }
-    .header-main { flex:1; }
-    .header-title { font-size:18px; font-weight:950; letter-spacing:-.5px; background:linear-gradient(135deg,var(--pink),var(--yellow)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .header-sub { font-size:12px; color:var(--text2); font-weight:750; margin-top:1px; }
-    .wrap { max-width:1320px; margin:0 auto; padding:20px 16px; display:grid; grid-template-columns:430px 1fr; gap:20px; }
-    .wrap { align-items:start; } /* tanpa ini item grid ditarik setinggi baris, sehingga sticky tidak bekerja */
-    @media(max-width:900px){
-      /* Mobile: preview menempel di bawah header, panel edit di-scroll di bawahnya */
-      .wrap { display:flex; flex-direction:column; gap:12px; padding-top:0; }
-      .wrap .preview-card { position:sticky!important; top:70px; z-index:40; order:-1; background:var(--bg); padding:8px 0 6px; margin:0 -16px; padding-left:16px; padding-right:16px; box-shadow:0 8px 14px -10px rgba(29,53,87,.35); }
-      .preview-card > .card { padding:8px; border-radius:16px; }
-      .preview-card .card-title, .preview-card .preview-meta { display:none; }
-      .preview-card .canvas-shell { min-height:0; padding:6px; border-radius:12px; }
-      .preview-card #coverCanvas { width:auto; max-width:100%; height:min(40vh, 93vw); }
-      .action-bar-mobile{position:sticky;bottom:8px;z-index:20;}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    .ico { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex: 0 0 auto; }
+    .ico-sm { width: 15px; height: 15px; }
+    .inline-ico { display: inline-flex; align-items: center; gap: 7px; }
+    body {
+      min-height: 100vh; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); padding-bottom: 40px;
     }
-    .card { background:white; border:2px solid var(--border); border-radius:22px; padding:18px; box-shadow:0 4px 22px rgba(216,75,126,.07); }
-    .card + .card { margin-top:15px; }
-    .lang-toggle { display:flex; gap:8px; flex-wrap:wrap; }
-    .card-title { font-size:13px; color:var(--text2); font-weight:950; letter-spacing:1.7px; text-transform:uppercase; display:flex; align-items:center; gap:8px; margin-bottom:14px; }
-    .card-title::after { content:''; height:2px; flex:1; background:linear-gradient(90deg,var(--border),transparent); }
-    .theme-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
-    .theme-btn { border:2px solid var(--border); background:white; border-radius:15px; padding:10px; cursor:pointer; text-align:left; transition:.18s; min-height:68px; }
-    .theme-btn.active { border-color:var(--pink); box-shadow:0 0 0 3px rgba(216,75,126,.12); }
-    .theme-name { font-size:12px; font-weight:950; color:var(--text); line-height:1.2; }
-    .swatch { width:42px; height:42px; border-radius:14px; margin-bottom:8px; border:2px solid rgba(255,255,255,.85); background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.10); display:grid; place-items:center; font-size:22px; }
-    .filter-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
-    .pill { border:2px solid var(--border); background:white; color:var(--text2); border-radius:999px; padding:9px 10px; font-size:12px; font-weight:900; cursor:pointer; transition:.18s; }
-    .pill.active { border-color:var(--pink); background:#fff0f6; color:var(--pink); box-shadow:0 0 0 3px rgba(216,75,126,.10); }
-    label { display:block; font-size:12px; font-weight:900; color:var(--text); margin-bottom:7px; }
-    .field { margin-bottom:12px; }
-    input, textarea { width:100%; border:2px solid var(--border); border-radius:14px; padding:10px 12px; font-size:14px; font-weight:700; color:var(--text); background:white; outline:none; font-family:inherit; transition:.18s; }
-    textarea { min-height:70px; resize:vertical; }
-    input:focus, textarea:focus { border-color:var(--pink); box-shadow:0 0 0 3px rgba(216,75,126,.10); }
-    .photo-controls { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
-    .btn-primary, .btn-outline { border-radius:999px; padding:12px 14px; font-size:14px; font-weight:950; cursor:pointer; width:100%; }
-    .btn-primary { border:0; background:linear-gradient(135deg,var(--pink),var(--yellow)); color:white; box-shadow:0 8px 24px rgba(216,75,126,.28); }
-    .btn-outline { border:2px solid var(--border); background:white; color:var(--text); }
-    .mini-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:9px; }
-    .mini-row button { border:2px solid var(--border); border-radius:999px; padding:8px; background:white; font-size:12px; font-weight:900; color:var(--text2); cursor:pointer; }
-    .preview-card { position:sticky; top:84px; }
-    .canvas-shell { background:#f1f5f9; border:2px solid var(--border); border-radius:22px; padding:18px; display:flex; align-items:center; justify-content:center; min-height:650px; background-image:repeating-conic-gradient(#f7f7f7 0% 25%,#eeeeee 0% 50%); background-size:22px 22px; }
-    #coverCanvas { width:100%; max-width:460px; aspect-ratio:2/3; border-radius:8px; box-shadow:0 18px 45px rgba(29,53,87,.18); background:white; }
-    .preview-meta { margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
-    .chip { border:2px solid var(--border); border-radius:999px; padding:6px 10px; background:white; color:var(--text2); font-size:12px; font-weight:850; }
-    .chip span { color:var(--pink); }
-    .final-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
-    .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(120px); background:var(--navy); color:white; border-radius:999px; padding:12px 18px; font-size:13px; font-weight:900; box-shadow:0 12px 32px rgba(0,0,0,.2); transition:.25s; z-index:1200; }
-    .toast.show { transform:translateX(-50%) translateY(0); } to{transform:scale(1.18)} }
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: -1;
+      background-image: radial-gradient(circle, rgba(216,75,126,.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Sticky Topbar (DESIGN_GUIDE.md) */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border); padding: 10px 20px;
+    }
+    .header-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .btn-back {
+      background: #fff; border: 1.5px solid var(--border2); border-radius: 12px;
+      padding: 7px 14px; text-decoration: none; color: var(--text);
+      font-size: 13px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-back:hover { border-color: var(--pink); color: var(--pink); background: var(--soft); }
+    .header-main { min-width: 0; }
+    .header-title {
+      font-size: 18px; font-weight: 900; letter-spacing: -0.4px; color: var(--text);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .header-sub { font-size: 12px; color: var(--text2); font-weight: 600; margin-top: 1px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 11px; object-fit: cover; flex-shrink: 0;
+      border: 1.5px solid var(--border); box-shadow: 0 3px 10px rgba(216,75,126,.18);
+    }
+
+    .wrap {
+      max-width: 1240px; margin: 0 auto; padding: 18px 20px;
+      display: grid; grid-template-columns: 430px 1fr; gap: 18px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
+      padding: 18px; box-shadow: 0 4px 18px rgba(29,53,87,.05);
+    }
+    .card + .card { margin-top: 16px; }
+    .lang-toggle { display: flex; gap: 8px; flex-wrap: wrap; }
+    .card-title {
+      font-size: 11.5px; color: var(--text2); font-weight: 800; letter-spacing: 0.9px;
+      text-transform: uppercase; display: flex; align-items: center; gap: 7px; margin-bottom: 14px;
+    }
+    .card-title::after { content: ''; height: 1px; flex: 1; background: linear-gradient(90deg, var(--border), transparent); }
+
+    .theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .theme-btn {
+      border: 1.5px solid var(--border); background: var(--bg); border-radius: 14px; padding: 10px 12px;
+      cursor: pointer; text-align: left; font-family: inherit; transition: .15s; min-height: 58px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .theme-btn:hover { border-color: var(--pink); background: #fff; }
+    .theme-btn.active { border-color: var(--pink); background: var(--soft); box-shadow: 0 0 0 3px rgba(216,75,126,.10); }
+    .theme-name { font-size: 12.5px; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .swatch {
+      width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+      border: 1.5px solid rgba(29,53,87,.16); background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,.08);
+    }
+
+    .filter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pill {
+      border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+      border-radius: 12px; padding: 9px 12px; font-size: 12.5px; font-weight: 800; font-family: inherit;
+      cursor: pointer; transition: .15s;
+    }
+    .pill:hover { border-color: var(--pink); color: var(--pink); background: #fff; }
+    .pill.active { border-color: var(--pink); background: var(--soft); color: var(--pink); box-shadow: 0 0 0 3px rgba(216,75,126,.10); }
+
+    .layout-hint { font-size: 12px; color: var(--text2); font-weight: 600; margin-top: 10px; line-height: 1.45; }
+    .layout-slot-info { font-size: 12px; color: var(--pink); font-weight: 800; margin-top: 8px; }
+
+    label { display: block; font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .field { margin-bottom: 12px; }
+    input, textarea {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      font-size: 13.5px; font-weight: 600; color: var(--text); background: var(--bg);
+      outline: none; font-family: inherit; transition: .15s;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    input:focus, textarea:focus { border-color: var(--pink); background: #fff; box-shadow: 0 0 0 3px rgba(216,75,126,.08); }
+
+    .photo-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .btn-primary, .btn-outline {
+      border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 800; font-family: inherit;
+      cursor: pointer; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: transform .15s, box-shadow .15s, border-color .15s, color .15s, background .15s;
+    }
+    .btn-primary { border: 0; background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; box-shadow: 0 8px 22px rgba(216,75,126,.28); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(216,75,126,.38); }
+    .btn-outline { border: 1.5px solid var(--border2); border-radius: 12px; background: #fff; color: var(--text); }
+    .btn-outline:hover { border-color: var(--pink); color: var(--pink); background: var(--soft); }
+
+    .mini-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 9px; }
+    .mini-row button {
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 8px;
+      background: var(--bg); font-size: 12px; font-weight: 800; font-family: inherit; color: var(--text); cursor: pointer;
+    }
+    .mini-row button:hover { border-color: var(--pink); color: var(--pink); background: #fff; }
+
+    .preview-card { position: sticky; top: 74px; }
+    .canvas-shell {
+      background: #f4f4f6; border: 1.5px solid var(--border); border-radius: 18px; padding: 18px;
+      display: flex; align-items: center; justify-content: center; min-height: 620px;
+      background-image: repeating-conic-gradient(#f7f7f9 0% 25%, #ececef 0% 50%); background-size: 22px 22px;
+    }
+    #coverCanvas { width: 100%; max-width: 460px; aspect-ratio: 2/3; border-radius: 10px; box-shadow: 0 14px 36px rgba(29,53,87,.16); background: #fff; }
+    .preview-meta { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; background: var(--soft); color: var(--text2); font-size: 11.5px; font-weight: 700; }
+    .chip span { color: var(--pink); font-weight: 800; }
+    .final-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(120px);
+      background: var(--navy); color: #fff; border-radius: 999px; padding: 12px 18px;
+      font-size: 13px; font-weight: 800; box-shadow: 0 12px 32px rgba(0,0,0,.2);
+      transition: .25s; z-index: 1200;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .header { padding: 10px 14px; }
+      .wrap { display: flex; flex-direction: column; gap: 12px; padding: 0 14px 24px; }
+      .wrap .preview-card { position: sticky!important; top: 64px; z-index: 25; order: -1; background: var(--bg); padding: 8px 14px 6px; margin: 0 -14px; box-shadow: 0 8px 14px -10px rgba(29,53,87,.35); }
+      .preview-card > .card { padding: 8px; border-radius: 16px; }
+      .preview-card .card-title, .preview-card .preview-meta { display: none; }
+      .preview-card .canvas-shell { min-height: 0!important; padding: 6px; border-radius: 12px; }
+      .preview-card #coverCanvas { width: auto; max-width: 100%; height: min(40vh, 93vw); }
+      .action-bar-mobile { position: sticky; bottom: 8px; z-index: 20; }
+    }
   </style>
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
@@ -80,19 +173,23 @@
   <script src="/cover-maker.js"></script>
 </head>
 <body>
-  <div class="header">
-    <a class="btn-back" href="/app" title="Kembali">←</a>
-    <div class="header-main">
-      <div class="header-title">🗞️ Newspaper Cover</div>
-      <div class="header-sub">4R portrait · 10×15 cm · save & cetak</div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="btn-back" href="/app" title="Kembali"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Beranda</a>
+        <div class="header-main">
+          <div class="header-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg> Newspaper Cover</div>
+          <div class="header-sub">4R portrait · 10×15 cm · save &amp; cetak</div>
+        </div>
+      </div>
+      <img data-auth-logo src="/logo.png" alt="Logo" class="brand-logo">
     </div>
-    <img data-auth-logo src="/logo.png" alt="Logo" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
-  </div>
+  </header>
 
   <div class="wrap">
     <div class="controls">
       <div class="card">
-        <div class="card-title">🌐 Bahasa / Language</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Bahasa / Language</div>
         <div class="lang-toggle">
           <button class="pill active" id="lang_id" onclick="setLang('id')">Indonesia</button>
           <button class="pill" id="lang_en" onclick="setLang('en')">English</button>
@@ -100,19 +197,19 @@
       </div>
 
       <div class="card">
-        <div class="card-title">🎨 Pilih Tema</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> Pilih Tema</div>
         <div class="theme-grid" id="themeGrid"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">📸 Foto</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Foto</div>
         <div class="photo-controls">
-          <button class="btn-primary" onclick="mulaiAmbilFoto()">📷 Ambil Foto</button>
-          <label class="btn-outline" style="display:flex;align-items:center;justify-content:center;cursor:pointer;">
-            ⬆️ Upload Foto
+          <button class="btn-primary" onclick="mulaiAmbilFoto()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Ambil Foto</button>
+          <label class="btn-outline" style="cursor:pointer;margin-bottom:0;">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Upload Foto
             <input type="file" accept="image/*" multiple style="display:none;" onchange="uploadPhoto(event)">
           </label>
-          <button class="btn-outline" onclick="mulaiAmbilFoto()">↺ Retake</button>
+          <button class="btn-outline" onclick="mulaiAmbilFoto()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Retake</button>
         </div>
         <div class="mini-row">
           <button onclick="adjustPhoto('zoomIn')">Zoom +</button>
@@ -126,45 +223,45 @@
       </div>
 
       <div class="card">
-        <div class="card-title">🗞️ Layout Foto Koran</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg> Layout Foto Koran</div>
         <div class="filter-grid">
           <button class="pill active" id="layoutHero" onclick="setPhotoLayout('hero')">1 Foto Hero</button>
           <button class="pill" id="layoutQuad" onclick="setPhotoLayout('quad')">4 Foto Recap</button>
         </div>
-        <div style="font-size:12px;color:var(--text2);font-weight:800;margin-top:10px;line-height:1.45;">
+        <div class="layout-hint">
           Mode 4 foto cocok buat bestie, birthday, campus, family, atau recap moment. Klik Ambil Foto sampai 4 kali untuk mengisi grid.
         </div>
-        <div style="font-size:12px;color:var(--pink);font-weight:900;margin-top:8px;" id="photoSlotInfo">Foto terisi: 0/4</div>
+        <div class="layout-slot-info" id="photoSlotInfo">Foto terisi: 0/4</div>
       </div>
 
       <div class="card">
-        <div class="card-title">💄 Percantik Wajah</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg> Percantik Wajah</div>
         <div class="filter-grid" id="beautifyGrid"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">✨ Filter Foto</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m14.31 8 5.74 9.94"/><path d="M9.69 8h11.48"/><path d="m7.38 12 5.74-9.94"/><path d="M9.69 16 3.95 6.06"/><path d="M14.31 16H2.83"/><path d="m16.62 12-5.74 9.94"/></svg> Filter Foto</div>
         <div class="filter-grid" id="filterGrid"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">📝 Teks Cover</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Teks Cover</div>
         <div id="formFields"></div>
         <button class="btn-outline" onclick="resetText()">Reset Text to Theme Default</button>
       </div>
 
       <div class="card action-bar-mobile">
-        <div class="card-title">✅ Final</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Final</div>
         <div class="final-actions">
-          <button class="btn-primary" onclick="saveCover()">Save</button>
-          <button class="btn-outline" onclick="cetakCover()">Cetak</button>
+          <button class="btn-primary" onclick="saveCover()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save</button>
+          <button class="btn-outline" onclick="cetakCover()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg> Cetak</button>
         </div>
       </div>
     </div>
 
     <div class="preview-card">
       <div class="card">
-        <div class="card-title">👁️ Live Preview</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Live Preview</div>
         <div class="canvas-shell">
           <canvas id="coverCanvas" width="1200" height="1800"></canvas>
         </div>
@@ -175,8 +272,6 @@
         </div>
       </div>
     </div>
-  </div>
-
   </div>
 
   <div class="toast" id="toast"></div>
@@ -209,26 +304,17 @@
     }
 
 
-    function coverThemeEmoji(t) {
-      const key = String(t.id || t.name || '').toLowerCase();
-      if (key.includes('bestie') || key.includes('friend')) return '👯';
-      if (key.includes('couple') || key.includes('love') || key.includes('wedding')) return '💞';
-      if (key.includes('family')) return '🏡';
-      if (key.includes('birthday')) return '🎂';
-      if (key.includes('kpop') || key.includes('idol')) return '🎤';
-      if (key.includes('luxury')) return '💎';
-      if (key.includes('travel')) return '✈️';
-      if (key.includes('campus')) return '🎓';
-      if (key.includes('classic') || key.includes('vintage')) return '📰';
-      if (key.includes('breaking')) return '🚨';
-      return '⭐';
+    function coverThemeSwatchStyle(t) {
+      const c1 = t.accent || t.paper || t.bg || '#D84B7E';
+      const c2 = t.ink || t.accent2 || t.secondary || '#1D3557';
+      return `background:linear-gradient(135deg,${c1} 0%,${c2} 100%)`;
     }
 
     function buildThemeGrid() {
       const themes = getThemes();
       document.getElementById('themeGrid').innerHTML = themes.map(t => `
         <button class="theme-btn ${state.selectedTheme === t.id ? 'active' : ''}" onclick="setTheme('${t.id}')">
-          <div class="swatch">${coverThemeEmoji(t)}</div>
+          <div class="swatch" data-lux-keep style="${coverThemeSwatchStyle(t)}"></div>
           <div class="theme-name">${escapeHtml(t.name)}</div>
         </button>
       `).join('');

@@ -3,90 +3,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+  <script src="/ui-theme.js"></script>
   <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#1D3557">
+  <meta name="theme-color" content="#1D3557">
   <title>CMS - Photobooth Admin</title>
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
   <style>
     :root {
-      --orange: #D84B7E; --yellow: #E5B842; --navy: #1D3557;
-      --bg: #f0f4f8; --card: #ffffff; --border: #e2e8f0;
-      --text: #1D3557; --text2: #64748b;
-      --green: #10b981; --red: #ef4444; --purple: #8b5cf6;
+      --orange: #D84B7E; --pink: #D84B7E; --yellow: #E5B842;
+      --purple: #1D3557; --navy: #1D3557;
+      --bg: #FFF8FC; --soft: #FFF0F6; --card: #ffffff; --border: #f5c6da; --border2: #fad0e4;
+      --text: #1D3557; --text2: #6b7fa3;
+      --green: #10b981; --red: #ef4444;
     }
     * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+    .ico { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex: 0 0 auto; }
+    .ico-sm { width: 15px; height: 15px; }
+    .ico-lg { width: 22px; height: 22px; }
+    .inline-ico { display: inline-flex; align-items: center; gap: 7px; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      position: relative;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: -1;
+      background-image: radial-gradient(circle, rgba(216,75,126,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
 
-    /* ── HEADER ── */
+    /* ── STICKY TOPBAR (DESIGN_GUIDE.md) ── */
     .cms-header {
-      background:var(--navy); color:white; padding:16px 24px;
-      display:flex; align-items:center; justify-content:space-between;
-      box-shadow:0 2px 12px rgba(0,0,0,0.2);
+      position: sticky; top: 0; z-index: 40;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 20px;
     }
-    .cms-logo { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:900; }
+    .cms-header-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .cms-logo { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:900; letter-spacing:-0.4px; color:var(--text); }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 11px;
+      object-fit: cover; flex: 0 0 auto;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 3px 10px rgba(216,75,126,0.18);
+    }
     .cms-badge {
-      background:var(--yellow); color:var(--navy);
-      font-size:10px; font-weight:900; padding:3px 8px; border-radius:50px;
-      letter-spacing:0.5px;
+      background: var(--soft); color: var(--pink);
+      border: 1px solid var(--border);
+      font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      letter-spacing: 0.5px;
     }
+    .cms-header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn-logout {
-      padding:8px 16px; border-radius:50px; border:2px solid rgba(255,255,255,0.3);
-      background:none; color:white; font-size:13px; font-weight:700; cursor:pointer;
-      transition:all 0.2s;
+      background: #fff; border: 1.5px solid var(--border2); border-radius: 12px;
+      padding: 7px 14px; font-size: 13px; font-weight: 800; color: var(--text);
+      cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: border-color .15s, color .15s, background .15s;
     }
-    .btn-logout:hover { background:rgba(255,255,255,0.1); }
+    .btn-logout:hover { border-color: var(--pink); color: var(--pink); background: var(--soft); }
 
     /* ── LAYOUT ── */
-    .cms-body { max-width:1100px; margin:0 auto; padding:24px 20px; }
+    .cms-body { max-width: 1240px; margin: 0 auto; padding: 18px 20px 32px; }
 
     /* ── STATS ── */
-    .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:24px; }
+    .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:18px; }
     .stat-card {
-      background:var(--card); border:2px solid var(--border); border-radius:16px;
-      padding:18px 20px; box-shadow:0 2px 8px rgba(0,0,0,0.04);
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
+      padding: 18px 20px; box-shadow: 0 4px 18px rgba(29,53,87,0.05);
     }
-    .stat-label { font-size:11px; font-weight:800; color:var(--text2); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:6px; }
-    .stat-value { font-size:28px; font-weight:900; color:var(--text); }
-    .stat-sub { font-size:12px; color:var(--text2); margin-top:3px; }
+    .stat-label { font-size:11.5px; font-weight:800; color:var(--text2); text-transform:uppercase; letter-spacing:0.9px; margin-bottom:6px; }
+    .stat-value { font-size:28px; font-weight:900; color:var(--text); letter-spacing:-0.5px; }
+    .stat-sub { font-size:12px; font-weight:600; color:var(--text2); margin-top:3px; }
 
     /* ── TABLE ── */
     .section-card {
-      background:var(--card); border:2px solid var(--border); border-radius:16px;
-      overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.04); margin-bottom:20px;
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
+      overflow: hidden; box-shadow: 0 4px 18px rgba(29,53,87,0.05); margin-bottom: 18px;
     }
     .section-header {
-      padding:16px 20px; border-bottom:2px solid var(--border);
-      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+      padding: 16px 20px; border-bottom: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
-    .section-title { font-size:15px; font-weight:900; color:var(--text); }
+    .section-title { font-size:16px; font-weight:900; letter-spacing:-0.25px; color:var(--text); display:inline-flex; align-items:center; gap:8px; }
     .search-input {
-      padding:8px 14px; border-radius:50px; border:2px solid var(--border);
-      font-size:13px; outline:none; font-family:inherit; color:var(--text);
-      transition:border 0.2s; width:220px;
+      padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 13px; outline: none; font-family: inherit; color: var(--text);
+      transition: border-color 0.15s, background 0.15s; width: 230px;
     }
-    .search-input:focus { border-color:var(--orange); }
+    .search-input:focus { border-color: var(--pink); background: #fff; }
     .section-tools { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
     .btn-create-account {
-      padding:9px 15px; border-radius:50px; border:none; cursor:pointer;
-      background:linear-gradient(135deg,var(--navy),#284b73); color:white;
-      font-size:13px; font-weight:800; font-family:inherit; white-space:nowrap;
+      padding: 9px 16px; border-radius: 14px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--pink), var(--purple)); color: white;
+      font-size: 13px; font-weight: 800; font-family: inherit; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 6px 18px rgba(216,75,126,0.28);
+      transition: transform .15s, box-shadow .15s;
     }
-    .btn-create-account:hover { filter:brightness(1.08); }
+    .btn-create-account:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(216,75,126,0.36); }
     .modal-field-label {
-      display:block; font-size:12px; font-weight:800; color:var(--text2); margin:0 0 6px 2px;
+      display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:var(--text2); margin:0 0 6px 2px;
     }
 
     table { width:100%; border-collapse:collapse; }
     th {
       padding:12px 16px; text-align:left; font-size:11px; font-weight:800;
       color:var(--text2); text-transform:uppercase; letter-spacing:0.8px;
-      background:#f8fafc; border-bottom:2px solid var(--border);
+      background:var(--bg); border-bottom:1.5px solid var(--border);
     }
     td { padding:14px 16px; border-bottom:1px solid var(--border); font-size:13px; vertical-align:middle; }
     tr:last-child td { border-bottom:none; }
-    tr:hover td { background:#f8fafc; }
+    tr:hover td { background:var(--bg); }
 
     .badge {
       display:inline-flex; align-items:center; gap:4px;
@@ -133,50 +169,54 @@
     .permission-option input { width:18px; height:18px; accent-color:var(--orange); flex:0 0 auto; }
     .permission-help { font-size:12px; color:var(--text2); line-height:1.5; margin:-8px 0 14px; }
 
-    /* ── PRO MODAL ── */
+    /* ── PRO MODAL (DESIGN_GUIDE.md) ── */
     .modal-wrap {
       position:fixed; inset:0; z-index:9000; display:none;
-      background:rgba(0,0,0,0.6); backdrop-filter:blur(4px);
+      background:rgba(29,53,87,0.52); backdrop-filter:blur(8px);
       align-items:center; justify-content:center; padding:24px;
     }
     .modal-wrap.open { display:flex; }
     .modal-box {
-      background:white; border-radius:20px; padding:28px; max-width:400px; width:100%;
-      box-shadow:0 20px 60px rgba(0,0,0,0.25); animation:popIn 0.2s ease;
+      background:var(--card); border:1.5px solid var(--border); border-radius:24px; padding:26px; max-width:420px; width:100%;
+      box-shadow:0 24px 60px rgba(29,53,87,0.28); animation:popIn 0.2s ease;
     }
-    @keyframes popIn { from{transform:scale(0.92);opacity:0} to{transform:scale(1);opacity:1} }
-    .modal-title { font-size:18px; font-weight:900; margin-bottom:6px; }
-    .modal-sub { font-size:13px; color:var(--text2); margin-bottom:20px; }
-    .modal-user { font-weight:700; color:var(--orange); }
-    .duration-options { display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+    @keyframes popIn { from{transform:scale(0.95);opacity:0} to{transform:scale(1);opacity:1} }
+    .modal-title { font-size:18px; font-weight:900; letter-spacing:-0.3px; margin-bottom:6px; display:inline-flex; align-items:center; gap:8px; color:var(--text); }
+    .modal-sub { font-size:13px; font-weight:600; color:var(--text2); margin-bottom:18px; }
+    .modal-user { font-weight:800; color:var(--pink); }
+    .duration-options { display:flex; flex-direction:column; gap:8px; margin-bottom:18px; }
     .duration-opt {
       display:flex; align-items:center; gap:10px; padding:12px 14px;
-      border:2px solid var(--border); border-radius:12px; cursor:pointer;
-      transition:all 0.15s; font-size:14px; font-weight:600;
+      border:1.5px solid var(--border); background:var(--bg); border-radius:14px; cursor:pointer;
+      transition:all 0.15s; font-size:13.5px; font-weight:700; color:var(--text);
     }
-    .duration-opt:hover { border-color:var(--yellow); }
-    .duration-opt.selected { border-color:var(--yellow); background:#fffbeb; }
-    .duration-opt input { accent-color:var(--yellow); width:16px; height:16px; }
+    .duration-opt:hover { border-color:var(--pink); background:#fff; }
+    .duration-opt.selected { border-color:var(--pink); background:var(--soft); color:var(--pink); }
+    .duration-opt input { accent-color:var(--pink); width:16px; height:16px; }
     .custom-date-wrap { display:none; margin-top:-4px; margin-bottom:8px; }
     .custom-date-wrap input {
-      width:100%; padding:10px 14px; border-radius:10px; border:2px solid var(--border);
-      font-size:14px; outline:none; font-family:inherit; color:var(--text);
+      width:100%; padding:10px 14px; border-radius:12px; border:1.5px solid var(--border);
+      background:var(--bg); font-size:14px; outline:none; font-family:inherit; color:var(--text);
     }
-    .custom-date-wrap input:focus { border-color:var(--yellow); }
+    .custom-date-wrap input:focus { border-color:var(--pink); background:#fff; }
     .modal-input {
-      width:100%; padding:11px 14px; border-radius:12px; border:2px solid var(--border);
-      font-size:14px; outline:none; font-family:inherit; color:var(--text); margin-bottom:14px;
+      width:100%; padding:11px 14px; border-radius:12px; border:1.5px solid var(--border);
+      background:var(--bg); font-size:14px; outline:none; font-family:inherit; color:var(--text); margin-bottom:14px;
     }
-    .modal-input:focus { border-color:var(--yellow); }
+    .modal-input:focus { border-color:var(--pink); background:#fff; }
     .modal-actions { display:flex; gap:10px; }
     .btn-modal-cancel {
-      flex:1; padding:12px; border-radius:50px; border:2px solid var(--border);
-      background:white; color:var(--text2); font-size:14px; font-weight:700; cursor:pointer;
+      flex:1; padding:12px; border-radius:14px; border:1.5px solid var(--border2);
+      background:#fff; color:var(--text); font-size:13.5px; font-weight:800; font-family:inherit; cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px;
     }
+    .btn-modal-cancel:hover { border-color:var(--pink); color:var(--pink); background:var(--soft); }
     .btn-modal-confirm {
-      flex:2; padding:12px; border-radius:50px; border:none;
-      background:linear-gradient(135deg,var(--yellow),#c9972a);
-      color:white; font-size:14px; font-weight:800; cursor:pointer;
+      flex:2; padding:12px; border-radius:14px; border:none;
+      background:linear-gradient(135deg, var(--pink), var(--purple));
+      color:white; font-size:13.5px; font-weight:800; font-family:inherit; cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      box-shadow:0 8px 20px rgba(216,75,126,0.28);
     }
     .btn-modal-confirm:disabled { opacity:0.6; cursor:not-allowed; }
 
@@ -351,21 +391,19 @@
 </head>
 <body>
 
-<div class="cms-header">
-  <div class="cms-logo">
-    <svg width="32" height="32" viewBox="0 0 100 100">
-      <rect x="8" y="32" width="84" height="52" rx="10" fill="#E5B842"/>
-      <rect x="36" y="22" width="28" height="14" rx="5" fill="#E5B842"/>
-      <rect x="14" y="26" width="14" height="8" rx="3" fill="#D84B7E"/>
-      <circle cx="50" cy="58" r="20" fill="#fff"/>
-      <circle cx="50" cy="58" r="13" fill="#1D3557"/>
-      <circle cx="78" cy="38" r="6" fill="#D84B7E"/>
-    </svg>
-    CMS Dashboard
-    <span class="cms-badge">SUPER ADMIN</span>
+<header class="cms-header">
+  <div class="cms-header-inner">
+    <div class="cms-logo">
+      <img data-auth-logo src="/logo.png" alt="LUX Photobooth" class="brand-logo">
+      CMS Dashboard
+      <span class="cms-badge">SUPER ADMIN</span>
+    </div>
+    <div class="cms-header-actions">
+      <button type="button" class="btn-logout" onclick="window.location.href='/app'"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Dashboard</button>
+      <button type="button" class="btn-logout" onclick="Auth.logout()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button>
+    </div>
   </div>
-  <button class="btn-logout" onclick="Auth.logout()">Logout</button>
-</div>
+</header>
 
 <div class="cms-body">
 
@@ -396,21 +434,21 @@
   <!-- Popup Halaman Depan -->
   <div class="section-card" id="popupCard">
     <div class="section-header">
-      <div class="section-title">📣 Popup Halaman Depan</div>
+      <div class="section-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> Popup Halaman Depan</div>
       <div class="section-tools">
-        <button type="button" class="btn-create-account" onclick="openPopupModal()">✏️ Atur Popup</button>
+        <button type="button" class="btn-create-account" onclick="openPopupModal()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Atur Popup</button>
       </div>
     </div>
-    <div id="popupStatus" style="font-size:13px;color:var(--text2);padding:2px;">Memuat...</div>
+    <div id="popupStatus" style="font-size:13px;color:var(--text2);padding:14px 20px;">Memuat...</div>
   </div>
 
   <!-- Users Table -->
   <div class="section-card">
     <div class="section-header">
-      <div class="section-title">👥 Semua Akun</div>
+      <div class="section-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Semua Akun</div>
       <div class="section-tools">
-        <input type="text" class="search-input" id="searchInput" placeholder="🔍 Cari email / nama..." oninput="filterTable()">
-        <button type="button" class="btn-create-account" onclick="openCreateAccountModal()">➕ Tambah Akun</button>
+        <input type="text" class="search-input" id="searchInput" placeholder="Cari email / nama..." oninput="filterTable()">
+        <button type="button" class="btn-create-account" onclick="openCreateAccountModal()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Tambah Akun</button>
       </div>
     </div>
     <div id="tableWrap">
@@ -423,7 +461,7 @@
 <!-- CREATE ACCOUNT MODAL -->
 <div class="modal-wrap" id="createAccountModal">
   <div class="modal-box">
-    <div class="modal-title">➕ Tambah Akun</div>
+    <div class="modal-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg> Tambah Akun</div>
     <div class="modal-sub">Hanya super admin yang dapat membuat akun baru.</div>
 
     <label class="modal-field-label" for="createBoothName">Nama Photobooth</label>
@@ -449,7 +487,7 @@
 <!-- POPUP MODAL -->
 <div class="modal-wrap" id="popupModal">
   <div class="modal-box modal-box-wide" style="max-height:92vh;overflow:auto;">
-    <div class="modal-title">📣 Popup Halaman Depan</div>
+    <div class="modal-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> Popup Halaman Depan</div>
     <div class="modal-sub">Tampil ke semua orang di halaman login dan dashboard. Setiap kali disimpan, popup akan muncul lagi untuk yang sudah pernah menutupnya.</div>
 
     <div class="pop-row">
@@ -468,8 +506,8 @@
     <div class="pop-banner-box">
       <div class="pop-banner-preview" id="popBannerPreview">Belum ada banner</div>
       <div class="pop-banner-btns">
-        <button type="button" class="pop-mini" onclick="document.getElementById('popBannerFile').click()">🖼️ Pilih gambar</button>
-        <button type="button" class="pop-mini" id="popBannerRemove" onclick="removePopupBanner()" style="display:none;">🗑️ Hapus banner</button>
+        <button type="button" class="pop-mini inline-ico" onclick="document.getElementById('popBannerFile').click()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Pilih gambar</button>
+        <button type="button" class="pop-mini inline-ico" id="popBannerRemove" onclick="removePopupBanner()" style="display:none;"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Hapus banner</button>
       </div>
       <input type="file" id="popBannerFile" accept="image/*" style="display:none;" onchange="onPopupBannerPicked(this)">
       <div class="pop-hint">Ukuran ideal 1200 × 630 px (landscape). Gambar otomatis dikecilkan dan dikompres.</div>
@@ -477,7 +515,7 @@
 
     <div class="modal-actions">
       <button class="btn-modal-cancel" onclick="closePopupModal()">Batal</button>
-      <button class="btn-modal-cancel" onclick="previewPopup()">👁️ Pratinjau</button>
+      <button class="btn-modal-cancel" onclick="previewPopup()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Pratinjau</button>
       <button class="btn-modal-confirm" id="btnSavePopup" onclick="savePopup()">Simpan</button>
     </div>
   </div>
@@ -486,24 +524,24 @@
 <!-- PRO ACTIVATION MODAL -->
 <div class="modal-wrap" id="proModal">
   <div class="modal-box">
-    <div class="modal-title" id="proModalTitle">⭐ Aktifkan PRO</div>
+    <div class="modal-title" id="proModalTitle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg> Aktifkan PRO</div>
     <div class="modal-sub" id="proModalSub">Pilih durasi PRO untuk <span class="modal-user" id="modalUserEmail">user</span></div>
     <div class="duration-options">
       <label class="duration-opt selected" id="opt1week">
         <input type="radio" name="duration" value="1week" checked onchange="onDurationChange()">
-        📅 1 Minggu (7 hari)
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> 1 Minggu (7 hari)
       </label>
       <label class="duration-opt" id="opt1month">
         <input type="radio" name="duration" value="1month" onchange="onDurationChange()">
-        📆 1 Bulan (30 hari)
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> 1 Bulan (30 hari)
       </label>
       <label class="duration-opt" id="opt3month">
         <input type="radio" name="duration" value="3month" onchange="onDurationChange()">
-        🗓️ 3 Bulan (90 hari)
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> 3 Bulan (90 hari)
       </label>
       <label class="duration-opt" id="optCustom">
         <input type="radio" name="duration" value="custom" onchange="onDurationChange()">
-        ✏️ Custom tanggal
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Custom tanggal
       </label>
     </div>
     <div class="custom-date-wrap" id="customDateWrap">
@@ -511,7 +549,7 @@
     </div>
     <div class="modal-actions">
       <button class="btn-modal-cancel" onclick="closeProModal()">Batal</button>
-      <button class="btn-modal-confirm" id="btnConfirmPro" onclick="confirmActivatePro()">⭐ Aktifkan PRO</button>
+      <button class="btn-modal-confirm" id="btnConfirmPro" onclick="confirmActivatePro()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg> Aktifkan PRO</button>
     </div>
   </div>
 </div>
@@ -520,7 +558,7 @@
 <!-- PASSWORD MODAL -->
 <div class="modal-wrap" id="passwordModal">
   <div class="modal-box">
-    <div class="modal-title">🔑 Ganti Password</div>
+    <div class="modal-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> Ganti Password</div>
     <div class="modal-sub">Password baru untuk <span class="modal-user" id="passwordUserEmail">—</span></div>
     <input type="password" class="modal-input" id="newPasswordInput" placeholder="Password baru minimal 6 karakter" autocomplete="new-password" onkeydown="if(event.key==='Enter') confirmChangePassword()">
     <div class="modal-actions">
@@ -533,27 +571,27 @@
 <!-- PERMISSION MODAL -->
 <div class="modal-wrap" id="permissionModal">
   <div class="modal-box modal-box-wide">
-    <div class="modal-title">🔐 Atur Permission</div>
+    <div class="modal-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Atur Permission</div>
     <div class="modal-sub">Pilih fitur yang dapat digunakan oleh <span class="modal-user" id="permissionUserEmail">—</span></div>
     <div class="permission-help">Galeri, Admin, Tutorial, Tentang Aplikasi, Event, dan menu umum lainnya tetap muncul untuk semua akun.</div>
     <div class="permission-list" id="permissionList">
       <label class="permission-option select-all">
         <input type="checkbox" id="permissionAll" onchange="toggleAllPermissions(this.checked)">
-        <span>✅ Select All / Semua Fitur</span>
+        <span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Select All / Semua Fitur</span>
       </label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="photostrip" onchange="syncSelectAllPermission()"><span>🎞️ Photostrip</span></label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="photobooth" onchange="syncSelectAllPermission()"><span>🖼️ Photobooth</span></label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="vintage" onchange="syncSelectAllPermission()"><span>📻 Photobooth Vintage</span></label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="upload-photo" onchange="syncSelectAllPermission()"><span>📤 Upload Foto</span></label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="ganci" onchange="syncSelectAllPermission()"><span>🪝 Ganci Photo Insert</span></label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="kalender" onchange="syncSelectAllPermission()"><span>📅 Photobooth Kalender</span></label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="idcard" onchange="syncSelectAllPermission()"><span>🪪 ID Card</span></label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="magazine" onchange="syncSelectAllPermission()"><span>📰 Magazine Cover</span></label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="newspaper" onchange="syncSelectAllPermission()"><span>🗞️ Newspaper Cover</span></label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="trading-card" onchange="syncSelectAllPermission()"><span>🃏 Trading Card</span></label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="certificate" onchange="syncSelectAllPermission()"><span>📜 Certificate</span></label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="game-character" onchange="syncSelectAllPermission()"><span>🎮 Game Character</span></label>
-      <label class="permission-option"><input class="permission-item" type="checkbox" value="detective-case" onchange="syncSelectAllPermission()"><span>🕵️ Detective Case File</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="photostrip" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 12h18"/><path d="M17 3v18"/></svg> Photostrip</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="photobooth" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Photobooth</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="vintage" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m14.31 8 5.74 9.94"/><path d="M9.69 8h11.48"/><path d="m7.38 12 5.74-9.94"/><path d="M9.69 16 3.95 6.06"/><path d="M14.31 16H2.83"/><path d="m16.62 12-5.74 9.94"/></svg> Photobooth Vintage</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="upload-photo" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg> Upload Foto</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="ganci" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg> Ganci Photo Insert</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="kalender" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> Photobooth Kalender</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="idcard" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M6 16c.5-1.5 3.5-1.5 4 0"/><path d="M14 10h4"/><path d="M14 14h4"/></svg> ID Card</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="magazine" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Magazine Cover</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="newspaper" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg> Newspaper Cover</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="trading-card" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="18" x="5" y="3" rx="2"/><path d="m12 8 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4Z"/></svg> Trading Card</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="certificate" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> Certificate</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="game-character" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg> Game Character</span></label>
+      <label class="permission-option"><input class="permission-item" type="checkbox" value="detective-case" onchange="syncSelectAllPermission()"><span class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11h20"/><path d="M5 11 6.7 5.6A2 2 0 0 1 8.6 4h6.8a2 2 0 0 1 1.9 1.6L19 11"/><circle cx="8" cy="17" r="3"/><circle cx="16" cy="17" r="3"/><path d="M11 17h2"/></svg> Detective Case File</span></label>
     </div>
     <div class="modal-actions">
       <button class="btn-modal-cancel" onclick="closePermissionModal()">Batal</button>
@@ -566,7 +604,7 @@
 <!-- PRO RECEIPT MODAL -->
 <div class="modal-wrap" id="proReceiptModal">
   <div class="modal-box modal-box-wide">
-    <div class="modal-title">✅ Bukti Perpanjangan / Aktivasi PRO</div>
+    <div class="modal-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Bukti Perpanjangan / Aktivasi PRO</div>
     <div class="modal-sub">Bukti ini bisa dicopy, didownload, atau dibuka ke draft email owner.</div>
 
     <div class="receipt-summary" id="proReceiptSummary">—</div>
@@ -593,9 +631,9 @@
     <textarea class="receipt-textarea" id="proReceiptText" readonly></textarea>
 
     <div class="receipt-actions">
-      <button class="receipt-btn secondary" onclick="copyProReceipt()">📋 Copy</button>
-      <button class="receipt-btn primary" onclick="downloadProReceipt()">📄 Download PDF</button>
-      <a class="receipt-btn dark" id="proReceiptEmailLink" href="#" target="_blank" rel="noopener">✉️ Buka Email</a>
+      <button class="receipt-btn secondary" onclick="copyProReceipt()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button>
+      <button class="receipt-btn primary" onclick="downloadProReceipt()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Download PDF</button>
+      <a class="receipt-btn dark" id="proReceiptEmailLink" href="#" target="_blank" rel="noopener"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Buka Email</a>
     </div>
 
     <div class="modal-actions" style="margin-top:12px">

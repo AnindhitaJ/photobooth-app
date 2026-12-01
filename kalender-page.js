@@ -105,7 +105,7 @@
     const grid = document.getElementById('themeGrid');
     grid.innerHTML = Object.entries(THEMES).map(([key, t]) => `
       <button class="theme-card ${key === state.theme ? 'active' : ''}" data-theme="${key}" onclick="setTheme('${key}')">
-        <span class="theme-emoji">${t.emoji || '📅'}</span>
+        <span class="theme-emoji" data-lux-keep style="background:${t.swatch || t.bg}"></span>
         <span class="theme-name">${t.name}</span>
       </button>
     `).join('');

@@ -104,13 +104,13 @@
     err.style.display = 'none';
 
     if (!email) {
-      err.textContent = '❌ Email akun tidak ditemukan. Silakan login ulang.';
+      err.textContent = 'Email akun tidak ditemukan. Silakan login ulang.';
       err.style.display = 'block';
       return;
     }
 
     if (!password) {
-      err.textContent = '❌ Masukkan password login.';
+      err.textContent = 'Masukkan password login.';
       err.style.display = 'block';
       input.focus();
       return;
@@ -168,7 +168,7 @@
 
     } catch (e) {
       console.error('Gallery re-auth failed:', e);
-      err.textContent = `❌ ${e?.message || 'Gagal verifikasi'}`;
+      err.textContent = `${e?.message || 'Gagal verifikasi'}`;
       err.style.display = 'block';
       input.value = '';
       input.focus();
@@ -284,10 +284,10 @@
 
     } catch(e) {
       document.getElementById('loadingState').innerHTML = `
-        <div style="font-size:44px">⚠️</div>
+        <div style="color:#dc2626">${galIco('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/>', 36)}</div>
         <div style="font-weight:700;color:var(--text)">Gagal memuat foto</div>
         <div style="font-size:13px;color:var(--text2);margin-top:4px">${e.message}</div>
-        <button onclick="loadPhotos()" style="margin-top:16px;padding:10px 24px;border-radius:50px;background:var(--orange);color:white;border:none;font-weight:700;cursor:pointer;">🔄 Coba Lagi</button>
+        <button onclick="loadPhotos()" style="margin-top:16px;padding:10px 24px;border-radius:50px;background:var(--orange);color:white;border:none;font-weight:700;cursor:pointer;">Coba Lagi</button>
       `;
     }
   }
@@ -354,8 +354,14 @@
     }
   }
 
+  function galIco(d, s = 14) {
+    return `<svg class="ico" style="width:${s}px;height:${s}px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  }
+
   function productLabel(s) {
-    return normalizeProductType(s) === 'photobox' ? '🖼️ Photobox 4R' : '🎞️ Photostrip';
+    return normalizeProductType(s) === 'photobox'
+      ? `${galIco('<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>', 12)} Photobox 4R`
+      : `${galIco('<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 12h18"/><path d="M17 3v18"/>', 12)} Photostrip`;
   }
 
   function setProductFilter(type) {
@@ -452,7 +458,7 @@
                data-fallback="${encodeURIComponent(s.strip.url)}"
                onerror="useOriginalGalleryImage(this)"
                alt="strip" loading="lazy" decoding="async" fetchpriority="low">
-          <div class="del-badge">🗑</div>
+          <div class="del-badge">${galIco('<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>', 13)}</div>
           <div class="print-num-badge" id="pnb-${s.ts}">${selected.includes(s.ts) && mode==='print' ? selected.indexOf(s.ts)+1 : ''}</div>
           <div class="session-footer">
             <div>
@@ -523,16 +529,16 @@
     // browser yang mendukung file sharing dapat membagikan file asli. Jika file
     // belum siap, shareStrip() langsung membagikan URL tanpa menunggu jaringan.
     if (activeStripBlob && LuxMedia.supportsFileShare(LuxMedia.inferMimeType(activeStripBlob, activeStripBlobURL))) {
-      setShareStripButton('📤 Share Strip', false);
+      setShareStripButton('Share Strip', false);
       button.title = 'Bagikan file foto strip';
       button.removeAttribute('aria-busy');
     } else if (navigator.share) {
-      setShareStripButton('📤 Share Strip', false);
+      setShareStripButton('Share Strip', false);
       button.title = 'Bagikan tautan sekarang; file asli disiapkan di latar belakang';
       if (activeStripBlobURL && !activeStripBlob) button.setAttribute('aria-busy', 'true');
       else button.removeAttribute('aria-busy');
     } else {
-      setShareStripButton('📤 Share Strip', false);
+      setShareStripButton('Share Strip', false);
       button.title = 'Buka pilihan berbagi';
       button.removeAttribute('aria-busy');
     }
@@ -584,18 +590,18 @@
     const grid = document.getElementById('smIndGrid');
     const label = document.getElementById('smIndLabel');
     if (sess.individuals.length) {
-      label.textContent = `📸 Foto Individual (${sess.individuals.length})`;
+      label.textContent = `Foto Individual (${sess.individuals.length})`;
       grid.innerHTML = sess.individuals.map((p, i) => {
         const previewURL = LuxMedia.toBrowserURL(p.url);
         return `
           <div class="sm-photo-item" onclick="downloadIndividual('${p.url}', ${i+1})">
             <img src="${previewURL}" alt="foto ${i+1}" loading="lazy">
-            <div class="sm-photo-dl">⬇️</div>
+            <div class="sm-photo-dl" style="color:#fff">${galIco('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>', 20)}</div>
           </div>
         `;
       }).join('');
     } else {
-      label.textContent = '📸 Foto Individual';
+      label.textContent = 'Foto Individual';
       grid.innerHTML = `<div class="sm-no-individual" style="grid-column:1/-1">Foto individual tidak tersedia untuk sesi ini</div>`;
     }
 
@@ -625,7 +631,7 @@
     if (button) button.disabled = true;
     try {
       await triggerDownload(session.strip.url, `lux-strip-${session.ts}.jpg`);
-      showToast('✅ Strip didownload!', 'success');
+      showToast('Strip didownload!', 'success');
     } catch (error) {
       showToast('Gagal download: ' + (error.message || error));
     } finally {
@@ -655,8 +661,8 @@
       : 'Link foto siap dibagikan. File asli disiapkan di latar belakang.';
 
     nativeBtn.textContent = navigator.share
-      ? '📱 Bagikan lewat aplikasi'
-      : '📱 Menu share tidak didukung browser';
+      ? 'Bagikan lewat aplikasi'
+      : 'Menu share tidak didukung browser';
     nativeBtn.title = navigator.share
       ? 'Buka menu share bawaan perangkat'
       : 'Gunakan WhatsApp, Salin Link, Download, atau Buka Foto';
@@ -681,7 +687,7 @@
     }
 
     button.disabled = true;
-    button.textContent = '⏳ Membuka menu share...';
+    button.textContent = 'Membuka menu share...';
 
     try {
       if (activeStripBlob && LuxMedia.supportsFileShare(LuxMedia.inferMimeType(activeStripBlob, session.strip.url))) {
@@ -689,12 +695,12 @@
         await navigator.share({
           files: [file],
           title: 'Foto Strip LUX Photobooth',
-          text: 'Hasil foto dari LUX Photobooth ✨'
+          text: 'Hasil foto dari LUX Photobooth'
         });
       } else {
         await navigator.share({
           title: 'Foto Strip LUX Photobooth',
-          text: 'Hasil foto dari LUX Photobooth ✨',
+          text: 'Hasil foto dari LUX Photobooth',
           url: session.strip.url
         });
       }
@@ -707,14 +713,14 @@
     } finally {
       button.disabled = false;
       button.textContent = navigator.share
-        ? '📱 Bagikan lewat aplikasi'
-        : '📱 Menu share tidak didukung browser';
+        ? 'Bagikan lewat aplikasi'
+        : 'Menu share tidak didukung browser';
     }
   }
 
   function shareStripWhatsApp() {
     if (!activeSess) return;
-    const message = `Hasil foto dari LUX Photobooth ✨\n${activeSess.strip.url}`;
+    const message = `Hasil foto dari LUX Photobooth\n${activeSess.strip.url}`;
     const shareURL = `https://wa.me/?text=${encodeURIComponent(message)}`;
     const opened = window.open(shareURL, '_blank', 'noopener,noreferrer');
     if (!opened) {
@@ -739,7 +745,7 @@
         if (!document.execCommand('copy')) throw new Error('Perintah copy ditolak browser');
         input.remove();
       }
-      showToast('✅ Link foto disalin', 'success');
+      showToast('Link foto disalin', 'success');
     } catch (error) {
       console.warn('[gallery] Copy link gagal:', error);
       showToast('Gagal menyalin link. Gunakan tombol Buka Foto lalu salin alamatnya.');
@@ -751,7 +757,7 @@
     const session = activeSess;
     try {
       await triggerDownload(session.strip.url, `lux-strip-${session.ts}.jpg`);
-      showToast('✅ Strip didownload!', 'success');
+      showToast('Strip didownload!', 'success');
     } catch (error) {
       showToast('Gagal download: ' + (error.message || error));
     }
@@ -770,7 +776,7 @@
   async function downloadIndividual(url, idx) {
     try {
       await triggerDownload(url, `lux-foto-${idx}-${activeSess?.ts || Date.now()}.jpg`);
-      showToast(`✅ Foto ${idx} didownload!`, 'success');
+      showToast(`Foto ${idx} didownload!`, 'success');
     } catch (error) {
       showToast(`Gagal download foto ${idx}: ${error.message || error}`);
     }
@@ -845,7 +851,7 @@
   async function openSessionQR() {
     if (!activeSess) return;
     if (typeof QRCode !== 'function') {
-      showToast('❌ Library QR belum termuat');
+      showToast('Library QR belum termuat');
       return;
     }
 
@@ -872,7 +878,7 @@
       status.textContent = `Sesi ${new Date(activeSess.ts).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' })} siap discan ✓`;
     } catch (error) {
       console.error('Gagal membuat QR galeri:', error);
-      qrBox.innerHTML = '<div style="font-size:42px">⚠️</div>';
+      qrBox.innerHTML = '<div style="color:#dc2626">Gagal memuat QR</div>';
       status.style.color = 'var(--red)';
       status.textContent = error?.message || 'QR tidak tersedia';
     }
@@ -902,7 +908,7 @@
     } else {
       const hasPhotobox = selected.some(x => normalizeProductType(allSessions.find(s => s.ts === x)) === 'photobox');
       if (hasPhotobox) selected = [];
-      if (selected.length >= 2) { showToast('⚠️ Maksimal 2 strip untuk print'); return; }
+      if (selected.length >= 2) { showToast('Maksimal 2 strip untuk print'); return; }
       selected.push(ts);
     }
 
@@ -911,20 +917,20 @@
   }
 
   function openPrintModal() {
-    if (!selected.length) { showToast('❌ Pilih foto dulu untuk print'); return; }
+    if (!selected.length) { showToast('Pilih foto dulu untuk print'); return; }
     const sessions = selected.map(ts => allSessions.find(s => s.ts === ts)).filter(Boolean);
     const firstProduct = normalizeProductType(sessions[0]);
 
     if (firstProduct === 'photobox') {
-      if (selected.length !== 1) { showToast('❌ Photobox 4R cukup pilih 1 file saja'); return; }
-      document.getElementById('printModalTitle').textContent = '🖨️ Print Photobox 4R';
+      if (selected.length !== 1) { showToast('Photobox 4R cukup pilih 1 file saja'); return; }
+      document.getElementById('printModalTitle').textContent = 'Print Photobox 4R';
       document.getElementById('printModalSub').textContent = 'Photobox sudah ukuran 10×15 / 4R, jadi langsung print 1 file tanpa gabung 2 strip.';
       document.getElementById('printPreview').innerHTML =
         `<img src="${sessions[0].strip.url}" alt="photobox" style="width:52%;max-height:360px;border-radius:12px;border:2px solid var(--border);object-fit:contain;">`;
     } else {
-      if (selected.length < 1 || selected.length > 2) { showToast('❌ Pilih 1 atau 2 strip untuk digenerate'); return; }
+      if (selected.length < 1 || selected.length > 2) { showToast('Pilih 1 atau 2 strip untuk digenerate'); return; }
       const isSingleStrip = selected.length === 1;
-      document.getElementById('printModalTitle').textContent = isSingleStrip ? '✨ Generate 1 Strip' : '✨ Generate 2 Strip';
+      document.getElementById('printModalTitle').textContent = isSingleStrip ? 'Generate 1 Strip' : 'Generate 2 Strip';
       document.getElementById('printModalSub').textContent = isSingleStrip
         ? '1 strip akan ditempatkan di sisi kiri kertas 10×15 cm, dengan sisi kanan tetap kosong.'
         : '2 strip akan digabung berdampingan dalam ukuran 10×15 cm siap simpan atau cetak.';
@@ -1038,7 +1044,7 @@
 <body>
   <div class="toolbar">
     <div><h1>${safeTitle}</h1><p>Ukuran dokumen 10 × 15 cm. Pada dialog printer gunakan margin none, scale 100%, dan matikan header/footer.</p></div>
-    <div class="buttons"><button class="save" type="button" onclick="saveImage()">💾 Save</button><button class="print" type="button" onclick="window.print()">🖨️ Print</button></div>
+    <div class="buttons"><button class="save" type="button" onclick="saveImage()">Save</button><button class="print" type="button" onclick="window.print()">Print</button></div>
   </div>
   <div class="preview"><div class="sheet"><img id="printImage" alt="${safeFilename}"></div></div>
   <script>
@@ -1174,16 +1180,16 @@
       if (isPrint) {
         await openGeneratedPrint(asset.blob, asset.filename, asset.title, reservedPopup);
         closePrintModal();
-        showToast('✅ Hasil generate siap diprint!', 'success');
+        showToast('Hasil generate siap diprint!', 'success');
       } else {
         saveGeneratedBlob(asset.blob, asset.filename);
         closePrintModal();
-        showToast('✅ Hasil generate berhasil disimpan!', 'success');
+        showToast('Hasil generate berhasil disimpan!', 'success');
       }
       clearSelection();
     } catch (error) {
       if (reservedPopup && !reservedPopup.closed) reservedPopup.close();
-      updateProgress(0, '⚠️ Gagal: ' + (error?.message || error));
+      updateProgress(0, 'Gagal: ' + (error?.message || error));
       setPrintActionButtonsDisabled(false);
       console.error('Generate galeri gagal:', error);
     }
@@ -1307,7 +1313,7 @@
       `<img class="del-thumb" src="${s.strip.url}">`
     ).join('');
 
-    document.getElementById('btnConfirmDelete').textContent = `🗑️ Ya, Hapus ${sessions.length} Sesi`;
+    document.getElementById('btnConfirmDelete').textContent = `Ya, Hapus ${sessions.length} Sesi`;
     document.getElementById('btnConfirmDelete').disabled = false;
     document.getElementById('deleteModal').classList.add('open');
   }
@@ -1315,7 +1321,7 @@
 
   async function doDelete() {
     const btn = document.getElementById('btnConfirmDelete');
-    btn.disabled = true; btn.textContent = '⏳ Menghapus...';
+    btn.disabled = true; btn.textContent = 'Menghapus...';
 
     const sessions = allSessions.filter(s => selected.includes(s.ts));
     const paths = [];
@@ -1342,11 +1348,11 @@
       selected = [];
       closeDeleteModal();
       applyFilter();
-      showToast(`✅ ${sessions.length} sesi berhasil dihapus`, 'success');
+      showToast(`${sessions.length} sesi berhasil dihapus`, 'success');
     } catch(e) {
-      btn.disabled = false; btn.textContent = '🗑️ Ya, Hapus';
+      btn.disabled = false; btn.textContent = 'Ya, Hapus';
       closeDeleteModal();
-      showToast('❌ Gagal hapus: ' + e.message);
+      showToast('Gagal hapus: ' + e.message);
     }
   }
 

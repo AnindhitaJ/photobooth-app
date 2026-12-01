@@ -6,7 +6,7 @@
   
   <script src="/ui-theme.js"></script>
   <meta name="robots" content="noindex, nofollow, noarchive">
-<link rel="manifest" href="/manifest.json">
+  <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/icon-192.png">
   <meta name="theme-color" content="#1D3557">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,859 +18,450 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
-      --orange: #D84B7E; --yellow: #E5B842; --green: #E5B842;
-      --pink: #D84B7E; --purple: #1D3557; --navy: #1D3557;
+      --orange: #D84B7E; --pink: #D84B7E; --yellow: #E5B842; --green: #E5B842;
+      --purple: #1D3557; --navy: #1D3557;
       --bg: #FFF8FC; --soft: #FFF0F6; --card: #ffffff; --border: #f5c6da; --border2: #fad0e4;
       --text: #1D3557; --text2: #6b7fa3;
     }
-    * { margin:0; padding:0; box-sizing:border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg); color: var(--text);
-      min-height: 100vh; display: flex; flex-direction: column;
-      align-items: center; padding: 20px;
+      min-height: 100vh; padding-bottom: 36px;
     }
     body::before {
       content: ''; position: fixed; inset: 0; z-index: -1;
-      background-image: radial-gradient(circle, rgba(216,75,126,0.07) 1px, transparent 1px);
+      background-image: radial-gradient(circle, rgba(216,75,126,0.06) 1px, transparent 1px);
       background-size: 28px 28px; background-color: var(--bg);
-    }
-    .logo-text {
-      font-size: 15px; font-weight: 900; margin-bottom: 10px;
-      background: linear-gradient(135deg, var(--orange), var(--purple));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    h2 { font-size: 22px; font-weight: 900; margin-bottom: 4px; text-align: center; }
-    p.sub { font-size: 14px; color: var(--text2); margin-bottom: 20px; text-align: center; font-weight: 500; }
-    .main-layout {
-      display: flex; gap: 28px; width: 100%; max-width: 960px;
-      align-items: flex-start; flex-wrap: wrap; justify-content: center;
-    }
-    .result-wrapper {
-      position: relative; flex-shrink: 0; border-radius: 20px; overflow: hidden;
-      border: 3px solid var(--border); background: #f0f0f0;
-      box-shadow: 0 12px 40px rgba(216,75,126,0.18);
-    }
-    #resultCanvas { display: block; }
-    .loading-overlay {
-      position: absolute; inset: 0; background: rgba(255,248,240,0.92);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 12px; font-size: 14px; color: var(--text2); font-weight: 600;
-    }
-    .spinner {
-      width: 40px; height: 40px; border: 4px solid var(--border);
-      border-top-color: var(--orange); border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .action-panel { flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 10px; }
-    .section-label {
-      font-size: 11px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 1.5px; color: var(--text2); margin-bottom: 6px;
-    }
-    .btn {
-      display: flex; align-items: center; justify-content: space-between;
-      border: none; cursor: pointer; font-weight: 700; font-size: 14px;
-      padding: 14px 18px; border-radius: 50px; transition: all 0.2s; width: 100%;
-    }
-    .btn-label { flex: 1; text-align: center; }
-    .btn-badge {
-      font-size: 11px; font-weight: 800; opacity: 0.75; letter-spacing: 0.5px;
-      background: rgba(255,255,255,0.25); padding: 2px 8px; border-radius: 50px;
-    }
-    .btn-orange { background: linear-gradient(135deg, var(--orange), var(--purple)); color: white; box-shadow: 0 6px 20px rgba(216,75,126,0.4); }
-    .btn-orange:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(216,75,126,0.5); }
-    .btn-orange:disabled { opacity: 0.4; transform: none; box-shadow: none; }
-    .btn-purple { background: linear-gradient(135deg, var(--purple), #D84B7E); color: white; box-shadow: 0 6px 20px rgba(168,85,247,0.35); }
-    .btn-purple:hover { transform: translateY(-2px); }
-    .btn-purple:disabled { opacity: 0.4; transform: none; box-shadow: none; }
-    .btn-green { background: linear-gradient(135deg, var(--green), #c9972a); color: white; box-shadow: 0 6px 20px rgba(229,184,66,0.35); }
-    .btn-green:hover { transform: translateY(-2px); }
-    .btn-green:disabled { opacity: 0.4; transform: none; box-shadow: none; }
-    .btn-yellow { background: linear-gradient(135deg, var(--yellow), #ffb300); color: #3d2600; box-shadow: 0 6px 20px rgba(255,210,63,0.4); }
-    .btn-yellow:hover { transform: translateY(-2px); }
-    .btn-yellow:disabled { opacity: 0.4; transform: none; box-shadow: none; }
-    .btn-outline { background: white; color: var(--text2); border: 2px solid var(--border); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
-    .btn-outline:disabled { opacity: 0.4; }
-    .btn-cetak2strip { background: linear-gradient(135deg, #D84B7E, #E5B842); color: white; box-shadow: 0 6px 20px rgba(216,75,126,0.35); }
-    .btn-cetak2strip:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(216,75,126,0.45); }
-    .btn-cetak2strip:disabled { opacity: 0.4; transform: none; box-shadow: none; }
-
-    .result-action-group {
-      border: 2px solid var(--border);
-      border-radius: 24px;
-      padding: 14px;
-      margin: 12px 0;
-      background: rgba(255,255,255,.72);
-      box-shadow: 0 8px 24px rgba(29,53,87,.05);
-    }
-    .result-action-group.print-group {
-      border-color: rgba(216,75,126,.32);
-      background: linear-gradient(180deg, rgba(216,75,126,.07), rgba(229,184,66,.06));
-    }
-    .result-action-group.share-group {
-      border-color: rgba(32,151,166,.34);
-      background: linear-gradient(180deg, rgba(32,151,166,.08), rgba(29,53,87,.04));
-    }
-    .result-action-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      padding: 0 2px;
-    }
-    .result-action-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 950;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--text2);
-    }
-    .result-action-hint {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text2);
-      text-align: right;
-      line-height: 1.35;
-    }
-    .result-action-group .btn + .btn { margin-top: 10px; }
-
-    .btn-print-strip {
-      background: linear-gradient(135deg, #D84B7E, #E5B842);
-      color: white;
-      box-shadow: 0 7px 22px rgba(216,75,126,0.32);
-    }
-    .btn-print-strip:hover { transform: translateY(-2px); box-shadow: 0 11px 30px rgba(216,75,126,0.42); }
-    .btn-print-strip .btn-badge {
-      background: rgba(255,255,255,.22);
-      color: white;
-    }
-
-    .btn-share-strip {
-      background: linear-gradient(135deg, #2097A6, #1D3557);
-      color: white;
-      box-shadow: 0 7px 22px rgba(32,151,166,0.25);
-    }
-    .btn-share-strip:hover { transform: translateY(-2px); box-shadow: 0 11px 30px rgba(29,53,87,0.35); }
-    .btn-share-strip .btn-badge {
-      background: rgba(255,255,255,.22);
-      color: white;
-    }
-    .btn-share-strip:disabled,
-    .btn-print-strip:disabled {
-      opacity: 0.4;
-      transform: none;
-      box-shadow: none;
-    }
-    @media(max-width:720px){
-      .result-action-head { align-items: flex-start; flex-direction: column; }
-      .result-action-hint { text-align: left; }
-    }
-    .hint-text { font-size: 11px; color: var(--text2); text-align: center; margin-top: -4px; font-weight: 500; }
-    .progress-bar {
-      height: 4px; background: var(--border); border-radius: 50px;
-      overflow: hidden; margin-top: -4px; display: none;
-    }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--pink)); width: 0%; transition: width 0.3s; border-radius: 50px; }
-    .divider { height: 2px; background: var(--border); border-radius: 50px; margin: 4px 0; }
-    /* QR section */
-    .btn-qr {
-      background: white; border: 2.5px solid var(--border); border-radius: 50px;
-      padding: 13px 28px; font-size: 15px; font-weight: 800; color: var(--text);
-      cursor: pointer; transition: all 0.2s; width: 100%;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-    }
-    .btn-qr:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
-    .btn-qr:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-    /* QR Modal */
-    .qr-modal-box {
-      background: white; border-radius: 28px; padding: 32px 28px 28px;
-      max-width: 380px; width: 100%; text-align: center;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.35);
-      animation: qrPop 0.28s cubic-bezier(0.34,1.56,0.64,1);
-      position: relative;
-    }
-    @keyframes qrPop { from{transform:scale(0.8) translateY(20px);opacity:0} to{transform:scale(1) translateY(0);opacity:1} }
-    .qr-modal-title {
-      font-size: 22px; font-weight: 900; color: var(--text);
-      margin-bottom: 4px; letter-spacing: -0.5px;
-    }
-    .qr-modal-sub {
-      font-size: 13px; color: var(--text2); font-weight: 500;
-      margin-bottom: 24px; line-height: 1.5;
-    }
-    #qrcodeModal {
-      display: flex; justify-content: center; margin-bottom: 20px;
-      padding: 16px; background: var(--bg); border-radius: 20px;
-      border: 2px solid var(--border);
-    }
-    #qrcodeModal canvas, #qrcodeModal img {
-      border-radius: 12px;
-      width: 240px !important; height: 240px !important;
-    }
-    #qrStatus {
-      font-size: 13px; color: var(--text2); font-weight: 600;
-      margin-bottom: 20px; min-height: 20px;
-    }
-    .btn-qr-close {
-      width: 100%; padding: 14px; border-radius: 50px;
-      border: 2.5px solid var(--border); background: white;
-      color: var(--text2); font-size: 15px; font-weight: 800;
-      cursor: pointer; transition: all 0.2s;
-    }
-    .btn-qr-close:hover { border-color: var(--orange); color: var(--orange); }
-    /* Countdown */
-    .countdown-bar {
-      background: linear-gradient(135deg, #fff3e0, #fff8f0);
-      border: 2px solid #f5c6da; border-radius: 14px;
-      padding: 10px 14px; margin: 0 0 10px;
-      display: none; align-items: center; gap: 10px;
-    }
-    .countdown-bar.visible { display: flex; }
-    .countdown-icon { font-size: 18px; flex-shrink: 0; }
-    .countdown-text { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.4; }
-    .countdown-text span { color: var(--orange); font-weight: 900; }
-    /* Status toast */
-    #statusToast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
-      background: var(--text); color: white; padding: 12px 24px; border-radius: 50px;
-      font-size: 14px; font-weight: 700; z-index: 999; transition: transform 0.3s;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.2); white-space: nowrap;
-    }
-    #statusToast.show { transform: translateX(-50%) translateY(0); }
-    .foto-lagi-btn {
-      background: white; color: var(--text2); border: 2px solid var(--border);
-      border-radius: 50px; padding: 14px 24px; font-size: 15px; font-weight: 700;
-      cursor: pointer; width: 100%; transition: all 0.2s; display: flex;
-      align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-top: 4px;
-    }
-    .foto-lagi-btn:hover { border-color: var(--orange); color: var(--orange); }
-    /* Print/share section */
-    .extra-card {
-      background: white; border-radius: 18px; border: 2px solid var(--border);
-      padding: 14px 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-    }
-  
-    /* iPad / tablet fix: action button tetap bisa diklik meski viewport terasa zoom */
-    @media (min-width: 700px) and (max-width: 1180px), (max-height: 820px) {
-      body { overflow-x: hidden; }
-      .btn-row, .actions, .action-row, .button-row, .footer-actions {
-        position: sticky;
-        bottom: max(10px, env(safe-area-inset-bottom));
-        z-index: 50;
-        background: rgba(255, 248, 252, 0.96);
-        backdrop-filter: blur(8px);
-        border-radius: 18px;
-        padding: 8px;
-        box-shadow: 0 -8px 24px rgba(216, 75, 126, 0.10);
-      }
-      button, .btn {
-        min-height: 44px;
-      }
-      canvas, img {
-        max-width: 100%;
-      }
-    }
-
-  
-    .consent-overlay{display:none;position:fixed;inset:0;z-index:99999;background:rgba(29,53,87,.46);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:18px}
-    .consent-box{width:100%;max-width:520px;background:white;border:2px solid #fad0e4;border-radius:26px;padding:24px;box-shadow:0 20px 60px rgba(29,53,87,.24);color:#1D3557}
-    .consent-title{font-size:24px;font-weight:950;letter-spacing:-.6px;text-align:center;margin-bottom:8px}
-    .consent-desc{font-size:14px;color:#6b7fa3;font-weight:650;line-height:1.55;text-align:center;margin-bottom:16px}
-    .consent-check{display:flex;gap:10px;background:#fff8fc;border:2px solid #fad0e4;border-radius:16px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.45;font-weight:700}
-    .consent-check input{width:18px;height:18px;accent-color:#D84B7E;flex:0 0 auto;margin-top:2px}
-    .consent-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-    .consent-row input{width:100%;padding:12px;border-radius:14px;border:2px solid #fad0e4;background:#fff8fc;font:inherit;color:#1D3557}
-    .consent-note{font-size:12px;color:#6b7fa3;line-height:1.45;margin-bottom:14px}
-    .consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .consent-actions button{border:0;border-radius:999px;padding:13px 16px;font:inherit;font-weight:900;cursor:pointer}
-    .consent-actions .primary{background:linear-gradient(135deg,#D84B7E,#E5B842);color:white}
-    .consent-actions .secondary{background:white;color:#1D3557;border:2px solid #fad0e4}
-    @media(max-width:520px){.consent-row,.consent-actions{grid-template-columns:1fr}.consent-title{font-size:21px}}
-
-  
-    /* =========================================================
-       RESULT UI — simplified card layout
-       ========================================================= */
-    body {
-      padding: 22px 18px 40px;
-    }
-
-    .result-page-head {
-      width: min(100%, 980px);
-      text-align: center;
-      margin: 0 auto 18px;
-    }
-
-    .result-brand {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      margin-bottom: 8px;
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--orange);
-    }
-
-    .result-brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    .result-page-head h2 {
-      margin: 0 0 4px;
-      font-size: clamp(28px, 4vw, 38px);
-      line-height: 1.08;
-      letter-spacing: -1.1px;
-    }
-
-    .result-page-head .sub {
-      margin: 0;
-    }
-
-    .main-layout {
-      display: grid;
-      grid-template-columns: 250px minmax(0, 1fr);
-      align-items: start;
-      gap: 28px;
-      width: min(100%, 1000px);
-      max-width: none;
-      margin: 0 auto;
-    }
-
-    .preview-column {
-      position: sticky;
-      top: 18px;
-      min-width: 0;
-    }
-
-    .result-wrapper {
-      width: 100%;
-      border-radius: 24px;
-      border: 2px solid var(--border);
-      background: #fff;
-      padding: 10px;
-      box-shadow: 0 14px 38px rgba(216, 75, 126, 0.14);
-    }
-
-    #resultCanvas {
-      width: 100% !important;
-      height: auto !important;
-      border-radius: 16px;
-    }
-
-    .preview-meta {
-      margin-top: 10px;
-      padding: 9px 11px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      color: var(--text2);
-      font-size: 11px;
-      font-weight: 700;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.86);
-    }
-
-    .action-panel {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .countdown-bar {
-      margin: 0;
-      min-height: 48px;
-      padding: 12px 16px;
-      border: 1.5px solid rgba(216, 75, 126, 0.34);
-      border-radius: 16px;
-      background: linear-gradient(135deg, #fffaf2, #fff7f4);
-      box-shadow: none;
-    }
-
-    .countdown-icon {
-      width: 22px;
-      height: 22px;
-      border: 2px solid var(--orange);
-      border-radius: 50%;
-      position: relative;
-      font-size: 0;
-    }
-
-    .countdown-icon::before {
-      content: "";
-      position: absolute;
-      left: 9px;
-      top: 4px;
-      width: 2px;
-      height: 7px;
-      background: var(--orange);
-      border-radius: 2px;
-    }
-
-    .countdown-icon::after {
-      content: "";
-      position: absolute;
-      left: 9px;
-      top: 10px;
-      width: 5px;
-      height: 2px;
-      background: var(--orange);
-      border-radius: 2px;
-      transform-origin: left center;
-      transform: rotate(32deg);
-    }
-
-    .countdown-text {
-      font-size: 12px;
-    }
-
-    .result-card {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 10px 28px rgba(29, 53, 87, 0.055);
-    }
-
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .card-title {
-      font-size: 13px;
-      font-weight: 950;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--orange);
-    }
-
-    .card-hint {
-      font-size: 11px;
-      line-height: 1.35;
-      font-weight: 700;
-      color: var(--text2);
-      text-align: right;
-    }
-
-    .btn {
-      min-height: 48px;
-      padding: 13px 17px;
-      border-radius: 15px;
-      font-size: 14px;
-    }
-
-    .btn-icon {
-      width: 22px;
-      flex: 0 0 22px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .ui-icon {
-      width: 21px;
-      height: 21px;
-      display: block;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 18px; height: 18px; display: block; flex: 0 0 auto;
+      fill: none; stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .ui-icon-sm { width: 15px; height: 15px; }
+
+    /* Sticky Topbar (DESIGN_GUIDE.md + Reference Layout) */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 20px;
+    }
+    .topbar-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .topbar-logo {
+      width: 36px; height: 36px; border-radius: 11px; object-fit: cover; flex-shrink: 0;
+      border: 1.5px solid var(--border); box-shadow: 0 3px 10px rgba(216,75,126,.18);
+    }
+    .topbar-title-row {
+      display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0;
+    }
+    .topbar-title {
+      font-size: 17px; font-weight: 900; letter-spacing: -0.35px; color: var(--text);
+    }
+    .topbar-sub {
+      font-size: 12.5px; color: var(--text2); font-weight: 600;
+    }
+    .topbar-right {
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0;
     }
 
-    .btn-download {
-      min-height: 58px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #f23868, #6532a5);
-      color: white;
-      box-shadow: 0 9px 24px rgba(126, 50, 152, 0.25);
+    /* Countdown Pill in Topbar */
+    .countdown-bar {
+      display: none; align-items: center; gap: 7px;
+      background: #FFF8E6; border: 1.5px solid rgba(229,184,66,0.55);
+      border-radius: 999px; padding: 7px 14px;
+      font-size: 12px; font-weight: 700; color: #7A4E00;
     }
-
-    .btn-download:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(126, 50, 152, 0.32);
+    .countdown-bar.visible { display: inline-flex; }
+    .countdown-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #B47B00; flex-shrink: 0;
     }
+    .countdown-text { font-size: 12px; font-weight: 600; color: #7A4E00; line-height: 1.2; }
+    .countdown-text span { font-weight: 900; color: #5C3A00; }
 
-    .other-downloads-label {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 15px 0 12px;
-      color: var(--orange);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
+    .foto-lagi-btn {
+      background: var(--navy); color: #fff; border: none;
+      border-radius: 999px; padding: 9px 16px; font-size: 13px; font-weight: 800;
+      font-family: inherit; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 4px 14px rgba(29,53,87,.22);
+      transition: transform .15s, opacity .15s, box-shadow .15s;
     }
+    .foto-lagi-btn:hover { transform: translateY(-1px); opacity: .94; box-shadow: 0 6px 18px rgba(29,53,87,.28); }
 
-    .other-downloads-label::before,
-    .other-downloads-label::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: var(--border);
-    }
-
-    .download-grid {
+    /* Main 3-Column Desktop Layout (2-Column when editor hidden, e.g. vintage mode) */
+    .main-layout {
+      max-width: 1240px; margin: 22px auto 0; padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .main-layout:has(#resultEditor.is-ready) {
+      grid-template-columns: 260px 360px minmax(0, 1fr);
     }
 
-    .download-option {
-      min-width: 0;
-      min-height: 112px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 9px;
-      padding: 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      background: #fff;
-      color: var(--text);
-      text-align: left;
-      box-shadow: none;
+    /* Column 1: Preview Card */
+    .preview-column {
+      position: sticky; top: 74px; min-width: 0;
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 22px; padding: 14px;
+      box-shadow: 0 4px 18px rgba(29,53,87,.05);
+    }
+    .result-wrapper {
+      position: relative; width: 100%; border-radius: 14px; overflow: hidden;
+      background: var(--bg); border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #resultCanvas {
+      display: block; width: 100% !important; height: auto !important; border-radius: 12px;
+    }
+    #resultCanvas.result-editable { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    #resultCanvas.result-editable.is-dragging { cursor: grabbing; }
+    .loading-overlay {
+      position: absolute; inset: 0; background: rgba(255,248,252,0.92);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; font-size: 13px; color: var(--text2); font-weight: 700;
+    }
+    .spinner {
+      width: 36px; height: 36px; border: 3.5px solid var(--border);
+      border-top-color: var(--pink); border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .preview-meta {
+      margin-top: 12px; padding: 9px 12px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; color: var(--text2);
+      font-size: 12px; font-weight: 700; text-align: center;
     }
 
-    .download-option:hover:not(:disabled) {
-      border-color: var(--orange);
-      transform: translateY(-2px);
-    }
-
-    .download-option .btn-icon {
-      color: var(--orange);
-    }
-
-    .download-option .btn-label {
-      width: 100%;
-      flex: 0;
-      text-align: left;
-      font-size: 13px;
-      line-height: 1.3;
-    }
-
-    .download-option .btn-badge {
-      padding: 0;
-      background: transparent;
-      color: var(--text2);
-      font-size: 11px;
-      opacity: 1;
-    }
-
-    .progress-wrap {
-      width: 100%;
-      height: 4px;
+    /* Column 2: Atur Foto Card */
+    .result-editor {
       display: none;
-      margin-top: 7px;
-      overflow: hidden;
-      border-radius: 99px;
-      background: var(--border);
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 22px; padding: 18px;
+      box-shadow: 0 4px 18px rgba(29,53,87,.05);
+      min-width: 0;
+    }
+    .result-editor.is-ready {
+      display: flex; flex-direction: column;
+    }
+    .editor-head { margin-bottom: 12px; }
+    .editor-title { font-size: 16px; font-weight: 900; letter-spacing: -0.3px; color: var(--text); }
+    .editor-hint { margin-top: 3px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--text2); }
+
+    .editor-photo-tabs {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px; margin-bottom: 14px;
+    }
+    .editor-photo-tab {
+      appearance: none; border: 1.5px solid var(--border); background: var(--bg);
+      color: var(--text); border-radius: 11px; min-height: 36px; padding: 7px 6px;
+      font: 800 12px/1 'Segoe UI', system-ui, sans-serif; cursor: pointer;
+      transition: border-color .15s, background .15s, color .15s, box-shadow .15s;
+    }
+    .editor-photo-tab:hover { border-color: var(--pink); color: var(--pink); background: #fff; }
+    .editor-photo-tab.active {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 5px 14px rgba(216,75,126,.24);
     }
 
-    .progress-wrap.show {
-      display: block;
+    .editor-zoom-box {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 12px 13px; margin-bottom: 12px;
+    }
+    .editor-zoom-head {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px;
+    }
+    .editor-row-label { font-size: 12.5px; font-weight: 800; color: var(--text); }
+    .editor-value {
+      font-size: 11.5px; font-weight: 800; color: var(--pink);
+      background: var(--soft); border: 1px solid var(--border);
+      border-radius: 8px; padding: 2px 8px;
+    }
+    .editor-row {
+      display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px;
+      gap: 8px; align-items: center;
+    }
+    .editor-range { width: 100%; accent-color: var(--pink); cursor: pointer; }
+    .editor-icon-btn {
+      appearance: none; border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 10px; height: 34px; width: 34px; padding: 0;
+      font-size: 17px; font-weight: 900; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .editor-icon-btn:hover { border-color: var(--pink); color: var(--pink); background: var(--soft); }
+    .editor-icon-btn:active { transform: scale(.96); }
+
+    .editor-actions {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px; margin-bottom: 16px;
+    }
+    .editor-action-btn {
+      appearance: none; border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+      border-radius: 12px; min-height: 40px; padding: 8px 10px;
+      font: 800 12.5px/1.2 'Segoe UI', system-ui, sans-serif; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .editor-action-btn:hover { border-color: var(--pink); background: #fff; color: var(--pink); }
+    .editor-action-btn.active { background: var(--soft); border-color: var(--pink); color: var(--pink); }
+    .editor-action-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+
+    .editor-footer {
+      margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .editor-save {
+      width: 100%; min-height: 44px; border: 0; border-radius: 13px; padding: 11px 16px;
+      background: var(--navy); color: #fff;
+      font: 800 13.5px/1.2 'Segoe UI', system-ui, sans-serif; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 6px 18px rgba(29,53,87,.20);
+      transition: transform .15s, box-shadow .15s, opacity .15s;
+    }
+    .editor-save:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(29,53,87,.28); }
+    .editor-save:disabled { opacity: .45; cursor: default; box-shadow: none; }
+    .editor-sync-status {
+      margin-top: 8px; min-height: 16px; font-size: 11.5px; font-weight: 600;
+      line-height: 1.4; color: var(--text2); text-align: center;
     }
 
+    /* Column 3: Stacked Action Cards */
+    .action-panel {
+      min-width: 0; display: flex; flex-direction: column; gap: 16px;
+    }
+    .result-card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 22px; padding: 18px;
+      box-shadow: 0 4px 18px rgba(29,53,87,.05);
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.9px;
+      text-transform: uppercase; color: var(--text2);
+    }
+    .card-hint {
+      font-size: 11.5px; line-height: 1.3; font-weight: 600;
+      color: var(--text2); text-align: right;
+    }
+
+    .btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border: none; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 13.5px;
+      padding: 12px 16px; border-radius: 14px; transition: all .15s; width: 100%;
+    }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+    .btn-icon {
+      width: 20px; flex: 0 0 20px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-label { flex: 1; text-align: left; }
+    .btn-badge {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
+      background: rgba(255,255,255,0.22); padding: 3px 9px; border-radius: 999px;
+    }
+
+    /* Download Card */
+    .btn-download {
+      min-height: 48px;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff; box-shadow: 0 8px 22px rgba(216,75,126,.28);
+    }
+    .btn-download:hover:not(:disabled) {
+      transform: translateY(-1px); box-shadow: 0 11px 26px rgba(216,75,126,.36);
+    }
+    .download-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px; margin-top: 12px;
+    }
+    .download-col { min-width: 0; }
+    .download-option {
+      min-height: 88px; flex-direction: column; align-items: flex-start;
+      justify-content: space-between; gap: 6px; padding: 12px;
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 14px; color: var(--text); text-align: left;
+    }
+    .download-option:hover:not(:disabled) {
+      border-color: var(--pink); background: #fff; transform: translateY(-1px);
+    }
+    .download-option .btn-icon { color: var(--pink); }
+    .download-option .btn-label {
+      width: 100%; flex: 0; font-size: 12.5px; font-weight: 800; line-height: 1.25;
+    }
+    .download-option .btn-badge {
+      padding: 0; background: transparent; color: var(--text2); font-size: 11px; font-weight: 700;
+    }
+    .progress-wrap {
+      width: 100%; height: 4px; display: none; margin-top: 6px;
+      overflow: hidden; border-radius: 99px; background: var(--border);
+    }
+    .progress-wrap.show { display: block; }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--pink), var(--purple));
+      width: 0%; transition: width .3s; border-radius: 99px;
+    }
     .hint {
-      min-height: 0;
-      margin: 6px 0 0;
-      color: var(--text2);
-      font-size: 11px;
+      min-height: 0; margin: 4px 0 0; color: var(--text2); font-size: 11px; font-weight: 600;
     }
 
-    .choice-action-layout {
-      display: grid;
-      grid-template-columns: minmax(190px, .72fr) minmax(260px, 1.28fr);
-      align-items: center;
-      gap: 16px;
+    /* Print & Share Horizontal Action Rows (Matching Reference) */
+    .choice-action-row {
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      align-items: center; gap: 10px;
     }
-
-    .choice-block-label {
-      margin-bottom: 9px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
     .strip-selector {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      display: inline-grid; grid-template-columns: repeat(2, auto); gap: 6px;
     }
-
     .strip-option {
-      min-height: 47px;
-      padding: 10px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 13px;
-      background: white;
-      color: var(--text2);
-      font: inherit;
-      font-size: 13px;
-      font-weight: 850;
-      cursor: pointer;
-      transition: .18s ease;
+      min-height: 44px; padding: 9px 14px;
+      border: 1.5px solid var(--border); border-radius: 12px;
+      background: var(--bg); color: var(--text2);
+      font: 800 12.5px/1 'Segoe UI', system-ui, sans-serif;
+      cursor: pointer; white-space: nowrap; transition: .15s;
     }
-
-    .strip-option:hover {
-      border-color: var(--orange);
-      color: var(--orange);
-    }
-
+    .strip-option:hover { border-color: var(--pink); color: var(--pink); background: #fff; }
     .strip-option.active {
-      border-color: var(--orange);
-      background: rgba(216, 75, 126, 0.08);
-      color: var(--orange);
-      box-shadow: 0 3px 12px rgba(216, 75, 126, 0.10);
+      border-color: var(--pink); background: var(--soft); color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(216,75,126,.10);
     }
 
-    .action-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .btn-action-primary {
-      min-height: 58px;
-      color: white;
-      border-radius: 16px;
-      box-shadow: 0 8px 22px rgba(29, 53, 87, 0.16);
-    }
-
+    .btn-action-primary { min-height: 44px; border-radius: 12px; padding: 10px 15px; }
     .btn-print-main {
-      background: linear-gradient(135deg, #ffad1f, #ef7f45);
+      background: #FFF6DC; border: 1.5px solid rgba(229,184,66,0.65);
+      color: #6B4400; box-shadow: 0 4px 12px rgba(229,184,66,.16);
+    }
+    .btn-print-main:hover:not(:disabled) {
+      transform: translateY(-1px); background: #FFEFC2; border-color: var(--yellow);
+    }
+    .btn-print-main .btn-badge {
+      background: rgba(229,184,66,0.28); color: #6B4400;
     }
 
     .btn-share-main {
-      background: linear-gradient(135deg, #20adb7, #1D5D91);
+      background: var(--navy); color: #fff;
+      box-shadow: 0 6px 16px rgba(29,53,87,.18);
     }
-
-    .btn-action-primary:hover:not(:disabled) {
-      transform: translateY(-2px);
+    .btn-share-main:hover:not(:disabled) {
+      transform: translateY(-1px); opacity: .94;
     }
 
     .btn-qr {
-      min-height: 52px;
-      border-radius: 15px;
-      border: 1.5px solid #cad4e1;
-      color: var(--text);
-      box-shadow: none;
+      margin-top: 10px; min-height: 42px;
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 9px 14px; font-size: 12.5px; font-weight: 700; color: var(--text2);
+      justify-content: center; gap: 8px;
     }
-
     .btn-qr:hover:not(:disabled) {
-      border-color: var(--purple);
-      color: var(--purple);
-      transform: translateY(-1px);
-    }
-
-    .foto-lagi-btn {
-      min-height: 58px;
-      margin: 0;
-      border-radius: 18px;
-      color: var(--orange);
-      border-color: rgba(216, 75, 126, 0.48);
-      font-size: 16px;
-      font-weight: 900;
-      box-shadow: 0 7px 20px rgba(216, 75, 126, 0.09);
-    }
-
-    .legacy-action-buttons {
-      display: none !important;
+      border-color: var(--pink); color: var(--pink); background: var(--soft);
     }
 
     #statusMsg {
-      min-height: 18px;
-      margin: 0;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
+      min-height: 16px; text-align: center; font-size: 12px; font-weight: 700; color: var(--text2);
     }
 
-    .divider,
-    .section-label,
-    .result-action-group {
-      display: none;
-    }
+    .legacy-action-buttons { display: none !important; }
 
-    @media (max-width: 820px) {
-      body {
-        padding: 16px 12px 28px;
+    /* Toast */
+    #statusToast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--navy); color: #fff; padding: 12px 22px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; z-index: 999; transition: transform .3s;
+      box-shadow: 0 10px 28px rgba(0,0,0,.22); white-space: nowrap;
+    }
+    #statusToast.show { transform: translateX(-50%) translateY(0); }
+
+    /* QR Modal (DESIGN_GUIDE.md) */
+    .qr-modal-box {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 24px;
+      padding: 28px 24px 24px; max-width: 380px; width: 100%; text-align: center;
+      box-shadow: 0 24px 64px rgba(29,53,87,.26);
+      animation: qrPop .25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes qrPop { from { transform: scale(.9) translateY(16px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+    .qr-modal-title { font-size: 20px; font-weight: 900; color: var(--text); margin-bottom: 4px; letter-spacing: -0.4px; }
+    .qr-modal-sub { font-size: 13px; color: var(--text2); font-weight: 600; margin-bottom: 20px; line-height: 1.5; }
+    #qrcodeModal {
+      display: flex; justify-content: center; margin-bottom: 18px;
+      padding: 16px; background: var(--bg); border-radius: 18px; border: 1.5px solid var(--border);
+    }
+    #qrcodeModal canvas, #qrcodeModal img { border-radius: 10px; width: 220px !important; height: 220px !important; }
+    #qrStatus { font-size: 13px; color: var(--text2); font-weight: 700; margin-bottom: 18px; min-height: 18px; }
+    .btn-qr-close {
+      width: 100%; padding: 12px; border-radius: 12px; border: 1.5px solid var(--border2);
+      background: #fff; color: var(--text); font-size: 14px; font-weight: 800; font-family: inherit;
+      cursor: pointer; transition: .15s;
+    }
+    .btn-qr-close:hover { border-color: var(--pink); color: var(--pink); background: var(--soft); }
+
+    /* Consent Modal */
+    .consent-overlay { display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(29,53,87,.52); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 18px; }
+    .consent-box { width: 100%; max-width: 500px; background: #fff; border: 1.5px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: 0 24px 60px rgba(29,53,87,.24); color: var(--text); }
+    .consent-title { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; text-align: center; margin-bottom: 8px; }
+    .consent-desc { font-size: 13.5px; color: var(--text2); font-weight: 600; line-height: 1.5; text-align: center; margin-bottom: 16px; }
+    .consent-check { display: flex; gap: 10px; background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.45; font-weight: 700; }
+    .consent-check input { width: 18px; height: 18px; accent-color: var(--pink); flex: 0 0 auto; margin-top: 2px; }
+    .consent-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .consent-row input { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); font: inherit; font-size: 13.5px; color: var(--text); outline: none; }
+    .consent-row input:focus { border-color: var(--pink); background: #fff; }
+    .consent-note { font-size: 12px; color: var(--text2); line-height: 1.45; margin-bottom: 14px; }
+    .consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .consent-actions button { border: 0; border-radius: 14px; padding: 12px 16px; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .consent-actions .primary { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; }
+    .consent-actions .secondary { background: #fff; color: var(--text); border: 1.5px solid var(--border2); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .main-layout,
+      .main-layout:has(#resultEditor.is-ready) {
+        grid-template-columns: 260px minmax(0, 1fr);
       }
-
-      .main-layout {
+      .main-layout:has(#resultEditor.is-ready) .action-panel {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 780px) {
+      .topbar { padding: 10px 14px; }
+      .topbar-inner { flex-wrap: wrap; gap: 10px; }
+      .topbar-sub { display: none; }
+      .topbar-right { margin-left: auto; }
+      .countdown-bar { padding: 6px 11px; font-size: 11px; }
+      .main-layout,
+      .main-layout:has(#resultEditor.is-ready) {
         grid-template-columns: 1fr;
-        gap: 18px;
+        padding: 0 14px; margin-top: 14px; gap: 14px;
       }
-
       .preview-column {
-        position: static;
-        width: min(100%, 310px);
-        margin: 0 auto;
+        position: static; width: min(100%, 300px); margin: 0 auto;
       }
-
-      .choice-action-layout {
+      .choice-action-row {
         grid-template-columns: 1fr;
+      }
+      .strip-selector {
+        display: grid; grid-template-columns: 1fr 1fr;
       }
     }
-
-    @media (max-width: 560px) {
-      .result-card {
-        padding: 14px;
-        border-radius: 18px;
-      }
-
-      .card-head {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 5px;
-      }
-
-      .card-hint {
-        text-align: left;
-      }
-
-      .download-grid {
-        grid-template-columns: 1fr;
-      }
-
+    @media (max-width: 520px) {
+      .download-grid { grid-template-columns: 1fr; }
       .download-option {
-        min-height: 76px;
-        display: grid;
-        grid-template-columns: 28px 1fr auto;
-        align-items: center;
+        min-height: 54px; flex-direction: row; align-items: center;
       }
-
-      .download-option .btn-label {
-        text-align: left;
-      }
-
-      .strip-option {
-        min-height: 44px;
-      }
+      .download-option .btn-label { flex: 1; }
+      .consent-row, .consent-actions { grid-template-columns: 1fr; }
+      .consent-title { font-size: 20px; }
     }
-
-
-    /* Result photo editor (aligned with DESIGN_GUIDE.md) */
-    .result-editor {
-      margin-top: 14px;
-      width: min(100%, 420px);
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 4px 18px rgba(29,53,87,.05);
-      display: none;
-    }
-    .result-editor.is-ready { display: block; }
-    .editor-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:12px; }
-    .editor-title { font-size:15px; font-weight:900; letter-spacing:-0.25px; color:var(--text); }
-    .editor-hint { margin-top:3px; font-size:12px; font-weight:600; line-height:1.4; color:var(--text2); }
-    .editor-photo-tabs {
-      display:grid;
-      grid-template-columns:repeat(2, minmax(0, 1fr));
-      gap:8px;
-      margin-bottom:14px;
-    }
-    .editor-photo-tab {
-      appearance:none;
-      border:1.5px solid var(--border);
-      background:var(--bg);
-      color:var(--text);
-      border-radius:12px;
-      min-height:36px;
-      padding:8px 10px;
-      font:800 12.5px/1 'Segoe UI',system-ui,sans-serif;
-      cursor:pointer;
-      transition:border-color .15s, background .15s, color .15s, box-shadow .15s;
-    }
-    .editor-photo-tab:hover { border-color:var(--pink); color:var(--pink); background:#fff; }
-    .editor-photo-tab.active {
-      background:linear-gradient(135deg, var(--pink), var(--purple));
-      color:#fff;
-      border-color:transparent;
-      box-shadow:0 6px 16px rgba(216,75,126,.24);
-    }
-    .editor-zoom-box {
-      background:var(--bg);
-      border:1.5px solid var(--border);
-      border-radius:14px;
-      padding:10px 12px;
-      margin-bottom:12px;
-    }
-    .editor-zoom-head {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      margin-bottom:8px;
-    }
-    .editor-row {
-      display:grid;
-      grid-template-columns:34px minmax(0, 1fr) 34px;
-      gap:8px;
-      align-items:center;
-    }
-    .editor-row-label { font-size:12px; font-weight:800; color:var(--text); }
-    .editor-value {
-      font-size:11.5px; font-weight:800; color:var(--pink);
-      background:var(--soft); border:1px solid var(--border);
-      border-radius:8px; padding:2px 8px;
-    }
-    .editor-range { width:100%; accent-color:var(--pink); cursor:pointer; }
-    .editor-icon-btn {
-      appearance:none; border:1.5px solid var(--border); background:#fff; color:var(--text);
-      border-radius:10px; height:34px; width:34px; padding:0;
-      font-size:17px; font-weight:900; cursor:pointer;
-      display:inline-flex; align-items:center; justify-content:center;
-      transition:border-color .15s, color .15s, background .15s;
-    }
-    .editor-icon-btn:hover { border-color:var(--pink); color:var(--pink); background:var(--soft); }
-    .editor-icon-btn:active { transform:scale(.96); }
-    .editor-actions { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:10px; }
-    .editor-action-btn {
-      appearance:none; border:1.5px solid var(--border); background:var(--bg); color:var(--text);
-      border-radius:12px; min-height:40px; padding:8px 10px;
-      font:800 12px/1.2 'Segoe UI',system-ui,sans-serif; cursor:pointer;
-      display:inline-flex; align-items:center; justify-content:center; gap:6px;
-      transition:border-color .15s, background .15s, color .15s;
-    }
-    .editor-action-btn:hover { border-color:var(--pink); background:#fff; color:var(--pink); }
-    .editor-action-btn.active { background:var(--soft); border-color:var(--pink); color:var(--pink); }
-    .editor-action-btn svg { width:15px; height:15px; flex:0 0 auto; }
-    .editor-save {
-      margin-top:12px; width:100%; min-height:44px; border:0; border-radius:14px; padding:11px 16px;
-      background:linear-gradient(135deg, var(--pink), var(--purple));
-      color:#fff; font:800 13.5px/1.2 'Segoe UI',system-ui,sans-serif; cursor:pointer;
-      box-shadow:0 8px 20px rgba(216,75,126,.28);
-      transition:transform .15s, box-shadow .15s, opacity .15s;
-    }
-    .editor-save:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 10px 24px rgba(216,75,126,.36); }
-    .editor-save:disabled { opacity:.48; cursor:default; box-shadow:none; }
-    .editor-sync-status { margin-top:8px; min-height:16px; font-size:11px; font-weight:600; line-height:1.4; color:var(--text2); text-align:center; }
-    #resultCanvas.result-editable { cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
-    #resultCanvas.result-editable.is-dragging { cursor:grabbing; }
-    .editor-selected-outline { pointer-events:none; }
-    @media (max-width: 560px) {
-      .result-editor { width:100%; }
-    }
-
-</style>
+  </style>
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
   <script src="/beautify.js"></script>
@@ -878,16 +469,42 @@
 </head>
 <body>
 
-  <header class="result-page-head">
-    <div class="result-brand">
-      <img data-auth-logo src="/logo.png" alt="Lux Photobooth">
-      <span>Lux Photobooth</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <img data-auth-logo src="/logo.png" alt="Lux Photobooth" class="topbar-logo">
+        <div class="topbar-title-row">
+          <div class="topbar-title">Hasil Fotomu</div>
+          <div class="topbar-sub">· Download satuan atau semua sekaligus</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="countdown-bar" id="countdownBar">
+          <span class="countdown-icon" aria-hidden="true">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </span>
+          <div class="countdown-text">
+            Hapus otomatis <span id="countdownText">14 hari</span>
+          </div>
+        </div>
+
+        <button class="foto-lagi-btn" onclick="fotoLagi()">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+            <circle cx="12" cy="13" r="3"></circle>
+          </svg>
+          <span>Foto Lagi</span>
+        </button>
+      </div>
     </div>
-    <h2>Hasil Fotomu</h2>
-    <p class="sub">Download satuan atau semua sekaligus</p>
   </header>
 
   <main class="main-layout">
+    <!-- Column 1: Photostrip / Photobox Preview -->
     <aside class="preview-column">
       <div class="result-wrapper" id="resultWrapper">
         <canvas id="resultCanvas"></canvas>
@@ -897,50 +514,67 @@
         </div>
       </div>
       <div class="preview-meta" id="previewMeta">Photostrip hasil foto</div>
-
-      <section class="result-editor" id="resultEditor" aria-label="Atur posisi foto">
-        <div class="editor-head">
-          <div>
-            <div class="editor-title">Atur Foto</div>
-            <div class="editor-hint">Pilih foto, lalu drag untuk geser. Scroll atau cubit untuk zoom.</div>
-          </div>
-        </div>
-        <div class="editor-photo-tabs" id="editorPhotoTabs"></div>
-        <div class="editor-zoom-box">
-          <div class="editor-zoom-head">
-            <div class="editor-row-label">Zoom</div>
-            <div class="editor-value" id="editorZoomValue">100%</div>
-          </div>
-          <div class="editor-row">
-            <button class="editor-icon-btn" type="button" onclick="adjustResultZoom(-0.05)" aria-label="Zoom out">−</button>
-            <input class="editor-range" id="editorZoom" type="range" min="1" max="3" step="0.01" value="1" oninput="setResultZoom(this.value)">
-            <button class="editor-icon-btn" type="button" onclick="adjustResultZoom(0.05)" aria-label="Zoom in">+</button>
-          </div>
-        </div>
-        <div class="editor-actions">
-          <button class="editor-action-btn" type="button" onclick="rotateResultPhoto(-5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Putar Kiri</button>
-          <button class="editor-action-btn" type="button" onclick="rotateResultPhoto(5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> Putar Kanan</button>
-          <button class="editor-action-btn" id="editorFlipBtn" type="button" onclick="flipResultPhoto()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><path d="M12 20v2"/><path d="M12 14v2"/><path d="M12 8v2"/><path d="M12 2v2"/></svg> Flip</button>
-          <button class="editor-action-btn" type="button" onclick="resetResultPhoto()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset</button>
-        </div>
-        <button class="editor-save" id="editorSaveBtn" type="button" onclick="syncEditedResult()" disabled>Simpan Perubahan</button>
-        <div class="editor-sync-status" id="editorSyncStatus">Hasil awal sudah siap.</div>
-      </section>
     </aside>
 
-    <section class="action-panel">
-      <div class="countdown-bar" id="countdownBar">
-        <div class="countdown-icon" aria-hidden="true"></div>
-        <div class="countdown-text">
-          File akan dihapus otomatis dalam
-          <span id="countdownText">14 hari</span>
-          — download sekarang!
+    <!-- Column 2: Atur Foto Editor -->
+    <section class="result-editor" id="resultEditor" aria-label="Atur posisi foto">
+      <div class="editor-head">
+        <div class="editor-title">Atur Foto</div>
+        <div class="editor-hint">Drag untuk geser · Scroll atau cubit untuk zoom</div>
+      </div>
+
+      <div class="editor-photo-tabs" id="editorPhotoTabs"></div>
+
+      <div class="editor-zoom-box">
+        <div class="editor-zoom-head">
+          <div class="editor-row-label">Zoom</div>
+          <div class="editor-value" id="editorZoomValue">100%</div>
+        </div>
+        <div class="editor-row">
+          <button class="editor-icon-btn" type="button" onclick="adjustResultZoom(-0.05)" aria-label="Zoom out">−</button>
+          <input class="editor-range" id="editorZoom" type="range" min="1" max="3" step="0.01" value="1" oninput="setResultZoom(this.value)">
+          <button class="editor-icon-btn" type="button" onclick="adjustResultZoom(0.05)" aria-label="Zoom in">+</button>
         </div>
       </div>
 
+      <div class="editor-actions">
+        <button class="editor-action-btn" type="button" onclick="rotateResultPhoto(-5)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Putar Kiri
+        </button>
+        <button class="editor-action-btn" type="button" onclick="rotateResultPhoto(5)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          Putar Kanan
+        </button>
+        <button class="editor-action-btn" id="editorFlipBtn" type="button" onclick="flipResultPhoto()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><path d="M12 20v2"/><path d="M12 14v2"/><path d="M12 8v2"/><path d="M12 2v2"/></svg>
+          Flip
+        </button>
+        <button class="editor-action-btn" type="button" onclick="resetResultPhoto()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset
+        </button>
+      </div>
+
+      <div class="editor-footer">
+        <button class="editor-save" id="editorSaveBtn" type="button" onclick="syncEditedResult()" disabled>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span>Simpan Perubahan</span>
+        </button>
+        <div class="editor-sync-status" id="editorSyncStatus">Hasil awal sudah siap.</div>
+      </div>
+    </section>
+
+    <!-- Column 3: Download, Print & Share Cards -->
+    <section class="action-panel">
       <section class="result-card download-card">
         <div class="card-head">
           <div class="card-title">Download Satuan</div>
+          <div class="card-hint">JPG · MP4 · GIF</div>
         </div>
 
         <button class="btn btn-download" id="btnJpg" onclick="downloadJpg()" disabled>
@@ -955,25 +589,23 @@
           <span class="btn-badge">JPG</span>
         </button>
 
-        <div class="other-downloads-label">Pilihan Lainnya</div>
-
         <div class="download-grid">
-          <div>
+          <div class="download-col">
             <button class="btn download-option" id="btnLive" onclick="downloadLive()" disabled>
               <span class="btn-icon" aria-hidden="true">
                 <svg class="ui-icon" viewBox="0 0 24 24">
-                  <rect x="3" y="5" width="18" height="14" rx="3"></rect>
-                  <path d="m10 9 5 3-5 3z"></path>
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="10 8 16 12 10 16 10 8"></polygon>
                 </svg>
               </span>
-              <span class="btn-label">Download Live Fotostrip</span>
+              <span class="btn-label">Live Fotostrip</span>
               <span class="btn-badge">MP4</span>
             </button>
             <div class="progress-wrap" id="liveProgress"><div class="progress-fill" id="liveProgressFill"></div></div>
             <p class="hint" id="liveHint"></p>
           </div>
 
-          <div>
+          <div class="download-col">
             <button class="btn download-option" id="btnGif" onclick="downloadGif()" disabled>
               <span class="btn-icon" aria-hidden="true">
                 <svg class="ui-icon" viewBox="0 0 24 24">
@@ -983,24 +615,22 @@
                   <path d="M14 9h4"></path>
                 </svg>
               </span>
-              <span class="btn-label">Download GIF Animasi</span>
+              <span class="btn-label">GIF Animasi</span>
               <span class="btn-badge">GIF</span>
             </button>
             <div class="progress-wrap" id="gifProgress"><div class="progress-fill" id="gifProgressFill"></div></div>
             <p class="hint" id="gifHint"></p>
           </div>
 
-          <div>
+          <div class="download-col">
             <button class="btn download-option" id="btnZip" onclick="downloadZip()" disabled>
               <span class="btn-icon" aria-hidden="true">
                 <svg class="ui-icon" viewBox="0 0 24 24">
-                  <path d="M4 7 12 3l8 4-8 4z"></path>
-                  <path d="M4 7v10l8 4 8-4V7"></path>
-                  <path d="M12 11v10"></path>
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
                 </svg>
               </span>
-              <span class="btn-label">Download Semua (ZIP)</span>
-              <span class="btn-badge">JPG + MP4 + GIF</span>
+              <span class="btn-label">Semua (ZIP)</span>
+              <span class="btn-badge">JPG+MP4+GIF</span>
             </button>
             <div class="progress-wrap" id="zipProgress"><div class="progress-fill" id="zipProgressFill"></div></div>
           </div>
@@ -1013,13 +643,10 @@
           <div class="card-hint" id="printActionHint">buat file siap cetak 10×15</div>
         </div>
 
-        <div class="choice-action-layout">
-          <div>
-            <div class="choice-block-label">Pilih jumlah strip</div>
-            <div class="strip-selector" id="printStripSelector">
-              <button class="strip-option active" id="printMode1" type="button" onclick="setPrintMode(1)">1 Strip</button>
-              <button class="strip-option" id="printMode2" type="button" onclick="setPrintMode(2)">2 Strip</button>
-            </div>
+        <div class="choice-action-row">
+          <div class="strip-selector" id="printStripSelector">
+            <button class="strip-option active" id="printMode1" type="button" onclick="setPrintMode(1)">1 Strip</button>
+            <button class="strip-option" id="printMode2" type="button" onclick="setPrintMode(2)">2 Strip</button>
           </div>
 
           <button class="btn btn-action-primary btn-print-main" id="btnPrintSelected" onclick="printSelected()" disabled>
@@ -1039,57 +666,42 @@
       <section class="result-card" id="shareActionGroup">
         <div class="card-head">
           <div class="card-title">Share / Bagikan</div>
-          <div class="card-hint" id="shareActionHint">buat kirim ke WhatsApp, Telegram, atau download</div>
+          <div class="card-hint" id="shareActionHint">WhatsApp, Telegram, atau QR</div>
         </div>
 
-        <div class="choice-action-layout">
-          <div>
-            <div class="choice-block-label">Pilih jumlah strip</div>
-            <div class="strip-selector" id="shareStripSelector">
-              <button class="strip-option active" id="shareMode1" type="button" onclick="setShareMode(1)">1 Strip</button>
-              <button class="strip-option" id="shareMode2" type="button" onclick="setShareMode(2)">2 Strip</button>
-            </div>
+        <div class="choice-action-row">
+          <div class="strip-selector" id="shareStripSelector">
+            <button class="strip-option active" id="shareMode1" type="button" onclick="setShareMode(1)">1 Strip</button>
+            <button class="strip-option" id="shareMode2" type="button" onclick="setShareMode(2)">2 Strip</button>
           </div>
 
-          <div class="action-stack">
-            <button class="btn btn-action-primary btn-share-main" id="btnShareSelected" onclick="shareSelected()" disabled>
-              <span class="btn-icon" aria-hidden="true">
-                <svg class="ui-icon" viewBox="0 0 24 24">
-                  <path d="M12 16V3"></path>
-                  <path d="m7 8 5-5 5 5"></path>
-                  <rect x="4" y="12" width="16" height="9" rx="2"></rect>
-                </svg>
-              </span>
-              <span class="btn-label">Share Sekarang</span>
-              <span class="btn-badge">Share</span>
-            </button>
-
-            <button class="btn btn-qr" id="btnQR" onclick="bukaQR()" disabled>
-              <span class="btn-icon" aria-hidden="true">
-                <svg class="ui-icon" viewBox="0 0 24 24">
-                  <rect x="3" y="3" width="6" height="6"></rect>
-                  <rect x="15" y="3" width="6" height="6"></rect>
-                  <rect x="3" y="15" width="6" height="6"></rect>
-                  <path d="M15 15h2v2h-2zM19 15h2v6h-2M15 19h2v2h-2"></path>
-                </svg>
-              </span>
-              <span id="btnQRLabel">Menunggu foto selesai...</span>
-            </button>
-          </div>
+          <button class="btn btn-action-primary btn-share-main" id="btnShareSelected" onclick="shareSelected()" disabled>
+            <span class="btn-icon" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24">
+                <path d="M12 16V3"></path>
+                <path d="m7 8 5-5 5 5"></path>
+                <rect x="4" y="12" width="16" height="9" rx="2"></rect>
+              </svg>
+            </span>
+            <span class="btn-label">Share Sekarang</span>
+            <span class="btn-badge">Share</span>
+          </button>
         </div>
+
+        <button class="btn btn-qr" id="btnQR" onclick="bukaQR()" disabled>
+          <span class="btn-icon" aria-hidden="true">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="6" height="6"></rect>
+              <rect x="15" y="3" width="6" height="6"></rect>
+              <rect x="3" y="15" width="6" height="6"></rect>
+              <path d="M15 15h2v2h-2zM19 15h2v6h-2M15 19h2v2h-2"></path>
+            </svg>
+          </span>
+          <span id="btnQRLabel">Menunggu foto selesai...</span>
+        </button>
       </section>
 
       <p id="statusMsg"></p>
-
-      <button class="btn foto-lagi-btn" onclick="fotoLagi()">
-        <span class="btn-icon" aria-hidden="true">
-          <svg class="ui-icon" viewBox="0 0 24 24">
-            <path d="M4 8h4l2-3h4l2 3h4v11H4z"></path>
-            <circle cx="12" cy="13" r="4"></circle>
-          </svg>
-        </span>
-        <span class="btn-label">Foto Lagi</span>
-      </button>
 
       <!-- Tombol lama dipertahankan secara tersembunyi agar fungsi internal lama tetap kompatibel. -->
       <div class="legacy-action-buttons" aria-hidden="true">
@@ -1114,14 +726,14 @@
     </div>
     <div class="consent-note">Isi salah satu akun media sosial agar kami dapat memberikan credit atau melakukan tag apabila foto dipublikasikan. Pengisian akun bersifat opsional.</div>
     <div class="consent-actions">
-      <button class="primary" onclick="submitResultConsent()">Simpan & Lanjut</button>
+      <button class="primary" onclick="submitResultConsent()">Simpan &amp; Lanjut</button>
       <button class="secondary" onclick="skipResultConsent()">Lewati dan Lanjut</button>
     </div>
   </div>
 </div>
 
 <!-- QR MODAL -->
-<div id="qrModal" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.72);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px;">
+<div id="qrModal" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(29,53,87,0.62);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:24px;">
   <div class="qr-modal-box">
     <div class="qr-modal-title">Scan QR Code</div>
     <div class="qr-modal-sub">Scan pakai kamera HP untuk download foto</div>

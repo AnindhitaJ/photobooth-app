@@ -18,9 +18,9 @@
         custom: 'Tulis Sendiri',
         noPhoto: 'Belum ada foto. Foto akan masuk ke area kanan kartu.',
         hasPhoto: 'Foto sudah masuk ke kartu ✓',
-        takePicture: '📷 Ambil Foto',
-        exportPng: '⬇️ Export PNG',
-        save: '💾 Save'
+        takePicture: 'Ambil Foto',
+        exportPng: 'Export PNG',
+        save: 'Save'
       },
       en: {
         heroTitle: 'Create Your ID Card',
@@ -35,9 +35,9 @@
         custom: 'Write Your Own',
         noPhoto: 'No photo yet. Your picture will appear on the right side of the card.',
         hasPhoto: 'Photo added to the card ✓',
-        takePicture: '📷 Take Picture',
-        exportPng: '⬇️ Export PNG',
-        save: '💾 Save'
+        takePicture: 'Take Picture',
+        exportPng: 'Export PNG',
+        save: 'Save'
       }
     };
 
@@ -279,9 +279,11 @@
     function buildBeautifyGrid() {
       const grid = document.getElementById('beautifyGrid');
       if (!grid || typeof Beautify === 'undefined') return;
+      const offIco = '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>';
+      const sparkIco = '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>';
       grid.innerHTML = Object.entries(Beautify.PRESETS).map(([key, p]) => `
         <button class="theme-btn ${state.beautify === key ? 'active' : ''}" onclick="setBeautify('${key}')">
-          <div class="theme-swatch">${key === 'off' ? '🙅' : key === 'natural' ? '✨' : key === 'medium' ? '💄' : '🌸'}</div>
+          <div class="theme-swatch">${key === 'off' ? offIco : sparkIco}</div>
           <div class="theme-name">${p.label}</div>
         </button>
       `).join('');
@@ -297,7 +299,7 @@
       const grid = document.getElementById('themeGrid');
       grid.innerHTML = Object.entries(THEMES).map(([key, t]) => `
         <button class="theme-btn ${state.theme === key ? 'active' : ''}" onclick="setTheme('${key}')">
-          <div class="theme-swatch">${idThemeEmoji(key, t)}</div>
+          <div class="theme-swatch" data-lux-keep style="background:linear-gradient(135deg,${t.bg || '#fff'},${t.accent || t.card || '#fad0e4'})"></div>
           <div class="theme-name">${t.name}</div>
         </button>
       `).join('');

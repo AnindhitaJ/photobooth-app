@@ -3,207 +3,236 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  
   <script src="/lux-utils.js"></script>
   <script src="/ui-theme.js"></script>
   <meta name="robots" content="noindex, nofollow, noarchive">
-<link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#D84B7E">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D3557">
   <title>ID Card Photobooth</title>
   <style>
     :root {
-      --pink:#D84B7E; --yellow:#E5B842; --navy:#1D3557;
-      --bg:#FFF8FC; --card:#fff; --border:#f5c6da;
-      --text:#1D3557; --text2:#6b7fa3;
+      --orange: #D84B7E; --pink: #D84B7E; --yellow: #E5B842;
+      --purple: #1D3557; --navy: #1D3557;
+      --bg: #FFF8FC; --soft: #FFF0F6; --card: #ffffff; --border: #f5c6da; --border2: #fad0e4;
+      --text: #1D3557; --text2: #6b7fa3;
     }
-    * { box-sizing:border-box; margin:0; padding:0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    .ico { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex: 0 0 auto; }
+    .ico-sm { width: 15px; height: 15px; }
+    .inline-ico { display: inline-flex; align-items: center; gap: 7px; }
     body {
-      min-height:100vh; font-family:'Segoe UI', system-ui, sans-serif;
-      background:var(--bg); color:var(--text); padding-bottom:50px;
+      min-height: 100vh; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); padding-bottom: 50px;
     }
     body::before {
-      content:''; position:fixed; inset:0; z-index:-1;
-      background-image:radial-gradient(circle, rgba(216,75,126,.07) 1px, transparent 1px);
-      background-size:28px 28px;
+      content: ''; position: fixed; inset: 0; z-index: -1;
+      background-image: radial-gradient(circle, rgba(216,75,126,.06) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
+
+    /* Sticky Topbar (DESIGN_GUIDE.md) */
     .header {
-      position:sticky; top:0; z-index:30; background:white;
-      border-bottom:2px solid var(--border); padding:14px 18px;
-      display:flex; align-items:center; gap:12px; box-shadow:0 2px 14px rgba(216,75,126,.1);
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border); padding: 10px 20px;
     }
+    .header-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .btn-back {
-      width:40px; height:40px; border-radius:999px; border:2px solid var(--border);
-      background:#fff8fc; display:flex; align-items:center; justify-content:center;
-      text-decoration:none; color:var(--text); font-size:20px; font-weight:900;
+      background: #fff; border: 1.5px solid var(--border2); border-radius: 12px;
+      padding: 7px 14px; text-decoration: none; color: var(--text);
+      font-size: 13px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      transition: border-color .15s, color .15s, background .15s;
     }
-    .header-main { flex:1; }
+    .btn-back:hover { border-color: var(--pink); color: var(--pink); background: var(--soft); }
+    .header-main { min-width: 0; }
     .header-title {
-      font-size:18px; font-weight:950; letter-spacing:-.5px;
-      background:linear-gradient(135deg,var(--pink),var(--yellow));
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      font-size: 18px; font-weight: 900; letter-spacing: -0.4px; color: var(--text);
+      display: inline-flex; align-items: center; gap: 8px;
     }
-    .header-sub { font-size:12px; color:var(--text2); font-weight:700; margin-top:1px; }
+    .header-sub { font-size: 12px; color: var(--text2); font-weight: 600; margin-top: 1px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 11px; object-fit: cover; flex-shrink: 0;
+      border: 1.5px solid var(--border); box-shadow: 0 3px 10px rgba(216,75,126,.18);
+    }
+
     .wrap {
-      max-width:1280px; margin:0 auto; padding:22px 16px;
-      display:grid; grid-template-columns:420px 1fr; gap:20px;
+      max-width: 1240px; margin: 0 auto; padding: 18px 20px;
+      display: grid; grid-template-columns: 420px 1fr; gap: 18px;
+      align-items: start;
     }
-    @media(max-width:900px){ .wrap{grid-template-columns:1fr;} .preview-card{position:static!important;} }
+    @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } .preview-card { position: static!important; } }
 
     .card {
-      background:white; border:2px solid var(--border); border-radius:22px;
-      padding:20px; box-shadow:0 4px 22px rgba(216,75,126,.07);
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
+      padding: 18px; box-shadow: 0 4px 18px rgba(29,53,87,.05);
     }
-    .card + .card { margin-top:16px; }
+    .card + .card { margin-top: 16px; }
     .card-title {
-      font-size:13px; color:var(--text2); font-weight:950; letter-spacing:1.7px;
-      text-transform:uppercase; display:flex; align-items:center; gap:8px; margin-bottom:16px;
+      font-size: 11.5px; color: var(--text2); font-weight: 800; letter-spacing: 0.9px;
+      text-transform: uppercase; display: flex; align-items: center; gap: 7px; margin-bottom: 14px;
     }
-    .card-title::after { content:''; height:2px; flex:1; background:linear-gradient(90deg,var(--border),transparent); }
+    .card-title::after { content: ''; height: 1px; flex: 1; background: linear-gradient(90deg, var(--border), transparent); }
+
     .hero-card {
-      grid-column:1/-1; padding:18px 20px;
-      background:linear-gradient(135deg,#fff0f6,#fffbea); border-color:#f4b6d1;
-      display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+      grid-column: 1/-1; padding: 16px 20px;
+      background: var(--card); border-color: var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .hero-copy h2 { font-size:23px; font-weight:950; letter-spacing:-.6px; margin-bottom:4px; }
-    .hero-copy p { font-size:13px; color:var(--text2); line-height:1.55; font-weight:650; max-width:760px; }
-    .pill-tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .hero-copy h2 { font-size: 18px; font-weight: 900; letter-spacing: -0.35px; margin-bottom: 4px; color: var(--text); }
+    .hero-copy p { font-size: 13px; color: var(--text2); line-height: 1.5; font-weight: 600; max-width: 760px; }
+
+    .pill-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .pill {
-      border:2px solid var(--border); background:white; color:var(--text2);
-      border-radius:999px; padding:9px 13px; font-size:13px; font-weight:900;
-      cursor:pointer; transition:.18s;
+      border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+      border-radius: 12px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; font-family: inherit;
+      cursor: pointer; transition: .15s;
     }
-    .pill.active { border-color:var(--pink); background:#fff0f6; color:var(--pink); box-shadow:0 0 0 3px rgba(216,75,126,.12); }
-    label { display:block; font-size:12px; font-weight:900; color:var(--text); margin-bottom:7px; }
-    .field { margin-bottom:14px; }
+    .pill:hover { border-color: var(--pink); color: var(--pink); background: #fff; }
+    .pill.active { border-color: var(--pink); background: var(--soft); color: var(--pink); box-shadow: 0 0 0 3px rgba(216,75,126,.10); }
+
+    label { display: block; font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 7px; }
+    .field { margin-bottom: 14px; }
     input, select, textarea {
-      width:100%; border:2px solid var(--border); border-radius:14px;
-      padding:11px 13px; font-size:14px; font-weight:750; color:var(--text);
-      background:white; outline:none; transition:.18s; font-family:inherit;
+      width: 100%; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 10px 13px; font-size: 13.5px; font-weight: 600; color: var(--text);
+      background: var(--bg); outline: none; transition: .15s; font-family: inherit;
     }
-    textarea { min-height:72px; resize:vertical; }
-    input:focus, select:focus, textarea:focus { border-color:var(--pink); box-shadow:0 0 0 3px rgba(216,75,126,.10); }
-    .row-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .inline-row { display:flex; gap:8px; align-items:center; }
-    .inline-row input, .inline-row select { flex:1; }
+    textarea { min-height: 72px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--pink); background: #fff; box-shadow: 0 0 0 3px rgba(216,75,126,.08); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .inline-row { display: flex; gap: 8px; align-items: center; }
+    .inline-row input, .inline-row select { flex: 1; }
     .small-btn {
-      border:0; background:linear-gradient(135deg,var(--pink),var(--yellow));
-      color:white; border-radius:999px; padding:10px 12px; font-size:13px; font-weight:950;
-      cursor:pointer; white-space:nowrap; box-shadow:0 5px 15px rgba(216,75,126,.22);
+      border: 0; background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff; border-radius: 12px; padding: 10px 13px; font-size: 12.5px; font-weight: 800; font-family: inherit;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      box-shadow: 0 5px 14px rgba(216,75,126,.22);
     }
     .ghost-btn {
-      border:2px solid var(--border); background:white; color:var(--text2);
-      border-radius:999px; padding:10px 12px; font-size:13px; font-weight:900; cursor:pointer;
+      border: 1.5px solid var(--border2); background: #fff; color: var(--text);
+      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer;
     }
     .btn-primary {
-      width:100%; border:0; border-radius:999px; padding:14px 16px; cursor:pointer;
-      background:linear-gradient(135deg,var(--pink),var(--yellow)); color:white;
-      font-size:15px; font-weight:950; box-shadow:0 8px 24px rgba(216,75,126,.32);
+      width: 100%; border: 0; border-radius: 14px; padding: 13px 16px; cursor: pointer;
+      background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff;
+      font-size: 14px; font-weight: 800; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 8px 22px rgba(216,75,126,.3);
+      transition: transform .15s, box-shadow .15s;
     }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(216,75,126,.4); }
     .btn-outline {
-      width:100%; border:2px solid var(--border); border-radius:999px; padding:12px 16px; cursor:pointer;
-      background:white; color:var(--text); font-size:14px; font-weight:900;
+      width: 100%; border: 1.5px solid var(--border2); border-radius: 12px; padding: 11px 14px; cursor: pointer;
+      background: #fff; color: var(--text); font-size: 13px; font-weight: 800; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: border-color .15s, color .15s, background .15s;
     }
-    .btn-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
-    .photo-box {
-      border:2px dashed var(--border); background:#fff8fc; border-radius:18px; padding:14px; text-align:center;
-    }
-    .photo-status { font-size:12px; color:var(--text2); font-weight:800; margin-top:8px; }
-    .theme-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; }
-    .theme-btn {
-      border:2px solid var(--border); background:white; border-radius:15px; padding:10px;
-      cursor:pointer; text-align:left; transition:.18s; min-height:64px;
-    }
-    .theme-btn.active { border-color:var(--pink); box-shadow:0 0 0 3px rgba(216,75,126,.12); }
-    .theme-swatch { width:42px; height:42px; border-radius:14px; margin-bottom:8px; border:2px solid rgba(255,255,255,.85); background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.10); display:grid; place-items:center; font-size:22px; }
-    .theme-name { font-size:12px; font-weight:950; color:var(--text); line-height:1.2; }
-    .preview-card { position:sticky; top:86px; }
-    .canvas-wrap {
-      background:#f1f5f9; border:2px solid var(--border); border-radius:20px;
-      padding:18px; display:flex; align-items:center; justify-content:center;
-      min-height:430px; overflow:hidden;
-      background-image:repeating-conic-gradient(#f7f7f7 0% 25%,#eeeeee 0% 50%);
-      background-size:22px 22px;
-    }
-    #idCanvas { width:100%; max-width:760px; border-radius:18px; box-shadow:0 18px 45px rgba(29,53,87,.18); background:white; }
-    .preview-meta {
-      margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;
-    }
-    .chip { border:2px solid var(--border); border-radius:999px; padding:6px 10px; background:white; color:var(--text2); font-size:12px; font-weight:850; }
-    .chip span { color:var(--pink); }
-    .history-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; }
-    .history-item { border:2px solid var(--border); border-radius:18px; padding:10px; background:#fff8fc; }
-    .history-item img { width:100%; border-radius:12px; display:block; background:white; }
-    .history-title { font-size:12px; font-weight:950; margin:8px 0 2px; }
-    .history-date { font-size:10px; color:var(--text2); font-weight:800; margin-bottom:8px; }
-    .history-actions { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-    .history-actions button { border:0; border-radius:999px; padding:8px 8px; font-size:11px; font-weight:900; cursor:pointer; }
-    .history-actions .print { background:var(--pink); color:white; }
-    .history-actions .delete { background:#fee2e2; color:#dc2626; }
-    .print-modal {
-      display:none; position:fixed; inset:0; z-index:1100;
-      background:rgba(15,23,42,.62); align-items:center; justify-content:center;
-      padding:18px;
-    }
-    .print-modal.show { display:flex; }
-    .print-dialog {
-      width:min(420px,100%); background:white; border:2px solid var(--border);
-      border-radius:24px; padding:22px; box-shadow:0 24px 70px rgba(0,0,0,.25);
-      text-align:center;
-    }
-    .print-dialog h3 { font-size:20px; font-weight:950; margin-bottom:8px; color:var(--text); }
-    .print-dialog p { font-size:13px; font-weight:750; color:var(--text2); line-height:1.5; margin-bottom:16px; }
-    .print-choice { display:grid; gap:10px; }
-    .print-choice button {
-      border-radius:18px; padding:14px; border:2px solid var(--border);
-      background:#fff8fc; cursor:pointer; font-size:14px; font-weight:950; color:var(--text);
-      text-align:left;
-    }
-    .print-choice button strong { display:block; color:var(--pink); margin-bottom:3px; }
-    .print-choice button span { display:block; color:var(--text2); font-size:12px; line-height:1.35; }
-    .toast {
-      position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(120px);
-      background:var(--navy); color:white; border-radius:999px; padding:12px 18px;
-      font-size:13px; font-weight:900; box-shadow:0 12px 32px rgba(0,0,0,.2);
-      transition:.25s; z-index:1200;
-    }
-    .toast.show { transform:translateX(-50%) translateY(0); }
-  
-    /* Hide created ID card history from user-facing UI */
-    #historyPanel,
-    #historyGrid,
-    #historyEmpty,
-    [onclick="setView('history')"],
-    .history-grid {
-      display: none !important;
-    }
+    .btn-outline:hover { border-color: var(--pink); color: var(--pink); background: var(--soft); }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 
-  
-    /* Sticky preview: desktop = kolom preview menempel; mobile = preview menempel di bawah header, panel edit di-scroll */
-    .wrap { align-items:start; }
-    @media(max-width:900px){
-      .wrap { display:flex; flex-direction:column; gap:12px; padding-top:0; }
-      .wrap .preview-card { position:sticky!important; top:70px; z-index:25; order:-1; background:var(--bg); padding:8px 16px 6px; margin:0 -16px; box-shadow:0 8px 14px -10px rgba(29,53,87,.35); }
-      .preview-card > .card { padding:8px; border-radius:16px; }
-      .preview-card .card-title, .preview-card .preview-meta { display:none; }
-      .preview-card .canvas-wrap { min-height:0!important; padding:6px; border-radius:12px; }
-      .preview-card #idCanvas { width:auto; max-width:100%; height:min(30vh,58vw); }
-      .preview-card .btn-row { margin-top:8px; gap:6px; } .preview-card .btn-row button { padding:8px 6px; font-size:12px; }
+    .photo-box {
+      border: 1.5px dashed var(--border); background: var(--bg); border-radius: 16px; padding: 14px; text-align: center;
+      display: flex; flex-direction: column; gap: 8px;
     }
-</style>
+    .photo-status { font-size: 12px; color: var(--text2); font-weight: 600; margin-top: 2px; }
+
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .theme-btn {
+      border: 1.5px solid var(--border); background: var(--bg); border-radius: 14px; padding: 10px 12px;
+      cursor: pointer; text-align: left; font-family: inherit; transition: .15s; min-height: 58px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .theme-btn:hover { border-color: var(--pink); background: #fff; }
+    .theme-btn.active { border-color: var(--pink); background: var(--soft); box-shadow: 0 0 0 3px rgba(216,75,126,.10); }
+    .theme-swatch {
+      width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+      border: 1.5px solid rgba(29,53,87,.16); background: #fff;
+      display: inline-flex; align-items: center; justify-content: center; color: var(--pink);
+    }
+    .theme-name { font-size: 12.5px; font-weight: 800; color: var(--text); line-height: 1.2; }
+
+    .preview-card { position: sticky; top: 74px; }
+    .canvas-wrap {
+      background: #f4f4f6; border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 18px; display: flex; align-items: center; justify-content: center;
+      min-height: 430px; overflow: hidden;
+      background-image: repeating-conic-gradient(#f7f7f9 0% 25%, #ececef 0% 50%);
+      background-size: 22px 22px;
+    }
+    #idCanvas { width: 100%; max-width: 760px; border-radius: 16px; box-shadow: 0 14px 36px rgba(29,53,87,.16); background: #fff; }
+    .preview-meta { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; background: var(--soft); color: var(--text2); font-size: 11.5px; font-weight: 700; }
+    .chip span { color: var(--pink); font-weight: 800; }
+
+    .print-modal {
+      display: none; position: fixed; inset: 0; z-index: 1100;
+      background: rgba(29,53,87,.54); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 18px;
+    }
+    .print-modal.show { display: flex; }
+    .print-dialog {
+      width: min(420px, 100%); background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 24px; padding: 24px; box-shadow: 0 24px 60px rgba(29,53,87,.28);
+      text-align: center;
+    }
+    .print-dialog h3 { font-size: 19px; font-weight: 900; margin-bottom: 6px; color: var(--text); }
+    .print-dialog p { font-size: 13px; font-weight: 600; color: var(--text2); line-height: 1.5; margin-bottom: 16px; }
+    .print-choice { display: grid; gap: 10px; }
+    .print-choice button {
+      border-radius: 16px; padding: 14px; border: 1.5px solid var(--border);
+      background: var(--bg); cursor: pointer; font-size: 14px; font-weight: 800; font-family: inherit; color: var(--text);
+      text-align: left; transition: border-color .15s, background .15s;
+    }
+    .print-choice button:hover { border-color: var(--pink); background: #fff; }
+    .print-choice button strong { display: block; color: var(--pink); margin-bottom: 3px; }
+    .print-choice button span { display: block; color: var(--text2); font-size: 12px; font-weight: 600; line-height: 1.35; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(120px);
+      background: var(--navy); color: #fff; border-radius: 999px; padding: 12px 18px;
+      font-size: 13px; font-weight: 800; box-shadow: 0 12px 32px rgba(0,0,0,.2);
+      transition: .25s; z-index: 1200;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Hide created ID card history from user-facing UI */
+    #historyPanel, #historyGrid, #historyEmpty, [onclick="setView('history')"], .history-grid { display: none !important; }
+
+    @media (max-width: 900px) {
+      .header { padding: 10px 14px; }
+      .wrap { display: flex; flex-direction: column; gap: 12px; padding: 0 14px 24px; }
+      .wrap .preview-card { position: sticky!important; top: 64px; z-index: 25; order: -1; background: var(--bg); padding: 8px 14px 6px; margin: 0 -14px; box-shadow: 0 8px 14px -10px rgba(29,53,87,.35); }
+      .preview-card > .card { padding: 8px; border-radius: 16px; }
+      .preview-card .card-title, .preview-card .preview-meta { display: none; }
+      .preview-card .canvas-wrap { min-height: 0!important; padding: 6px; border-radius: 12px; }
+      .preview-card #idCanvas { width: auto; max-width: 100%; height: min(30vh, 58vw); }
+      .preview-card .btn-row { margin-top: 8px; gap: 6px; }
+      .preview-card .btn-row button { padding: 8px 6px; font-size: 12px; }
+    }
+  </style>
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
   <script src="/photo-storage.js"></script>
   <script src="/product-photo-flow.js"></script>
 </head>
 <body>
-  <div class="header">
-    <a class="btn-back" href="/app" title="Kembali">←</a>
-    <div class="header-main">
-      <div class="header-title">🪪 ID Card Photobooth</div>
-      <div class="header-sub">collectible pastel card · kamera langsung · print 10×15</div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="btn-back" href="/app" title="Kembali"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Beranda</a>
+        <div class="header-main">
+          <div class="header-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M6 16c.5-1.5 3.5-1.5 4 0"/><path d="M14 10h4"/><path d="M14 14h4"/></svg> ID Card Photobooth</div>
+          <div class="header-sub">collectible pastel card · kamera langsung · print 10×15</div>
+        </div>
+      </div>
+      <img data-auth-logo src="/logo.png" alt="Logo" class="brand-logo">
     </div>
-    <img data-auth-logo src="/logo.png" alt="Logo" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
-  </div>
+  </header>
 
   <div class="wrap">
     <div class="card hero-card">
@@ -219,7 +248,7 @@
 
     <div id="createPanel">
       <div class="card">
-        <div class="card-title">🌐 Language / Bahasa</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Language / Bahasa</div>
         <div class="pill-tabs">
           <button class="pill active" id="langId" onclick="setLang('id')">Indonesia</button>
           <button class="pill" id="langEn" onclick="setLang('en')">English</button>
@@ -227,11 +256,11 @@
       </div>
 
       <div class="card">
-        <div class="card-title">📸 Photo Input</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Photo Input</div>
         <div class="photo-box">
-          <button class="btn-primary" id="btnTakePicture" onclick="mulaiAmbilFoto()">📷 Ambil Foto</button>
-          <label class="btn-outline" style="display:flex;align-items:center;justify-content:center;cursor:pointer;">
-            ⬆️ Upload Foto
+          <button class="btn-primary" id="btnTakePicture" onclick="mulaiAmbilFoto()">Ambil Foto</button>
+          <label class="btn-outline" style="cursor:pointer;margin-bottom:0;">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Upload Foto
             <input type="file" accept="image/*" style="display:none;" onchange="uploadPhoto(event)">
           </label>
           <div class="photo-status" id="photoStatus">Belum ada foto. Foto akan masuk ke area kanan kartu.</div>
@@ -239,7 +268,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title">📝 Data Card</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Data Card</div>
         <div class="field">
           <label id="labelNickname">Nama Panggilan</label>
           <input id="nickname" maxlength="20" placeholder="contoh: Dhita" oninput="handleNicknameInput()">
@@ -256,7 +285,7 @@
           <label id="labelRole">Peran</label>
           <div class="inline-row">
             <select id="roleSelect" onchange="setSelectOrCustom('role')"></select>
-            <button class="small-btn" onclick="randomizeField('role')">🎲</button>
+            <button class="small-btn" onclick="randomizeField('role')" aria-label="Acak peran"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" x2="21" y1="20" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" x2="21" y1="15" y2="21"/><line x1="4" x2="9" y1="4" y2="9"/></svg></button>
           </div>
           <input id="roleCustom" style="display:none;margin-top:8px;" placeholder="Tulis sendiri" oninput="setCustomValue('role')">
         </div>
@@ -265,7 +294,7 @@
           <label id="labelMood">Mood</label>
           <div class="inline-row">
             <select id="moodSelect" onchange="setSelectOrCustom('mood')"></select>
-            <button class="small-btn" onclick="randomizeField('mood')">🎲</button>
+            <button class="small-btn" onclick="randomizeField('mood')" aria-label="Acak mood"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" x2="21" y1="20" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" x2="21" y1="15" y2="21"/><line x1="4" x2="9" y1="4" y2="9"/></svg></button>
           </div>
           <input id="moodCustom" style="display:none;margin-top:8px;" placeholder="Tulis sendiri" oninput="setCustomValue('mood')">
         </div>
@@ -274,26 +303,26 @@
           <label id="labelFunFact">Fakta Unik</label>
           <div class="inline-row">
             <select id="funFactSelect" onchange="setSelectOrCustom('funFact')"></select>
-            <button class="small-btn" onclick="randomizeField('funFact')">🎲</button>
+            <button class="small-btn" onclick="randomizeField('funFact')" aria-label="Acak fakta unik"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" x2="21" y1="20" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" x2="21" y1="15" y2="21"/><line x1="4" x2="9" y1="4" y2="9"/></svg></button>
           </div>
           <textarea id="funFactCustom" style="display:none;margin-top:8px;" placeholder="Tulis sendiri" oninput="setCustomValue('funFact')"></textarea>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">💄 Percantik Wajah</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg> Percantik Wajah</div>
         <div class="theme-grid" id="beautifyGrid"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">🎨 Color Theme</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> Color Theme</div>
         <div class="theme-grid" id="themeGrid"></div>
       </div>
     </div>
 
     <div class="preview-card">
       <div class="card">
-        <div class="card-title">👁️ Live Preview</div>
+        <div class="card-title"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Live Preview</div>
         <div class="canvas-wrap">
           <canvas id="idCanvas" width="1012" height="638"></canvas>
         </div>
@@ -303,21 +332,19 @@
           <div class="chip">Print: <span>10×15 cm</span></div>
         </div>
         <div class="btn-row">
-          <button class="btn-primary" id="btnExport" onclick="exportIdCard('png')">⬇️ Export PNG</button>
-          <button class="btn-outline" onclick="exportIdCard('jpg')">⬇️ JPG</button>
-          <button class="btn-outline" id="btnPrint" onclick="printIdCard()">🖨️ Cetak</button>
-          <button class="btn-outline" onclick="saveCard()">💾 Save</button>
+          <button class="btn-primary" id="btnExport" onclick="exportIdCard('png')">Export PNG</button>
+          <button class="btn-outline" onclick="exportIdCard('jpg')"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> JPG</button>
+          <button class="btn-outline" id="btnPrint" onclick="printIdCard()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg> Cetak</button>
+          <button class="btn-outline" onclick="saveCard()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save</button>
         </div>
       </div>
 
       <div class="card" id="historyPanel" style="display:none;">
-        <div class="card-title">🗂️ Created ID Cards</div>
+        <div class="card-title">Created ID Cards</div>
         <div id="historyEmpty" style="font-size:13px;color:var(--text2);font-weight:800;">Belum ada ID card tersimpan.</div>
         <div class="history-grid" id="historyGrid"></div>
       </div>
     </div>
-  </div>
-
   </div>
 
   <div class="print-modal" id="printSizeModal">
@@ -341,14 +368,13 @@
   <div class="toast" id="toast"></div>
 
   <script src="/idcard-page.js"></script>
-
   <script>
     window.LuxPhotoStorage?.requestPersistence?.().catch(() => {});
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').then(registration => registration.update()).catch(() => {});
     }
   </script>
-<script src="/local-camera.js"></script>
-<script src="/beautify.js"></script>
+  <script src="/local-camera.js"></script>
+  <script src="/beautify.js"></script>
 </body>
 </html>

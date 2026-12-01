@@ -19,8 +19,8 @@
   <style>
     :root {
       --orange: #D84B7E; --yellow: #E5B842; --green: #E5B842;
-      --pink: #D84B7E; --purple: #1D3557;
-      --bg: #FFF8FC; --card: #ffffff; --border: #fad0e4;
+      --pink: #D84B7E; --purple: #1D3557; --navy: #1D3557;
+      --bg: #FFF8FC; --soft: #FFF0F6; --card: #ffffff; --border: #f5c6da; --border2: #fad0e4;
       --text: #1D3557; --text2: #6b7fa3;
     }
     * { margin:0; padding:0; box-sizing:border-box; }
@@ -767,56 +767,107 @@
     }
 
 
-    /* Result photo editor v1.32 */
+    /* Result photo editor (aligned with DESIGN_GUIDE.md) */
     .result-editor {
-      margin-top: 12px;
+      margin-top: 14px;
       width: min(100%, 420px);
-      background: rgba(255,255,255,.96);
-      border: 1px solid rgba(29,53,87,.12);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: 0 10px 28px rgba(29,53,87,.09);
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 4px 18px rgba(29,53,87,.05);
       display: none;
     }
     .result-editor.is-ready { display: block; }
-    .editor-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px; }
-    .editor-title { font-size:14px; font-weight:900; color:var(--navy); }
-    .editor-hint { margin-top:2px; font-size:11px; line-height:1.45; color:var(--text2); }
-    .editor-photo-tabs { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px; }
+    .editor-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:12px; }
+    .editor-title { font-size:15px; font-weight:900; letter-spacing:-0.25px; color:var(--text); }
+    .editor-hint { margin-top:3px; font-size:12px; font-weight:600; line-height:1.4; color:var(--text2); }
+    .editor-photo-tabs {
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:8px;
+      margin-bottom:14px;
+    }
     .editor-photo-tab {
-      appearance:none; border:1px solid rgba(29,53,87,.18); background:#fff; color:var(--navy);
-      border-radius:999px; min-height:36px; padding:7px 12px; font:800 12px/1 'Segoe UI',Arial,sans-serif;
-      cursor:pointer; transition:.16s ease;
+      appearance:none;
+      border:1.5px solid var(--border);
+      background:var(--bg);
+      color:var(--text);
+      border-radius:12px;
+      min-height:36px;
+      padding:8px 10px;
+      font:800 12.5px/1 'Segoe UI',system-ui,sans-serif;
+      cursor:pointer;
+      transition:border-color .15s, background .15s, color .15s, box-shadow .15s;
     }
-    .editor-photo-tab.active { background:var(--navy); color:#fff; border-color:var(--navy); }
-    .editor-row { display:grid; grid-template-columns:62px 36px 1fr 36px 48px; gap:7px; align-items:center; margin:9px 0; }
-    .editor-row-label { font-size:12px; font-weight:800; color:var(--navy); }
-    .editor-value { text-align:right; font-size:11px; font-weight:800; color:var(--text2); }
-    .editor-range { width:100%; accent-color:var(--pink); }
+    .editor-photo-tab:hover { border-color:var(--pink); color:var(--pink); background:#fff; }
+    .editor-photo-tab.active {
+      background:linear-gradient(135deg, var(--pink), var(--purple));
+      color:#fff;
+      border-color:transparent;
+      box-shadow:0 6px 16px rgba(216,75,126,.24);
+    }
+    .editor-zoom-box {
+      background:var(--bg);
+      border:1.5px solid var(--border);
+      border-radius:14px;
+      padding:10px 12px;
+      margin-bottom:12px;
+    }
+    .editor-zoom-head {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:8px;
+    }
+    .editor-row {
+      display:grid;
+      grid-template-columns:34px minmax(0, 1fr) 34px;
+      gap:8px;
+      align-items:center;
+    }
+    .editor-row-label { font-size:12px; font-weight:800; color:var(--text); }
+    .editor-value {
+      font-size:11.5px; font-weight:800; color:var(--pink);
+      background:var(--soft); border:1px solid var(--border);
+      border-radius:8px; padding:2px 8px;
+    }
+    .editor-range { width:100%; accent-color:var(--pink); cursor:pointer; }
     .editor-icon-btn {
-      appearance:none; border:1px solid rgba(29,53,87,.15); background:#fff; color:var(--navy);
-      border-radius:10px; min-height:36px; padding:7px; font-size:17px; font-weight:900; cursor:pointer;
+      appearance:none; border:1.5px solid var(--border); background:#fff; color:var(--text);
+      border-radius:10px; height:34px; width:34px; padding:0;
+      font-size:17px; font-weight:900; cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center;
+      transition:border-color .15s, color .15s, background .15s;
     }
-    .editor-icon-btn:active { transform:scale(.97); }
-    .editor-actions { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-top:10px; }
+    .editor-icon-btn:hover { border-color:var(--pink); color:var(--pink); background:var(--soft); }
+    .editor-icon-btn:active { transform:scale(.96); }
+    .editor-actions { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:10px; }
     .editor-action-btn {
-      appearance:none; border:1px solid rgba(29,53,87,.15); background:#fff; color:var(--navy);
-      border-radius:11px; min-height:42px; padding:7px 5px; font:800 11px/1.15 'Segoe UI',Arial,sans-serif; cursor:pointer;
+      appearance:none; border:1.5px solid var(--border); background:var(--bg); color:var(--text);
+      border-radius:12px; min-height:40px; padding:8px 10px;
+      font:800 12px/1.2 'Segoe UI',system-ui,sans-serif; cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      transition:border-color .15s, background .15s, color .15s;
     }
-    .editor-action-btn.active { background:#fff1f6; border-color:rgba(216,75,126,.42); color:#b52f64; }
+    .editor-action-btn:hover { border-color:var(--pink); background:#fff; color:var(--pink); }
+    .editor-action-btn.active { background:var(--soft); border-color:var(--pink); color:var(--pink); }
+    .editor-action-btn svg { width:15px; height:15px; flex:0 0 auto; }
     .editor-save {
-      margin-top:10px; width:100%; min-height:42px; border:0; border-radius:11px; padding:9px 12px;
-      background:var(--navy); color:#fff; font:900 12px/1.2 'Segoe UI',Arial,sans-serif; cursor:pointer;
+      margin-top:12px; width:100%; min-height:44px; border:0; border-radius:14px; padding:11px 16px;
+      background:linear-gradient(135deg, var(--pink), var(--purple));
+      color:#fff; font:800 13.5px/1.2 'Segoe UI',system-ui,sans-serif; cursor:pointer;
+      box-shadow:0 8px 20px rgba(216,75,126,.28);
+      transition:transform .15s, box-shadow .15s, opacity .15s;
     }
-    .editor-save:disabled { opacity:.48; cursor:default; }
-    .editor-sync-status { margin-top:7px; min-height:16px; font-size:10px; line-height:1.4; color:var(--text2); text-align:center; }
+    .editor-save:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 10px 24px rgba(216,75,126,.36); }
+    .editor-save:disabled { opacity:.48; cursor:default; box-shadow:none; }
+    .editor-sync-status { margin-top:8px; min-height:16px; font-size:11px; font-weight:600; line-height:1.4; color:var(--text2); text-align:center; }
     #resultCanvas.result-editable { cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
     #resultCanvas.result-editable.is-dragging { cursor:grabbing; }
     .editor-selected-outline { pointer-events:none; }
     @media (max-width: 560px) {
       .result-editor { width:100%; }
-      .editor-row { grid-template-columns:56px 36px 1fr 36px 44px; gap:5px; }
-      .editor-actions { grid-template-columns:repeat(2,1fr); }
     }
 
 </style>
@@ -855,18 +906,22 @@
           </div>
         </div>
         <div class="editor-photo-tabs" id="editorPhotoTabs"></div>
-        <div class="editor-row">
-          <div class="editor-row-label">Zoom</div>
-          <button class="editor-icon-btn" type="button" onclick="adjustResultZoom(-0.05)" aria-label="Zoom out">−</button>
-          <input class="editor-range" id="editorZoom" type="range" min="1" max="3" step="0.01" value="1" oninput="setResultZoom(this.value)">
-          <button class="editor-icon-btn" type="button" onclick="adjustResultZoom(0.05)" aria-label="Zoom in">+</button>
-          <div class="editor-value" id="editorZoomValue">100%</div>
+        <div class="editor-zoom-box">
+          <div class="editor-zoom-head">
+            <div class="editor-row-label">Zoom</div>
+            <div class="editor-value" id="editorZoomValue">100%</div>
+          </div>
+          <div class="editor-row">
+            <button class="editor-icon-btn" type="button" onclick="adjustResultZoom(-0.05)" aria-label="Zoom out">−</button>
+            <input class="editor-range" id="editorZoom" type="range" min="1" max="3" step="0.01" value="1" oninput="setResultZoom(this.value)">
+            <button class="editor-icon-btn" type="button" onclick="adjustResultZoom(0.05)" aria-label="Zoom in">+</button>
+          </div>
         </div>
         <div class="editor-actions">
-          <button class="editor-action-btn" type="button" onclick="rotateResultPhoto(-5)">↶<br>Putar Kiri</button>
-          <button class="editor-action-btn" type="button" onclick="rotateResultPhoto(5)">↷<br>Putar Kanan</button>
-          <button class="editor-action-btn" id="editorFlipBtn" type="button" onclick="flipResultPhoto()">↔<br>Flip</button>
-          <button class="editor-action-btn" type="button" onclick="resetResultPhoto()">↺<br>Reset</button>
+          <button class="editor-action-btn" type="button" onclick="rotateResultPhoto(-5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Putar Kiri</button>
+          <button class="editor-action-btn" type="button" onclick="rotateResultPhoto(5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> Putar Kanan</button>
+          <button class="editor-action-btn" id="editorFlipBtn" type="button" onclick="flipResultPhoto()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><path d="M12 20v2"/><path d="M12 14v2"/><path d="M12 8v2"/><path d="M12 2v2"/></svg> Flip</button>
+          <button class="editor-action-btn" type="button" onclick="resetResultPhoto()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset</button>
         </div>
         <button class="editor-save" id="editorSaveBtn" type="button" onclick="syncEditedResult()" disabled>Simpan Perubahan</button>
         <div class="editor-sync-status" id="editorSyncStatus">Hasil awal sudah siap.</div>

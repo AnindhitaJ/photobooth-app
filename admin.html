@@ -17,44 +17,83 @@
   <style>
     :root {
       --orange: #D84B7E; --yellow: #E5B842; --green: #E5B842;
-      --pink: #D84B7E; --purple: #1D3557;
-      --bg: #FFF8FC; --card: #ffffff; --border: #fad0e4;
+      --pink: #D84B7E; --purple: #1D3557; --navy: #1D3557;
+      --bg: #FFF8FC; --soft: #FFF0F6; --card: #ffffff; --border: #f5c6da; --border2: #fad0e4;
       --text: #1D3557; --text2: #6b7fa3;
     }
     * { margin:0; padding:0; box-sizing:border-box; }
+    .ico { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex: 0 0 auto; }
+    .ico-sm { width: 15px; height: 15px; }
+    .ico-lg { width: 22px; height: 22px; }
+    .ico-xl { width: 28px; height: 28px; }
+    .inline-ico { display: inline-flex; align-items: center; gap: 7px; }
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg); color: var(--text);
-      min-height: 100vh; padding: 24px;
+      min-height: 100vh; padding: 0;
     }
     body::before {
       content: ''; position: fixed; inset: 0; z-index: -1;
-      background-image: radial-gradient(circle, rgba(216,75,126,0.07) 1px, transparent 1px);
+      background-image: radial-gradient(circle, rgba(216,75,126,0.06) 1px, transparent 1px);
       background-size: 28px 28px; background-color: var(--bg);
     }
+
+    /* STICKY TOPBAR (DESIGN_GUIDE.md) */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 20px;
+    }
+    .topbar-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+    .brand-inline { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 11px;
+      object-fit: cover; flex: 0 0 auto;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 3px 10px rgba(216,75,126,0.18);
+    }
+    .brand-name { font-size: 18px; font-weight: 900; letter-spacing: -0.4px; color: var(--text); white-space: nowrap; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .top-action-btn {
+      background: #fff; border: 1.5px solid var(--border2); border-radius: 12px;
+      padding: 7px 14px; font-size: 13px; font-weight: 800; color: var(--text);
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: inherit;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .top-action-btn:hover { border-color: var(--pink); color: var(--pink); background: var(--soft); }
 
     /* HEADER */
     .header {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
-      max-width: 1100px; margin-left: auto; margin-right: auto;
+      margin-bottom: 18px; flex-wrap: wrap; gap: 12px;
+      max-width: none;
     }
-    .header h1 { font-size: 22px; font-weight: 900; color: var(--text); }
-    .header p { font-size: 13px; color: var(--text2); margin-top: 2px; font-weight: 500; }
+    .header h1 { font-size: 20px; font-weight: 900; letter-spacing: -0.35px; color: var(--text); }
+    .header p { font-size: 12.5px; color: var(--text2); margin-top: 3px; font-weight: 600; }
 
-    /* BUTTONS */
+    /* BUTTONS (DESIGN_GUIDE.md) */
     .btn {
-      padding: 10px 20px; border-radius: 50px;
-      font-size: 14px; font-weight: 700;
-      cursor: pointer; border: none; transition: all 0.2s;
-      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 800; font-family: inherit;
+      cursor: pointer; border: none; transition: all 0.16s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--orange), var(--purple)); color: white; box-shadow: 0 4px 16px rgba(216,75,126,0.4); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(216,75,126,0.5); }
-    .btn-secondary { background: white; color: var(--text2); border: 2px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
-    .btn-success { background: linear-gradient(135deg, var(--green), #c9972a); color: white; box-shadow: 0 4px 16px rgba(229,184,66,0.35); }
-    .btn-success:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--pink), var(--purple)); color: white; border-radius: 14px; box-shadow: 0 8px 22px rgba(216,75,126,0.28); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(216,75,126,0.38); }
+    .btn-secondary { background: white; color: var(--text); border: 1.5px solid var(--border2); }
+    .btn-secondary:hover { border-color: var(--pink); color: var(--pink); background: var(--soft); }
+    .btn-success { background: linear-gradient(135deg, var(--pink), var(--purple)); color: white; border-radius: 14px; padding: 13px 18px; font-size: 14.5px; box-shadow: 0 8px 22px rgba(216,75,126,0.32); }
+    .btn-success:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(216,75,126,0.42); }
     /* Pemilih tema warna */
     .theme-picker { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:12px; }
     .theme-swatch { border:2px solid transparent; background:transparent; border-radius:14px; padding:8px 4px; cursor:pointer; text-align:center; font-family:inherit; transition:.15s; }
@@ -453,62 +492,66 @@
       background-image:radial-gradient(circle,rgba(216,75,126,0.07) 1px,transparent 1px);
       background-size:28px 28px;
     }
-    .al-icon { font-size:60px;margin-bottom:14px;animation:al-bounce 2s ease-in-out infinite; }
-    @keyframes al-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    .al-icon {
+      width: 64px; height: 64px; border-radius: 20px;
+      background: var(--soft); border: 1.5px solid var(--border); color: var(--pink);
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
     .al-title {
-      font-size:24px;font-weight:900;letter-spacing:-1px;margin-bottom:6px;
-      background:linear-gradient(135deg,var(--orange),var(--purple));
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      font-size:22px;font-weight:900;letter-spacing:-0.4px;margin-bottom:4px;
+      color: var(--text);
     }
-    .al-sub { font-size:14px;color:var(--text2);margin-bottom:28px;font-weight:500; }
+    .al-sub { font-size:13px;color:var(--text2);margin-bottom:22px;font-weight:600; }
     .al-card {
-      background:white;border:2px solid var(--border);border-radius:20px;
-      padding:26px 30px;width:100%;max-width:320px;
-      box-shadow:0 8px 32px rgba(216,75,126,0.12);
+      background:white;border:1.5px solid var(--border);border-radius:22px;
+      padding:24px 26px;width:100%;max-width:360px;
+      box-shadow:0 4px 18px rgba(29,53,87,0.06);
     }
-    .al-label { font-size:12px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;display:block;text-align:left; }
+    .al-label { font-size:11.5px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:0.9px;margin-bottom:8px;display:block;text-align:left; }
     .al-input {
-      width:100%;padding:13px 16px;border-radius:12px;border:2px solid var(--border);
-      background:#FFF8FC;font-size:22px;letter-spacing:8px;text-align:center;
+      width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--border);
+      background:var(--bg);font-size:18px;letter-spacing:6px;text-align:center;
       outline:none;color:var(--text);transition:border 0.2s;font-family:inherit;margin-bottom:12px;
     }
-    .al-input:focus { border-color:var(--orange); }
-    .al-error { color:#e94560;font-size:13px;font-weight:700;margin-bottom:12px;display:none;background:#fff0f3;border-radius:8px;padding:8px 12px; }
+    .al-input:focus { border-color:var(--pink); background:#fff; }
+    .al-error { color:#dc2626;font-size:13px;font-weight:700;margin-bottom:12px;display:none;background:#fee2e2;border:1.5px solid #fca5a5;border-radius:10px;padding:8px 12px; }
     .al-btn {
-      width:100%;padding:14px;border-radius:50px;
-      background:linear-gradient(135deg,var(--orange),var(--purple));
-      color:white;font-size:15px;font-weight:800;border:none;cursor:pointer;
-      transition:all 0.2s;box-shadow:0 6px 20px rgba(216,75,126,0.4);
+      width:100%;padding:13px 18px;border-radius:14px;
+      background:linear-gradient(135deg,var(--pink),var(--purple));
+      color:white;font-size:14.5px;font-weight:800;font-family:inherit;border:none;cursor:pointer;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      transition:all 0.16s;box-shadow:0 8px 22px rgba(216,75,126,0.32);
     }
-    .al-btn:hover { transform:translateY(-2px);box-shadow:0 10px 28px rgba(216,75,126,0.5); }
-    .al-back { margin-top:14px;background:none;border:none;cursor:pointer;color:var(--text2);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px; }
-    .al-back:hover { color:var(--orange); }
+    .al-btn:hover { transform:translateY(-2px);box-shadow:0 12px 28px rgba(216,75,126,0.42); }
+    .al-back { margin-top:16px;background:none;border:none;cursor:pointer;color:var(--text2);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;font-family:inherit; }
+    .al-back:hover { color:var(--pink); }
 
 
-    /* ── Admin Sidebar Layout ── */
+    /* ── Admin Sidebar Layout (DESIGN_GUIDE.md) ── */
     .admin-shell {
       max-width: 1240px;
-      margin: 24px auto 0;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: 250px minmax(0, 1fr);
-      gap: 20px;
+      gap: 18px;
       align-items: start;
-      padding: 0 18px 32px;
+      padding: 18px 20px 32px;
     }
     .admin-sidebar {
       position: sticky;
-      top: 18px;
+      top: 74px;
       z-index: 30;
-      background: white;
-      border: 2px solid var(--border);
+      background: var(--card);
+      border: 1.5px solid var(--border);
       border-radius: 22px;
       padding: 14px;
-      box-shadow: 0 8px 28px rgba(216,75,126,0.10);
+      box-shadow: 0 4px 18px rgba(29,53,87,0.05);
     }
     .admin-side-title {
-      font-size: 12px;
-      font-weight: 950;
-      letter-spacing: .9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
       color: var(--text2);
       text-transform: uppercase;
       margin: 4px 8px 10px;
@@ -516,63 +559,69 @@
     .admin-side-nav {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .admin-side-link {
       width: 100%;
-      border: 2px solid var(--border);
-      background: #fff;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
       color: var(--text);
-      border-radius: 16px;
-      padding: 12px 13px;
+      border-radius: 14px;
+      padding: 11px 13px;
       font-size: 13px;
-      font-weight: 900;
+      font-weight: 800;
       text-decoration: none;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
-      transition: all .18s ease;
+      gap: 9px;
+      transition: all .16s ease;
       font-family: inherit;
       text-align: left;
     }
     .admin-side-link:hover,
     .admin-side-link.active {
-      border-color: var(--orange);
-      background: linear-gradient(135deg, rgba(216,75,126,.12), rgba(229,184,66,.12));
-      color: var(--text);
-      transform: translateX(2px);
+      border-color: var(--pink);
+      background: var(--soft);
+      color: var(--pink);
+      box-shadow: 0 6px 18px rgba(216,75,126,0.10);
     }
     .admin-side-link.external {
       background: #fff;
-      border-color: var(--border);
-      color: var(--text);
+      border-color: var(--border2);
+      color: var(--text2);
+      margin-top: 4px;
+    }
+    .admin-side-link.external:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+      background: var(--soft);
     }
     .admin-main {
       min-width: 0;
     }
     .admin-section {
-      scroll-margin-top: 22px;
-      margin-bottom: 24px;
+      scroll-margin-top: 80px;
+      margin-bottom: 18px;
       display: none;
     }
     .admin-section.active-section {
       display: block;
     }
     .admin-section-card {
-      background: white;
-      border: 2px solid var(--border);
+      background: var(--card);
+      border: 1.5px solid var(--border);
       border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 8px 26px rgba(216,75,126,0.07);
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(29,53,87,0.05);
     }
     .admin-iframe-card {
-      background: white;
-      border: 2px solid var(--border);
+      background: var(--card);
+      border: 1.5px solid var(--border);
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 8px 26px rgba(216,75,126,0.07);
-      min-height: calc(100vh - 90px);
+      box-shadow: 0 4px 18px rgba(29,53,87,0.05);
+      min-height: calc(100vh - 110px);
     }
     .admin-iframe-head {
       display: flex;
@@ -580,22 +629,26 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 14px 16px;
-      border-bottom: 2px solid var(--border);
-      background: #fff8fc;
+      padding: 14px 18px;
+      border-bottom: 1.5px solid var(--border);
+      background: var(--bg);
     }
     .admin-iframe-title {
       font-size: 16px;
-      font-weight: 950;
+      font-weight: 900;
+      letter-spacing: -0.25px;
       color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
     .admin-iframe {
       width: 100%;
-      height: calc(100vh - 155px);
+      height: calc(100vh - 175px);
       min-height: 680px;
       border: 0;
       display: block;
-      background: #fff8fc;
+      background: var(--bg);
     }
     .admin-section-header {
       display: flex;
@@ -609,10 +662,10 @@
     .admin-section-header h2 {
       margin: 0;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
       .admin-shell {
         grid-template-columns: 1fr;
-        padding: 0 14px 28px;
+        padding: 14px 14px 28px;
       }
       .admin-sidebar {
         position: static;
@@ -623,6 +676,7 @@
       }
     }
     @media (max-width: 560px) {
+      .topbar { padding: 10px 14px; }
       .admin-side-nav {
         grid-template-columns: 1fr;
       }
@@ -630,24 +684,24 @@
 
     /* ── Membership Info ── */
     .membership-card {
-      background: linear-gradient(135deg, #ffffff, #fff8fc);
-      border: 2px solid var(--border);
-      border-radius: 20px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
       padding: 18px 20px;
-      margin: 0 0 16px;
+      margin: 0 0 18px;
       max-width: none;
-      box-shadow: 0 4px 18px rgba(216,75,126,0.08);
+      box-shadow: 0 4px 18px rgba(29,53,87,0.05);
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 14px;
       align-items: center;
     }
     .membership-label {
-      font-size: 12px;
-      font-weight: 900;
+      font-size: 11.5px;
+      font-weight: 800;
       color: var(--text2);
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       margin-bottom: 8px;
     }
     .membership-main {
@@ -659,42 +713,42 @@
     .membership-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
+      gap: 6px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 900;
+      font-size: 12.5px;
+      font-weight: 800;
     }
-    .membership-badge.pro { background:#d1fae5; color:#059669; border:2px solid #a7f3d0; }
-    .membership-badge.free { background:#e0f2fe; color:#0369a1; border:2px solid #bae6fd; }
-    .membership-badge.inactive { background:#fee2e2; color:#dc2626; border:2px solid #fca5a5; }
+    .membership-badge.pro { background:#d1fae5; color:#059669; border:1.5px solid #a7f3d0; }
+    .membership-badge.free { background:#e0f2fe; color:#0369a1; border:1.5px solid #bae6fd; }
+    .membership-badge.inactive { background:#fee2e2; color:#dc2626; border:1.5px solid #fca5a5; }
     .membership-detail {
       font-size: 13px;
       color: var(--text2);
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.45;
     }
     .membership-days {
-      min-width: 86px;
+      min-width: 88px;
       text-align: center;
-      background: white;
-      border: 2px solid var(--border);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
       border-radius: 16px;
-      padding: 10px 12px;
+      padding: 10px 14px;
     }
     .membership-days strong {
       display: block;
-      font-size: 24px;
+      font-size: 22px;
       line-height: 1;
-      color: var(--orange);
-      font-weight: 950;
+      color: var(--pink);
+      font-weight: 900;
     }
     .membership-days span {
       font-size: 11px;
       color: var(--text2);
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: .7px;
+      letter-spacing: 0.7px;
     }
     @media (max-width: 640px) {
       .membership-card { grid-template-columns: 1fr; }
@@ -703,13 +757,14 @@
 
     /* ── Profile Section ── */
     .profile-section {
-      background: white; border: 2px solid var(--border); border-radius: 20px;
-      padding: 24px; margin: 24px auto; max-width: 800px;
-      box-shadow: 0 2px 12px rgba(216,75,126,0.06);
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
+      padding: 22px; margin: 0 0 18px; max-width: none;
+      box-shadow: 0 4px 18px rgba(29,53,87,0.05);
     }
     .profile-title {
-      font-size: 14px; font-weight: 900; color: var(--text);
-      text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 18px;
+      font-size: 16px; font-weight: 900; color: var(--text);
+      letter-spacing: -0.25px; margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
     }
     .profile-grid {
       display: grid; grid-template-columns: 100px 1fr; gap: 20px; align-items: start;
@@ -757,12 +812,13 @@
     .toggle input:checked + .toggle-slider { background: var(--orange); }
     .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
     .btn-save-profile {
-      margin-top: 14px; padding: 11px 24px; border-radius: 50px;
-      background: linear-gradient(135deg, var(--orange), #1D3557);
-      color: white; font-size: 14px; font-weight: 800; border: none;
-      cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(216,75,126,0.35);
+      margin-top: 16px; padding: 13px 22px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: white; font-size: 14px; font-weight: 800; font-family: inherit; border: none;
+      cursor: pointer; transition: all 0.16s; box-shadow: 0 8px 22px rgba(216,75,126,0.32);
+      display: inline-flex; align-items: center; gap: 8px;
     }
-    .btn-save-profile:hover { transform: translateY(-1px); }
+    .btn-save-profile:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(216,75,126,0.42); }
     .btn-save-profile:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
     .profile-status { font-size: 13px; font-weight: 700; margin-top: 10px; display: none; }
     .profile-status.ok { color: #06a870; }
@@ -775,31 +831,48 @@
 
 <!-- ADMIN PIN LOCK -->
 <div id="adminLock">
-  <div class="al-icon">🔐</div>
+  <div class="al-icon"><svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
   <div class="al-title">Admin Panel</div>
   <div class="al-sub">Masukkan password login untuk mengakses admin</div>
   <div class="al-card">
     <label class="al-label" for="adminPin">Password Login</label>
     <input type="password" id="adminPin" class="al-input" placeholder="••••••" maxlength="64"
       autocomplete="current-password" onkeydown="if(event.key==='Enter') checkAdminPin()">
-    <div class="al-error" id="adminPinError">❌ PIN salah. Coba lagi.</div>
-    <button class="al-btn" onclick="checkAdminPin()">🔓 Masuk</button>
+    <div class="al-error" id="adminPinError">PIN salah. Coba lagi.</div>
+    <button class="al-btn" onclick="checkAdminPin()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg> Masuk</button>
   </div>
-  <button class="al-back" onclick="location.href='/template'">← Kembali ke App</button>
+  <button class="al-back" onclick="location.href='/app'"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Kembali ke App</button>
 </div>
 
 <div id="adminContent" style="display:none">
+  <!-- Sticky Topbar (DESIGN_GUIDE.md) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <div class="brand-inline">
+          <img data-auth-logo src="/logo.png" alt="LUX Photobooth" class="brand-logo">
+          <span data-auth-boothname class="brand-name">LUX Photobooth</span>
+        </div>
+        <span class="membership-badge" id="topPlanBadge" style="display:none;"></span>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="top-action-btn" onclick="window.location.href='/app'"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Dashboard</button>
+        <button type="button" class="top-action-btn" onclick="Auth.logout()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button>
+      </div>
+    </div>
+  </header>
+
   <div class="admin-shell">
     <aside class="admin-sidebar">
       <div class="admin-side-title">Admin Menu</div>
       <nav class="admin-side-nav">
-        <button type="button" class="admin-side-link active" data-section="profil-photobooth" onclick="showAdminSection('profil-photobooth', this)">👤 Profil Photobooth</button>
-        <button type="button" class="admin-side-link" data-section="ganti-password" onclick="showAdminSection('ganti-password', this)">🔐 Ganti Password</button>
-        <button type="button" class="admin-side-link" data-section="template-manager" onclick="showAdminSection('template-manager', this)">⚙️ Template Manager</button>
-        <button type="button" class="admin-side-link" data-section="business-analytics" onclick="showAdminEmbedded('business-analytics', this, '/analytics?embedded=1', '📊 Business Analytics')">📊 Business Analytics</button>
-        <button type="button" class="admin-side-link" data-section="content-sharing" onclick="showAdminEmbedded('content-sharing', this, '/content-sharing?embedded=1', '🤍 Content Sharing')">🤍 Content Sharing</button>
-        <button type="button" class="admin-side-link" data-section="tutorial-admin" onclick="showAdminEmbedded('tutorial-admin', this, '/tutorial?embedded=1', '📚 Tutorial')">📚 Tutorial</button>
-        <button type="button" class="admin-side-link external" onclick="window.location.href='/app'">← Kembali ke App</button>
+        <button type="button" class="admin-side-link active" data-section="profil-photobooth" onclick="showAdminSection('profil-photobooth', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profil Photobooth</button>
+        <button type="button" class="admin-side-link" data-section="ganti-password" onclick="showAdminSection('ganti-password', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Ganti Password</button>
+        <button type="button" class="admin-side-link" data-section="template-manager" onclick="showAdminSection('template-manager', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg> Template Manager</button>
+        <button type="button" class="admin-side-link" data-section="business-analytics" onclick="showAdminEmbedded('business-analytics', this, '/analytics?embedded=1', 'Business Analytics')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg> Business Analytics</button>
+        <button type="button" class="admin-side-link" data-section="content-sharing" onclick="showAdminEmbedded('content-sharing', this, '/content-sharing?embedded=1', 'Content Sharing')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Content Sharing</button>
+        <button type="button" class="admin-side-link" data-section="tutorial-admin" onclick="showAdminEmbedded('tutorial-admin', this, '/tutorial?embedded=1', 'Tutorial')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Tutorial</button>
+        <button type="button" class="admin-side-link external" onclick="window.location.href='/app'"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Kembali ke App</button>
       </nav>
     </aside>
     <main class="admin-main">
@@ -809,7 +882,7 @@
   <div>
     <div class="membership-label">Membership</div>
     <div class="membership-main">
-      <span class="membership-badge" id="membershipBadge">⏳ Memuat...</span>
+      <span class="membership-badge" id="membershipBadge">Memuat...</span>
       <span class="membership-detail" id="membershipDetail">Informasi membership akun ini akan muncul di sini.</span>
     </div>
   </div>
@@ -820,8 +893,8 @@
 </div>
 
 <!-- PROFILE SECTION -->
-<div class="profile-section admin-section active-section" id="profil-photobooth" style="max-width:none;margin:0 0 24px;">
-  <div class="profile-title">👤 Profil Photobooth</div>
+<div class="profile-section admin-section active-section" id="profil-photobooth">
+  <div class="profile-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profil Photobooth</div>
   <div class="profile-grid">
     <div class="logo-upload-wrap">
       <img id="logoPreview" class="logo-preview" src="/logo.png" alt="Logo"
@@ -872,15 +945,15 @@
       </div>
     </div>
   </div>
-  <button class="btn-save-profile" id="btnSaveProfile" onclick="saveProfile()">💾 Simpan Perubahan</button>
+  <button class="btn-save-profile" id="btnSaveProfile" onclick="saveProfile()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Simpan Perubahan</button>
   <div class="profile-status" id="profileStatus"></div>
 
 </div>
 
 <!-- PASSWORD SECTION -->
-<div class="profile-section admin-section" id="ganti-password" style="max-width:none;margin:0 0 24px;">
+<div class="profile-section admin-section" id="ganti-password">
   <div>
-    <div class="profile-title" style="margin-bottom:14px;">🔐 Ganti Password</div>
+    <div class="profile-title" style="margin-bottom:14px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Ganti Password</div>
     <div class="profile-fields">
       <div class="profile-field">
         <label>Password Baru</label>
@@ -892,19 +965,20 @@
           onkeydown="if(event.key==='Enter') gantiPassword()">
       </div>
     </div>
-    <button class="btn-save-profile" id="btnGantiPassword" onclick="gantiPassword()" style="background:linear-gradient(135deg,#1D3557,#D84B7E);margin-top:14px;">🔐 Ganti Password</button>
+    <button class="btn-save-profile" id="btnGantiPassword" onclick="gantiPassword()" style="margin-top:16px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Ganti Password</button>
     <div class="profile-status" id="passwordStatus"></div>
   </div>
 </div>
 
 <section class="admin-section" id="template-manager">
+<div class="admin-section-card">
 <div class="header">
   <div>
-    <h1>⚙️ Template Manager</h1>
+    <h1 class="inline-ico"><svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg> Template Manager</h1>
     <p>Upload dan kelola template photobooth (output 5×15 cm / 591×1772 px)</p>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
-    <button class="btn btn-secondary" onclick="window.location.href='/template'">← Kembali ke App</button>
+    <button class="btn btn-secondary" onclick="window.location.href='/template'"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Kembali ke App</button>
   </div>
 </div>
 
@@ -931,8 +1005,8 @@
     </div>
 
     <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
-      <div class="upload-icon">🖼️</div>
-      <strong>Klik atau drag & drop PNG template</strong>
+      <div class="upload-icon" style="color:var(--pink);margin-bottom:6px;"><svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg></div>
+      <strong>Klik atau drag &amp; drop PNG template</strong>
       <p>Ukuran ideal: 591×1772 px · Area foto: transparan atau hitam</p>
     </div>
     <input type="file" id="fileInput" accept="image/png">
@@ -949,8 +1023,8 @@
     <div class="product-type-box">
       <label>Jenis Template</label>
       <div class="product-type-row">
-        <button type="button" class="product-type-option active" id="productTypePhotostrip" onclick="selectProductType('photostrip')">🎞️ Photostrip</button>
-        <button type="button" class="product-type-option" id="productTypePhotobox" onclick="selectProductType('photobox')">🖼️ Photobox 4R</button>
+        <button type="button" class="product-type-option active inline-ico" style="justify-content:center;" id="productTypePhotostrip" onclick="selectProductType('photostrip')"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg> Photostrip</button>
+        <button type="button" class="product-type-option inline-ico" style="justify-content:center;" id="productTypePhotobox" onclick="selectProductType('photobox')"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Photobox 4R</button>
       </div>
       <div class="product-type-note" id="productTypeNote">Photostrip = template strip 5×15 dengan cetak 1/2 strip.</div>
     </div>
@@ -958,18 +1032,18 @@
     <div class="product-type-box">
       <label>Posisi Foto terhadap Template</label>
       <div class="product-type-row">
-        <button type="button" class="product-type-option active" id="photoLayerBehind" onclick="selectPhotoLayer('behind')">🖼️ Foto di Belakang</button>
-        <button type="button" class="product-type-option" id="photoLayerFront" onclick="selectPhotoLayer('front')">📷 Foto di Depan</button>
+        <button type="button" class="product-type-option active inline-ico" style="justify-content:center;" id="photoLayerBehind" onclick="selectPhotoLayer('behind')"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Foto di Belakang</button>
+        <button type="button" class="product-type-option inline-ico" style="justify-content:center;" id="photoLayerFront" onclick="selectPhotoLayer('front')"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Foto di Depan</button>
       </div>
       <div class="product-type-note" id="photoLayerNote">Mode belakang: template digambar di atas foto. Ini adalah perilaku default dan cocok untuk frame PNG transparan.</div>
     </div>
 
     <div class="editor-controls" id="editorControls" style="display:none">
-      <button class="btn btn-secondary btn-sm" onclick="addSlotManual()">➕ Tambah Slot Foto</button>
-      <button class="btn btn-secondary btn-sm" onclick="addTextElement()">✍️ Tambah Nama/Teks</button>
-      <button class="btn btn-secondary btn-sm" onclick="autoDetect()">🔍 Auto Detect</button>
-      <button class="btn btn-danger btn-sm" onclick="clearSlots()">🗑 Hapus Foto</button>
-      <button class="btn btn-danger btn-sm" onclick="clearTextElements()">🗑 Hapus Teks</button>
+      <button class="btn btn-secondary btn-sm" onclick="addSlotManual()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Tambah Slot Foto</button>
+      <button class="btn btn-secondary btn-sm" onclick="addTextElement()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg> Tambah Nama/Teks</button>
+      <button class="btn btn-secondary btn-sm" onclick="autoDetect()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Auto Detect</button>
+      <button class="btn btn-danger btn-sm" onclick="clearSlots()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Hapus Foto</button>
+      <button class="btn btn-danger btn-sm" onclick="clearTextElements()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Hapus Teks</button>
     </div>
 
     <div class="text-controls-panel" id="textControlsPanel">
@@ -999,7 +1073,7 @@
     </div>
 
     <button class="btn btn-success" id="btnSave" onclick="saveTemplate()" style="display:none;width:100%;margin-top:8px">
-      💾 Simpan Template
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Simpan Template
     </button>
 
   </div>
@@ -1008,7 +1082,7 @@
   <div class="templates-panel">
 
     <div class="basic-info">
-      <h4>⭐ Frame Basic (Built-in)</h4>
+      <h4 class="inline-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg> Frame Basic (Built-in)</h4>
       <p>Frame Basic selalu tersedia di halaman pilih template tanpa perlu upload. Pengguna bisa pilih warna frame (putih, hitam, emas, dll) dan teks "LUX PHOTOBOOTH" selalu muncul di bagian bawah.</p>
     </div>
 
@@ -1018,14 +1092,14 @@
     </div>
 
     <div class="list-head-row">
-      <h3 style="font-size:16px;font-weight:800;margin:0">Template Upload Tersimpan</h3>
+      <h3 style="font-size:15px;font-weight:900;margin:0">Template Upload Tersimpan</h3>
       <span class="list-count" id="templateListCount">0 template</span>
     </div>
 
     <div class="product-list-tabs" id="productListTabs">
       <button type="button" class="product-list-tab active" onclick="filterProductList('all')">Semua</button>
-      <button type="button" class="product-list-tab" onclick="filterProductList('photostrip')">🎞️ Photostrip</button>
-      <button type="button" class="product-list-tab" onclick="filterProductList('photobox')">🖼️ Photobox 4R</button>
+      <button type="button" class="product-list-tab inline-ico" style="justify-content:center;" onclick="filterProductList('photostrip')"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 12h18"/><path d="M17 3v18"/></svg> Photostrip</button>
+      <button type="button" class="product-list-tab inline-ico" style="justify-content:center;" onclick="filterProductList('photobox')"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Photobox 4R</button>
     </div>
 
     <div class="cat-tabs" id="catTabs"></div>
@@ -1033,13 +1107,14 @@
 
   </div>
 </div>
+</div>
 </section>
 
 <section class="admin-section" id="business-analytics">
   <div class="admin-iframe-card">
     <div class="admin-iframe-head">
-      <div class="admin-iframe-title" id="analyticsFrameTitle">📊 Business Analytics</div>
-      <button class="btn btn-secondary" onclick="reloadAdminFrame('adminAnalyticsFrame')">↻ Refresh</button>
+      <div class="admin-iframe-title" id="analyticsFrameTitle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg> Business Analytics</div>
+      <button class="btn btn-secondary" onclick="reloadAdminFrame('adminAnalyticsFrame')"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> Refresh</button>
     </div>
     <iframe class="admin-iframe" id="adminAnalyticsFrame" title="Business Analytics"></iframe>
   </div>
@@ -1048,8 +1123,8 @@
 <section class="admin-section" id="content-sharing">
   <div class="admin-iframe-card">
     <div class="admin-iframe-head">
-      <div class="admin-iframe-title" id="contentFrameTitle">🤍 Content Sharing</div>
-      <button class="btn btn-secondary" onclick="reloadAdminFrame('adminContentFrame')">↻ Refresh</button>
+      <div class="admin-iframe-title" id="contentFrameTitle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Content Sharing</div>
+      <button class="btn btn-secondary" onclick="reloadAdminFrame('adminContentFrame')"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> Refresh</button>
     </div>
     <iframe class="admin-iframe" id="adminContentFrame" title="Content Sharing"></iframe>
   </div>
@@ -1058,8 +1133,8 @@
 <section class="admin-section" id="tutorial-admin">
   <div class="admin-iframe-card">
     <div class="admin-iframe-head">
-      <div class="admin-iframe-title" id="tutorialFrameTitle">📚 Tutorial</div>
-      <button class="btn btn-secondary" onclick="reloadAdminFrame('adminTutorialFrame')">↻ Refresh</button>
+      <div class="admin-iframe-title" id="tutorialFrameTitle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Tutorial</div>
+      <button class="btn btn-secondary" onclick="reloadAdminFrame('adminTutorialFrame')"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> Refresh</button>
     </div>
     <iframe class="admin-iframe" id="adminTutorialFrame" title="Tutorial"></iframe>
   </div>
@@ -1115,7 +1190,7 @@
         setTimeout(() => { err.style.display = 'none'; }, 3000);
       }
     } catch(e) {
-      err.textContent = '❌ Gagal verifikasi: ' + e.message;
+      err.textContent = 'Gagal verifikasi: ' + e.message;
       err.style.display = 'block';
     }
   }
@@ -1166,13 +1241,13 @@
     if (localAllowed.includes(id)) return showAdminSection(id);
 
     if (id === 'business-analytics' || id === 'analytics') {
-      return showAdminEmbedded('business-analytics', null, '/analytics?embedded=1', '📊 Business Analytics');
+      return showAdminEmbedded('business-analytics', null, '/analytics?embedded=1', 'Business Analytics');
     }
     if (id === 'content-sharing') {
-      return showAdminEmbedded('content-sharing', null, '/content-sharing?embedded=1', '🤍 Content Sharing');
+      return showAdminEmbedded('content-sharing', null, '/content-sharing?embedded=1', 'Content Sharing');
     }
     if (id === 'tutorial' || id === 'tutorial-admin') {
-      return showAdminEmbedded('tutorial-admin', null, '/tutorial?embedded=1', '📚 Tutorial');
+      return showAdminEmbedded('tutorial-admin', null, '/tutorial?embedded=1', 'Tutorial');
     }
 
     showAdminSection('profil-photobooth');
@@ -1180,30 +1255,42 @@
 
   function renderMembershipInfo() {
     const badge = document.getElementById('membershipBadge');
+    const topBadge = document.getElementById('topPlanBadge');
     const detail = document.getElementById('membershipDetail');
     const daysEl = document.getElementById('membershipDays');
     const daysBox = document.getElementById('membershipDaysBox');
     if (!badge || !detail || !daysEl) return;
 
+    const ico = (d) => `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     const p = Auth.getProfile() || {};
     const status = Auth.getPlanStatus ? Auth.getPlanStatus() : 'free';
     const days = Auth.getDaysLeft ? Auth.getDaysLeft() : 0;
     const end = p.pro_ends_at ? new Date(p.pro_ends_at).toLocaleDateString('id-ID') : '—';
 
     badge.className = 'membership-badge ' + status;
+    if (topBadge) {
+      topBadge.className = 'membership-badge ' + status;
+      topBadge.style.display = 'inline-flex';
+    }
 
     if (status === 'pro') {
-      badge.textContent = '⭐ PRO';
+      const crown = ico('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>');
+      badge.innerHTML = `${crown} PRO`;
+      if (topBadge) topBadge.innerHTML = `${crown} PRO${days > 0 ? ` · ${days} hari lagi` : ''}`;
       detail.textContent = p.pro_ends_at ? `Berlaku sampai ${end}.` : 'Akun ini aktif sebagai PRO.';
       daysEl.textContent = Math.max(0, days);
       daysBox.style.display = p.pro_ends_at ? '' : 'none';
     } else if (status === 'inactive') {
-      badge.textContent = '⛔ Akun nonaktif';
+      const ban = ico('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>');
+      badge.innerHTML = `${ban} Akun nonaktif`;
+      if (topBadge) topBadge.innerHTML = `${ban} Akun Nonaktif`;
       detail.textContent = 'Akun sedang nonaktif. Hubungi admin untuk mengaktifkan kembali.';
       daysEl.textContent = '0';
       daysBox.style.display = 'none';
     } else {
-      badge.textContent = '🆓 Free';
+      const star = ico('<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>');
+      badge.innerHTML = `${star} Free`;
+      if (topBadge) topBadge.innerHTML = `${star} Free`;
       detail.textContent = 'Akun aktif sebagai Free.';
       daysEl.textContent = '0';
       daysBox.style.display = 'none';
@@ -1276,20 +1363,21 @@
     status.style.display = 'none';
 
     if (newPw.length < 6) {
-      status.textContent = '❌ Password minimal 6 karakter';
+      status.textContent = 'Password minimal 6 karakter';
       status.className = 'profile-status err';
       status.style.display = 'block';
       return;
     }
     if (newPw !== confPw) {
-      status.textContent = '❌ Password tidak cocok';
+      status.textContent = 'Password tidak cocok';
       status.className = 'profile-status err';
       status.style.display = 'block';
       return;
     }
 
     const btn = document.getElementById('btnGantiPassword');
-    btn.disabled = true; btn.textContent = '⏳ Menyimpan...';
+    const origBtnHtml = btn.innerHTML;
+    btn.disabled = true; btn.textContent = 'Menyimpan...';
     try {
       const token = Auth.getToken();
       const res = await fetch(SUPABASE_URL + '/auth/v1/user', {
@@ -1302,7 +1390,7 @@
         body: JSON.stringify({ password: newPw })
       });
       if (res.ok) {
-        status.textContent = '✅ Password berhasil diubah!';
+        status.textContent = 'Password berhasil diubah!';
         status.className = 'profile-status ok';
         document.getElementById('newPassword').value = '';
         document.getElementById('confirmNewPassword').value = '';
@@ -1311,11 +1399,11 @@
         throw new Error(d.error_description || d.msg || 'Gagal mengubah password');
       }
     } catch(e) {
-      status.textContent = '❌ ' + e.message;
+      status.textContent = e.message;
       status.className = 'profile-status err';
     } finally {
       status.style.display = 'block';
-      btn.disabled = false; btn.textContent = '🔐 Ganti Password';
+      btn.disabled = false; btn.innerHTML = origBtnHtml;
     }
   }
 
@@ -1330,8 +1418,9 @@
   // Save profile
   async function saveProfile() {
     const btn = document.getElementById('btnSaveProfile');
+    const origBtnHtml = btn.innerHTML;
     const status = document.getElementById('profileStatus');
-    btn.disabled = true; btn.textContent = '⏳ Menyimpan...';
+    btn.disabled = true; btn.textContent = 'Menyimpan...';
     status.style.display = 'none';
     try {
       const whatsappNumber = normalizeWhatsappProfile(document.getElementById('profileWhatsapp')?.value || '');
@@ -1362,7 +1451,7 @@
 
       if (result) {
         savedTheme = pendingTheme;
-        status.textContent = '✅ Profil berhasil disimpan!';
+        status.textContent = 'Profil berhasil disimpan!';
         status.className = 'profile-status ok';
       } else {
         throw new Error(updates.ui_theme
@@ -1370,11 +1459,11 @@
           : 'Gagal menyimpan');
       }
     } catch(e) {
-      status.textContent = '❌ ' + e.message;
+      status.textContent = e.message;
       status.className = 'profile-status err';
     } finally {
       status.style.display = 'block';
-      btn.disabled = false; btn.textContent = '💾 Simpan Perubahan';
+      btn.disabled = false; btn.innerHTML = origBtnHtml;
     }
   }
 </script>

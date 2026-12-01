@@ -100,28 +100,37 @@
     .main-layout {
       max-width: 1240px; margin: 22px auto 0; padding: 0 20px;
       display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
+      grid-template-columns: 270px minmax(0, 1fr);
       gap: 18px;
-      align-items: start;
+      align-items: stretch;
     }
     .main-layout:has(#resultEditor.is-ready) {
-      grid-template-columns: 260px 360px minmax(0, 1fr);
+      grid-template-columns: 270px 360px minmax(0, 1fr);
     }
 
     /* Column 1: Preview Card */
     .preview-column {
-      position: sticky; top: 74px; min-width: 0;
+      min-width: 0;
       background: var(--card); border: 1.5px solid var(--border);
       border-radius: 22px; padding: 14px;
       box-shadow: 0 4px 18px rgba(29,53,87,.05);
+      display: flex; flex-direction: column;
     }
     .result-wrapper {
-      position: relative; width: 100%; border-radius: 14px; overflow: hidden;
+      position: relative; width: 100%; flex: 1; border-radius: 14px; overflow: hidden;
       background: var(--bg); border: 1px solid var(--border2);
+      padding: 10px;
       display: flex; align-items: center; justify-content: center;
     }
     #resultCanvas {
-      display: block; width: 100% !important; height: auto !important; border-radius: 12px;
+      display: block;
+      width: auto !important;
+      height: auto !important;
+      max-width: 100%;
+      max-height: min(560px, calc(100vh - 210px));
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(29,53,87,.10);
     }
     #resultCanvas.result-editable { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
     #resultCanvas.result-editable.is-dragging { cursor: grabbing; }
@@ -238,7 +247,8 @@
 
     /* Column 3: Stacked Action Cards */
     .action-panel {
-      min-width: 0; display: flex; flex-direction: column; gap: 16px;
+      min-width: 0; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 16px; height: 100%;
     }
     .result-card {
       background: var(--card); border: 1.5px solid var(--border);
@@ -368,8 +378,9 @@
     }
 
     #statusMsg {
-      min-height: 16px; text-align: center; font-size: 12px; font-weight: 700; color: var(--text2);
+      min-height: 0; text-align: center; font-size: 12px; font-weight: 700; color: var(--text2);
     }
+    #statusMsg:empty { display: none; }
 
     .legacy-action-buttons { display: none !important; }
 
@@ -426,9 +437,11 @@
       .main-layout,
       .main-layout:has(#resultEditor.is-ready) {
         grid-template-columns: 260px minmax(0, 1fr);
+        align-items: start;
       }
       .main-layout:has(#resultEditor.is-ready) .action-panel {
         grid-column: 1 / -1;
+        height: auto;
       }
     }
     @media (max-width: 780px) {
@@ -443,7 +456,10 @@
         padding: 0 14px; margin-top: 14px; gap: 14px;
       }
       .preview-column {
-        position: static; width: min(100%, 300px); margin: 0 auto;
+        width: min(100%, 300px); margin: 0 auto;
+      }
+      #resultCanvas {
+        max-height: 460px;
       }
       .choice-action-row {
         grid-template-columns: 1fr;

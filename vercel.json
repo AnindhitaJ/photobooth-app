@@ -272,10 +272,6 @@
       "destination": "/result.html"
     },
     {
-      "source": "/preview",
-      "destination": "/preview.html"
-    },
-    {
       "source": "/download",
       "destination": "/download.html"
     },

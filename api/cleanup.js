@@ -1,11 +1,13 @@
+import { timingSafeEqual } from 'node:crypto';
+
 /**
  * Vercel Cron Job — hapus file Supabase Storage yang lebih tua dari masa retensi.
  * Jadwal default di vercel.json: setiap hari pukul 00:00 UTC.
  *
- * Environment yang disarankan:
+ * Environment yang wajib/disarankan:
+ * - CRON_SECRET (wajib)
  * - SUPABASE_URL
  * - SUPABASE_SERVICE_ROLE_KEY
- * - CRON_SECRET
  */
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://eguiubpsijwjwxaxvkhi.supabase.co';
@@ -61,10 +63,31 @@ async function listAllFiles() {
   return allFiles;
 }
 
+function isValidCronAuth(authHeader, secret) {
+  const expected = Buffer.from(`Bearer ${secret}`, 'utf8');
+  const provided = Buffer.from(String(authHeader || ''), 'utf8');
+  if (expected.length !== provided.length) return false;
+  return timingSafeEqual(expected, provided);
+}
+
 export default async function handler(req, res) {
-  const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret && req.headers.authorization !== `Bearer ${cronSecret}`) {
-    return res.status(401).json({ error: 'Unauthorized' });
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (req.method !== 'GET' && req.method !== 'POST') {
+    res.setHeader('Allow', 'GET, POST');
+    return res.status(405).json({ success: false, error: 'Method not allowed' });
+  }
+
+  const cronSecret = String(process.env.CRON_SECRET || '').trim();
+  if (!cronSecret) {
+    return res.status(500).json({
+      success: false,
+      error: 'CRON_SECRET belum dikonfigurasi di environment.'
+    });
+  }
+
+  if (!isValidCronAuth(req.headers.authorization, cronSecret)) {
+    return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
 
   const now = Date.now();

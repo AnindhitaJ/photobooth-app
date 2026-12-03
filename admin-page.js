@@ -33,6 +33,16 @@
     return `${base}_${currentUserScopeKey()}`;
   }
 
+  function escHtml(value) {
+    if (typeof window.escapeHtml === 'function') return window.escapeHtml(value);
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function getDeletedTemplateIds() {
     try { return JSON.parse(localStorage.getItem(scopedStorageKey('pb_deleted_template_ids')) || '[]').map(String); }
     catch(e) { return []; }
@@ -185,12 +195,19 @@
   function renderCategoryTags() {
     const cats = getCategories();
     const el = document.getElementById('categoryTags');
+    if (!el.dataset.boundClick) {
+      el.dataset.boundClick = '1';
+      el.addEventListener('click', (event) => {
+        const tag = event.target.closest('.category-tag[data-category]');
+        if (tag) selectCategory(tag.dataset.category);
+      });
+    }
     if (cats.length === 0) {
       el.innerHTML = '<p style="font-size:12px;color:#555;margin-top:6px">Belum ada kategori. Tambahkan dulu di atas.</p>';
       return;
     }
     el.innerHTML = cats.map(c => `
-      <div class="category-tag ${selectedCategory === c ? 'active' : ''}" onclick="selectCategory('${c}')">${c}</div>
+      <div class="category-tag ${selectedCategory === c ? 'active' : ''}" data-category="${escHtml(c)}">${escHtml(c)}</div>
     `).join('');
   }
 
@@ -219,9 +236,16 @@
   function renderCatTabs() {
     const cats = getCategories(filterProductType);
     const el = document.getElementById('catTabs');
-    let html = `<button class="cat-tab ${filterCategory==='all'?'active':''}" onclick="filterCat('all')">Semua</button>`;
+    if (!el.dataset.boundClick) {
+      el.dataset.boundClick = '1';
+      el.addEventListener('click', (event) => {
+        const btn = event.target.closest('.cat-tab[data-category]');
+        if (btn) filterCat(btn.dataset.category);
+      });
+    }
+    let html = `<button type="button" class="cat-tab ${filterCategory==='all'?'active':''}" data-category="all">Semua</button>`;
     html += cats.map(c =>
-      `<button class="cat-tab ${filterCategory===c?'active':''}" onclick="filterCat('${c}')">${c}</button>`
+      `<button type="button" class="cat-tab ${filterCategory===c?'active':''}" data-category="${escHtml(c)}">${escHtml(c)}</button>`
     ).join('');
     el.innerHTML = html;
     document.getElementById('manageCats').style.display = cats.length ? 'block' : 'none';
@@ -235,11 +259,21 @@
 
   function renderManageCats() {
     const cats = getCategories();
-    document.getElementById('catListManage').innerHTML = cats.length
+    const container = document.getElementById('catListManage');
+    if (!container.dataset.boundClick) {
+      container.dataset.boundClick = '1';
+      container.addEventListener('click', (event) => {
+        const btn = event.target.closest('.btn-cat-del[data-delete-idx]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.deleteIdx);
+        if (Number.isInteger(idx)) hapusKategori(idx);
+      });
+    }
+    container.innerHTML = cats.length
       ? cats.map((c, i) => `
           <div class="cat-list-item">
-            <span>${c}</span>
-            <button class="btn-cat-del" onclick="hapusKategori(${i})">×</button>
+            <span>${escHtml(c)}</span>
+            <button type="button" class="btn-cat-del" data-delete-idx="${i}">×</button>
           </div>`).join('')
       : '<p style="font-size:12px;color:#555">Belum ada kategori</p>';
   }
@@ -1073,26 +1107,44 @@
       return;
     }
 
-    list.innerHTML = filtered.map(t => `
+    if (!list.dataset.boundActions) {
+      list.dataset.boundActions = '1';
+      list.addEventListener('change', (event) => {
+        const selectEl = event.target.closest('.template-layer-select[data-template-id]');
+        if (selectEl) ubahPhotoLayer(selectEl.dataset.templateId, selectEl.value, selectEl);
+      });
+      list.addEventListener('click', (event) => {
+        const btn = event.target.closest('button[data-delete-template-id]');
+        if (btn) hapusTemplate(btn.dataset.deleteTemplateId);
+      });
+    }
+
+    list.innerHTML = filtered.map(t => {
+      const safeId = escHtml(t.id);
+      const safeName = escHtml(t.name);
+      const safeCategory = escHtml(t.category);
+      const safeThumb = escHtml(customTemplateThumbURL(t.src));
+      return `
       <div class="template-item">
-        <img class="template-thumb" src="${customTemplateThumbURL(t.src)}"
+        <img class="template-thumb" src="${safeThumb}"
              data-original="${encodeURIComponent(t.src)}"
              onerror="useOriginalTemplateImage(this)"
              loading="lazy" decoding="async" fetchpriority="low"
-             alt="${t.name}" crossorigin="anonymous">
+             alt="${safeName}" crossorigin="anonymous">
         <div class="template-info">
-          <h4>${t.name}</h4>
+          <h4>${safeName}</h4>
           <p>${(t.slots||[]).length} slot foto · ${(t.text_elements||[]).length} teks · ${t.w||591}×${t.h||1772}px</p>
-          <span class="cat-badge">${productTypeOfTemplate(t) === 'photobox' ? 'Photobox 4R' : 'Photostrip'} · ${t.category}</span>
+          <span class="cat-badge">${productTypeOfTemplate(t) === 'photobox' ? 'Photobox 4R' : 'Photostrip'} · ${safeCategory}</span>
           <span class="cat-badge">Foto ${t.photo_layer === 'front' ? 'di depan' : 'di belakang'}</span>
-          <select class="template-layer-select" aria-label="Posisi foto ${t.name}" onchange="ubahPhotoLayer('${t.id}', this.value, this)">
+          <select class="template-layer-select" aria-label="Posisi foto ${safeName}" data-template-id="${safeId}">
             <option value="behind" ${t.photo_layer !== 'front' ? 'selected' : ''}>Foto di belakang template</option>
             <option value="front" ${t.photo_layer === 'front' ? 'selected' : ''}>Foto di depan template</option>
           </select>
         </div>
-        <button class="btn btn-danger" onclick="hapusTemplate('${t.id}')">Hapus</button>
+        <button type="button" class="btn btn-danger" data-delete-template-id="${safeId}">Hapus</button>
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 
   async function ubahPhotoLayer(id, layer, selectEl) {

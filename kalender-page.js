@@ -659,6 +659,10 @@
     if (state.mode === 'yearly') renderYearly(W, H, t);
     else renderMonthly(W, H, t);
 
+    if (window.Auth?.drawProWatermark) {
+      Auth.drawProWatermark(ctx, W, H);
+    }
+
     updateMeta(W, H);
   }
 
@@ -874,7 +878,7 @@
 
   function calendarBlob() {
     renderCalendar();
-    return Auth.exportCanvasBlob(canvas, 'image/png');
+    return Auth.exportCanvasBlob(canvas, 'image/png', undefined, { watermark: false });
   }
 
   async function downloadCalendar() {

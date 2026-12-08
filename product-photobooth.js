@@ -1146,6 +1146,10 @@
     if (state.menu === 'game-character') drawGame(state, theme);
     if (state.menu === 'detective-case') drawDetective(state, theme);
 
+    if (window.Auth?.drawProWatermark) {
+      Auth.drawProWatermark(state.ctx, W, H);
+    }
+
     // Safe print guide hidden in final? Keep subtle only in preview? No guide drawn.
   }
 
@@ -1159,7 +1163,7 @@
       o.drawImage(state.canvas, pad, pad, W-pad*2, H-pad*2);
       return Auth.exportCanvasDataURL(out, 'image/png');
     }
-    return Auth.exportCanvasDataURL(state.canvas, 'image/png');
+    return Auth.exportCanvasDataURL(state.canvas, 'image/png', undefined, { watermark: false });
   }
 
   window.Product4R = {

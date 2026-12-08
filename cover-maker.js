@@ -858,6 +858,9 @@ function drawNewspaperDecor(ctx, theme) {
     window.__currentCoverBeautify = state.beautify || 'off';
     if (state.type === 'magazine') drawMagazine(state, state.photoImg);
     else drawNewspaper(state, state.photoImg);
+    if (window.Auth?.drawProWatermark) {
+      Auth.drawProWatermark(state.ctx, W, H);
+    }
   }
 
   window.CoverMaker = {

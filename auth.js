@@ -737,7 +737,7 @@ Object.assign(Auth, {
     if (!ctx || !width || !height || !this.needsProWatermark()) return;
     const text = String(options.text || 'PROPERTI OF LUX PHOTOBOOTH');
     const angle = (options.angleDeg ?? -28) * Math.PI / 180;
-    const alpha = options.alpha ?? 0.18;
+    const alpha = options.alpha ?? 0.26;
     const fontSize = Math.max(24, Math.round(Math.min(width, height) * 0.058));
     const gapX = Math.max(fontSize * 2.2, 150);
     const gapY = Math.max(fontSize * 1.9, 120);
@@ -749,8 +749,8 @@ Object.assign(Auth, {
     ctx.textBaseline = 'middle';
     ctx.font = `900 ${fontSize}px 'Segoe UI', Arial, sans-serif`;
     ctx.fillStyle = `rgba(255,255,255,${alpha})`;
-    ctx.strokeStyle = 'rgba(0,0,0,0.10)';
-    ctx.lineWidth = Math.max(1, Math.round(fontSize * 0.045));
+    ctx.strokeStyle = 'rgba(29,53,87,0.16)';
+    ctx.lineWidth = Math.max(1.5, Math.round(fontSize * 0.05));
 
     const textW = Math.max(ctx.measureText(text).width, fontSize * 7.5);
     const spanW = textW + gapX;

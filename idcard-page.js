@@ -638,6 +638,7 @@
             targetCtx.filter = 'none';
           }
           targetCtx.restore();
+          if (window.Auth?.drawProWatermark) Auth.drawProWatermark(targetCtx, canvas.width, canvas.height);
         };
         img.src = state.photo;
         drawPlaceholderPhoto(targetCtx, px, py, pw, ph, theme);
@@ -654,6 +655,10 @@
       targetCtx.fillText('♡', 910, 92);
       targetCtx.fillText('✧', 92, 570);
       targetCtx.restore();
+
+      if (window.Auth?.drawProWatermark) {
+        Auth.drawProWatermark(targetCtx, canvas.width, canvas.height);
+      }
     }
 
     function drawPlaceholderPhoto(c, x, y, w, h, theme) {
@@ -717,7 +722,7 @@
         drawStaticIdCard(cc, c, null);
       }
       latestIdCanvas = c;
-      return Auth.exportCanvasDataURL(c, type === 'jpg' ? 'image/jpeg' : 'image/png', .98);
+      return Auth.exportCanvasDataURL(c, type === 'jpg' ? 'image/jpeg' : 'image/png', .98, { watermark: false });
     }
 
     async function getPrintDataUrl() {

@@ -29,8 +29,8 @@ Gunakan blok `:root` standar berikut di setiap halaman:
   --card: #ffffff;      /* Permukaan kartu utama */
   --border: #f5c6da;    /* Garis tepi standar */
   --border2: #fad0e4;   /* Garis tepi tombol sekunder */
-  --text: #1D3557;      /* Teks utama */
-  --text2: #6b7fa3;     /* Teks sekunder / deskripsi */
+  --text: #1D3557;      /* Teks utama (kontras 12.36:1 di #fff) */
+  --text2: #54688A;     /* Teks sekunder / deskripsi (WCAG AA ~5.7:1 di #fff) */
 }
 ```
 

@@ -227,10 +227,39 @@
     _recolor: function (text, id) { return recolor(text, findDef(id).cfg); } // untuk pengujian
   };
 
-  document.documentElement.setAttribute('data-lux-theme', activeId);
-  if (T) {
-    startObserver();
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { sweep(false); });
-    else sweep(false);
+  /* ───────── Global UI/UX Pro Baseline (WCAG AA, focus, motion, mobile) ───────── */
+  function injectGlobalUxBaseline() {
+    if (document.getElementById('lux-ui-pro-base') || !document.head) return;
+    var style = document.createElement('style');
+    style.id = 'lux-ui-pro-base';
+    style.textContent =
+      ':root{--text2:#54688A;--muted:#54688A;}' +
+      'html{-webkit-tap-highlight-color:transparent;scroll-padding-top:76px;}' +
+      'body{-webkit-font-smoothing:antialiased;}' +
+      ':where(a,button,input,select,textarea,[tabindex]):focus-visible{' +
+        'outline:3px solid var(--pink,var(--orange,#C43B6E));outline-offset:2px;' +
+      '}' +
+      '@media (prefers-reduced-motion:reduce){' +
+        '*,*::before,*::after{' +
+          'animation-duration:0.01ms !important;' +
+          'animation-iteration-count:1 !important;' +
+          'transition-duration:0.01ms !important;' +
+          'scroll-behavior:auto !important;' +
+        '}' +
+      '}';
+    document.head.appendChild(style);
+    if (T) doStyle(style);
   }
+
+  document.documentElement.setAttribute('data-lux-theme', activeId);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      injectGlobalUxBaseline();
+      if (T) sweep(false);
+    });
+  } else {
+    injectGlobalUxBaseline();
+    if (T) sweep(false);
+  }
+  if (T) startObserver();
 })();

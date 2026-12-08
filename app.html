@@ -718,7 +718,7 @@
   <div class="sub-modal-box">
     <div class="sub-modal-head">
       <div>
-        <div class="sub-modal-title" id="subscribeModalTitle">Upgrade ke PRO / Hubungi Admin</div>
+        <div class="sub-modal-title" id="subscribeModalTitle">Upgrade ke Pro / Hubungi Admin</div>
         <div class="sub-modal-sub">Isi detail singkat di bawah, lalu kamu akan langsung diarahkan ke WhatsApp admin LUX Photobooth.</div>
       </div>
       <button type="button" class="sub-modal-close" onclick="closeSubscribeModal()" aria-label="Tutup">×</button>
@@ -729,7 +729,7 @@
 
     <label class="sub-field-label">Keperluan</label>
     <div class="sub-options">
-      <label class="sub-opt"><input type="radio" name="subTopic" value="Berlangganan / Upgrade PRO" checked><span>Berlangganan PRO</span></label>
+      <label class="sub-opt"><input type="radio" name="subTopic" value="Berlangganan / Upgrade Pro" checked><span>Berlangganan Pro</span></label>
       <label class="sub-opt"><input type="radio" name="subTopic" value="Tanya-tanya Fitur & Harga"><span>Tanya Fitur &amp; Harga</span></label>
       <label class="sub-opt"><input type="radio" name="subTopic" value="Konsultasi Event / Custom"><span>Konsultasi Event</span></label>
       <label class="sub-opt"><input type="radio" name="subTopic" value="Bantuan Teknis"><span>Bantuan Teknis</span></label>
@@ -1016,7 +1016,7 @@
         const days   = Auth.getDaysLeft();
         if (status === 'pro') {
           const dayText = days > 0 ? ` · ${days} hari lagi` : '';
-          badge.innerHTML = `<span class="inline-ico" style="background:#d1fae5;color:#059669;padding:4px 14px;border-radius:50px;font-size:12px;font-weight:800;">${ico('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>', 14)} PRO${dayText}</span>`;
+          badge.innerHTML = `<span class="inline-ico" style="background:#d1fae5;color:#059669;padding:4px 14px;border-radius:50px;font-size:12px;font-weight:800;">${ico('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>', 14)} Pro${dayText}</span>`;
         } else if (status === 'inactive') {
           badge.innerHTML = `<span class="inline-ico" style="background:#fee2e2;color:#dc2626;padding:4px 14px;border-radius:50px;font-size:12px;font-weight:800;">${ico('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>', 14)} Akun Nonaktif</span>`;
         } else {

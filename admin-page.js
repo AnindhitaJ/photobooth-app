@@ -346,13 +346,13 @@
     if (Auth.isFree && Auth.isFree()) {
       if (window.LuxSubscribe) {
         window.LuxSubscribe.open({
-          title: 'Upload Template Custom Tersedia di PRO',
-          subtitle: 'Upgrade ke PRO untuk mengunggah frame custom ke cloud.',
-          topic: 'Berlangganan / Upgrade PRO',
-          note: 'Saya ingin upgrade ke PRO agar bisa upload template custom.'
+          title: 'Upload Template Custom Tersedia di Pro',
+          subtitle: 'Upgrade ke Pro untuk mengunggah frame custom ke cloud.',
+          topic: 'Berlangganan / Upgrade Pro',
+          note: 'Saya ingin upgrade ke Pro agar bisa upload template custom.'
         });
       }
-      throw new Error('Upload template custom hanya tersedia di versi PRO.');
+      throw new Error('Upload template custom hanya tersedia di versi Pro.');
     }
     const token = Auth.getToken();
     const userId = Auth.getUserId();

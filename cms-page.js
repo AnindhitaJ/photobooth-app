@@ -169,9 +169,9 @@
       msg = [
         `Halo kak${boothName}, kami dari tim LUX Photobooth.`,
         ``,
-        `Kami lihat masa aktif paket PRO untuk akun ${email} sudah berakhir${endLabel}.`,
+        `Kami lihat masa aktif paket Pro untuk akun ${email} sudah berakhir${endLabel}.`,
         ``,
-        `Yuk perpanjang paket PRO supaya semua fitur premium (tanpa watermark, QR Code download, cloud galeri, upload template custom, dan mode Event) bisa langsung dipakai lagi dengan lancar!`,
+        `Yuk perpanjang paket Pro supaya semua fitur premium (tanpa watermark, QR Code download, cloud galeri, upload template custom, dan mode Event) bisa langsung dipakai lagi dengan lancar!`,
         ``,
         `Kalau mau perpanjang atau tanya paket terbaru (1 minggu / 1 bulan / 3 bulan), balas chat ini ya kak. Terima kasih!`
       ].join('\n');
@@ -181,9 +181,9 @@
         ``,
         `Terima kasih sudah mendaftar dan mencoba LUX Photobooth dengan akun ${email}.`,
         ``,
-        `Kalau kakak ingin hasil foto lebih profesional untuk booth atau event — tanpa watermark, bisa QR Code download untuk tamu, upload template frame sendiri, simpan ke cloud galeri, plus mode Event — yuk upgrade ke paket PRO!`,
+        `Kalau kakak ingin hasil foto lebih profesional untuk booth atau event — tanpa watermark, bisa QR Code download untuk tamu, upload template frame sendiri, simpan ke cloud galeri, plus mode Event — yuk upgrade ke paket Pro!`,
         ``,
-        `Mau kami kirimkan info harga & paket PRO yang tersedia? Balas chat ini ya kak, terima kasih!`
+        `Mau kami kirimkan info harga & paket Pro yang tersedia? Balas chat ini ya kak, terima kasih!`
       ].join('\n');
     }
 
@@ -224,14 +224,14 @@
       const status = getPlanStatus(u);
       const wasPro = status === 'free' && hasEverSubscribed(u);
       const badgeMap = {
-        pro:      `<span class="badge badge-pro">${cmsIco('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>', 13)} PRO</span>`,
-        free:     `<span class="badge badge-free">${cmsIco('<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>', 13)} Free</span>${wasPro ? '<div><span class="badge-expro">Ex-PRO</span></div>' : ''}`,
+        pro:      `<span class="badge badge-pro">${cmsIco('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>', 13)} Pro</span>`,
+        free:     `<span class="badge badge-free">${cmsIco('<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>', 13)} Free</span>${wasPro ? '<div><span class="badge-expro">Ex-Pro</span></div>' : ''}`,
         inactive: `<span class="badge badge-inactive">${cmsIco('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>', 13)} Nonaktif</span>`,
       };
       const badge = badgeMap[status] || badgeMap.free;
 
       const endDate = u.pro_ends_at ? new Date(u.pro_ends_at).toLocaleDateString('id-ID') : '—';
-      const endInfo = status === 'pro' ? (u.pro_ends_at ? `s/d ${endDate}` : 'PRO aktif') : '—';
+      const endInfo = status === 'pro' ? (u.pro_ends_at ? `s/d ${endDate}` : 'Pro aktif') : '—';
 
       const activeBtn = u.is_active
         ? `<button class="btn-sm btn-deactivate" onclick="toggleActive('${u.id}', false)">${cmsIco('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>')} Nonaktifkan</button>`
@@ -239,8 +239,8 @@
 
       const safeEmail = (u.email || '').replace(/'/g, '&#39;');
       const proBtn = status !== 'pro'
-        ? `<button class="btn-sm btn-pro" onclick="openProModal('${u.id}','${safeEmail}')">${cmsIco('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>')} Aktifkan PRO</button>`
-        : `<button class="btn-sm btn-pro" onclick="openProModal('${u.id}','${safeEmail}')">${cmsIco('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>')} Perpanjang PRO</button><button class="btn-sm btn-free" onclick="setFree('${u.id}')">Jadikan Free</button>`;
+        ? `<button class="btn-sm btn-pro" onclick="openProModal('${u.id}','${safeEmail}')">${cmsIco('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>')} Aktifkan Pro</button>`
+        : `<button class="btn-sm btn-pro" onclick="openProModal('${u.id}','${safeEmail}')">${cmsIco('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>')} Perpanjang Pro</button><button class="btn-sm btn-free" onclick="setFree('${u.id}')">Jadikan Free</button>`;
 
       const passBtn = `<button class="btn-sm btn-password" onclick="openPasswordModal('${u.id}','${(u.email||'').replace(/'/g, '&#39;')}')">${cmsIco('<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/>')} Ganti Password</button>`;
       const permissionBtn = `<button class="btn-sm btn-permission" onclick="openPermissionModal('${u.id}','${safeEmail}')">${cmsIco('<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>')} Permission</button>`;
@@ -545,7 +545,7 @@
     }
   }
 
-  // ── PRO MODAL ─────────────────────────────────────────────────────────
+  // ── Pro MODAL ─────────────────────────────────────────────────────────
   function openProModal(userId, email) {
     selectedUserId = userId;
     const user = allUsers.find(u => u.id === userId) || {};
@@ -557,11 +557,11 @@
     const sub = document.getElementById('proModalSub');
     const btn = document.getElementById('btnConfirmPro');
 
-    if (title) title.textContent = isExtend ? 'Perpanjang PRO' : 'Aktifkan PRO';
+    if (title) title.textContent = isExtend ? 'Perpanjang Pro' : 'Aktifkan Pro';
     if (sub) sub.innerHTML = isExtend
-      ? `Pilih durasi perpanjangan PRO untuk <span class="modal-user" id="modalUserEmail">${email || user.email || userId}</span>`
-      : `Pilih durasi PRO untuk <span class="modal-user" id="modalUserEmail">${email || user.email || userId}</span>`;
-    if (btn) btn.textContent = isExtend ? 'Perpanjang PRO' : 'Aktifkan PRO';
+      ? `Pilih durasi perpanjangan Pro untuk <span class="modal-user" id="modalUserEmail">${email || user.email || userId}</span>`
+      : `Pilih durasi Pro untuk <span class="modal-user" id="modalUserEmail">${email || user.email || userId}</span>`;
+    if (btn) btn.textContent = isExtend ? 'Perpanjang Pro' : 'Aktifkan Pro';
 
     document.querySelector('input[value="1week"]').checked = true;
     document.querySelectorAll('.duration-opt').forEach(el => el.classList.remove('selected'));
@@ -613,11 +613,11 @@
   }
 
   function buildProReceiptText(r) {
-    const actionLabel = r.actionType === 'extend_pro' ? 'Perpanjangan PRO' : 'Aktivasi PRO';
+    const actionLabel = r.actionType === 'extend_pro' ? 'Perpanjangan Pro' : 'Aktivasi Pro';
     const previous = r.wasPro
-      ? `Sebelumnya: PRO aktif, sisa ${r.previousDaysLeft} hari, berlaku sampai ${formatDateTimeID(r.previousProEndsAt)}`
+      ? `Sebelumnya: Pro aktif, sisa ${r.previousDaysLeft} hari, berlaku sampai ${formatDateTimeID(r.previousProEndsAt)}`
       : `Sebelumnya: ${r.previousPlanLabel}`;
-    const after = `Sekarang: PRO aktif, sisa ${r.newDaysLeft} hari, berlaku sampai ${formatDateTimeID(r.newProEndsAt)}`;
+    const after = `Sekarang: Pro aktif, sisa ${r.newDaysLeft} hari, berlaku sampai ${formatDateTimeID(r.newProEndsAt)}`;
 
     return [
       `Bukti ${actionLabel} Lux Photobooth`,
@@ -638,9 +638,9 @@
 
   function makeProReceiptSummary(r) {
     if (r.actionType === 'extend_pro') {
-      return `Akun ${r.email} sudah diperpanjang. Sisa PRO sebelumnya ${r.previousDaysLeft} hari, sekarang menjadi ${r.newDaysLeft} hari. Berlaku sampai ${formatDateTimeID(r.newProEndsAt)}.`;
+      return `Akun ${r.email} sudah diperpanjang. Sisa Pro sebelumnya ${r.previousDaysLeft} hari, sekarang menjadi ${r.newDaysLeft} hari. Berlaku sampai ${formatDateTimeID(r.newProEndsAt)}.`;
     }
-    return `Akun ${r.email} sudah diubah statusnya menjadi PRO selama ${r.newDaysLeft} hari. Berlaku sampai ${formatDateTimeID(r.newProEndsAt)}.`;
+    return `Akun ${r.email} sudah diubah statusnya menjadi Pro selama ${r.newDaysLeft} hari. Berlaku sampai ${formatDateTimeID(r.newProEndsAt)}.`;
   }
 
   async function saveProExtensionLog(receipt) {
@@ -692,12 +692,12 @@
     document.getElementById('proReceiptEmail').textContent = receipt.email || '—';
     document.getElementById('proReceiptEnd').textContent = formatDateTimeID(receipt.newProEndsAt);
     document.getElementById('proReceiptBefore').textContent = receipt.wasPro
-      ? `PRO, sisa ${receipt.previousDaysLeft} hari`
+      ? `Pro, sisa ${receipt.previousDaysLeft} hari`
       : receipt.previousPlanLabel;
-    document.getElementById('proReceiptAfter').textContent = `PRO, sisa ${receipt.newDaysLeft} hari`;
+    document.getElementById('proReceiptAfter').textContent = `Pro, sisa ${receipt.newDaysLeft} hari`;
     document.getElementById('proReceiptText').value = text;
 
-    const subject = encodeURIComponent(`Konfirmasi ${receipt.actionType === 'extend_pro' ? 'Perpanjangan' : 'Aktivasi'} PRO Lux Photobooth`);
+    const subject = encodeURIComponent(`Konfirmasi ${receipt.actionType === 'extend_pro' ? 'Perpanjangan' : 'Aktivasi'} Pro Lux Photobooth`);
     const body = encodeURIComponent(text);
     const emailTo = encodeURIComponent(receipt.email || '');
     const emailLink = document.getElementById('proReceiptEmailLink');
@@ -748,7 +748,7 @@
   }
 
   function makeReceiptPdfBlob(receipt) {
-    const actionLabel = receipt.actionType === 'extend_pro' ? 'Perpanjangan PRO' : 'Aktivasi PRO';
+    const actionLabel = receipt.actionType === 'extend_pro' ? 'Perpanjangan Pro' : 'Aktivasi Pro';
     const title = `Bukti ${actionLabel}`;
     const subtitle = 'Lux Photobooth Owner Account';
     const summary = makeProReceiptSummary(receipt);
@@ -756,8 +756,8 @@
     const rows = [
       ['Akun Owner', receipt.email || '-'],
       ['Nama Photobooth', receipt.boothName || '-'],
-      ['Sebelumnya', receipt.wasPro ? `PRO, sisa ${receipt.previousDaysLeft} hari, sampai ${formatDateTimeID(receipt.previousProEndsAt)}` : receipt.previousPlanLabel],
-      ['Sekarang', `PRO, sisa ${receipt.newDaysLeft} hari, sampai ${formatDateTimeID(receipt.newProEndsAt)}`],
+      ['Sebelumnya', receipt.wasPro ? `Pro, sisa ${receipt.previousDaysLeft} hari, sampai ${formatDateTimeID(receipt.previousProEndsAt)}` : receipt.previousPlanLabel],
+      ['Sekarang', `Pro, sisa ${receipt.newDaysLeft} hari, sampai ${formatDateTimeID(receipt.newProEndsAt)}`],
       ['Durasi dipilih', receipt.durationLabel],
       ['Diproses oleh', receipt.performedByEmail || '-'],
       ['Waktu proses', formatDateTimeID(receipt.performedAt)]
@@ -820,7 +820,7 @@
     line(left, y, pageW - left, y);
     y -= 24;
     text(left, y, 10, 'Catatan: bukti ini dibuat otomatis dari CMS Lux Photobooth sebagai bukti perubahan status akun owner.');
-    text(left, 58, 9, 'Lux Photobooth - PRO Account Receipt');
+    text(left, 58, 9, 'Lux Photobooth - Pro Account Receipt');
 
     const stream = ops.join('\n');
     const objects = [];
@@ -885,7 +885,7 @@
     const previousDaysLeft = remainingDaysUntil(previousProEndsAt);
     const previousPlan = userBefore.plan || (wasPro ? 'pro' : 'free');
     const previousPlanLabel = wasPro
-      ? `PRO, sisa ${previousDaysLeft} hari`
+      ? `Pro, sisa ${previousDaysLeft} hari`
       : (userBefore.is_active === false ? 'Nonaktif / Free' : 'Free');
 
     btn.disabled = true;
@@ -955,15 +955,15 @@
       renderTable(allUsers);
       closeProModal();
       showProReceiptModal(receipt);
-      showToast(wasPro ? 'Perpanjangan PRO berhasil' : 'Aktivasi PRO berhasil', 'success');
+      showToast(wasPro ? 'Perpanjangan Pro berhasil' : 'Aktivasi Pro berhasil', 'success');
       setTimeout(loadUsers, 800);
     } catch(e) {
       console.error('confirmActivatePro error:', e);
-      showToast('Gagal aktifkan/perpanjang PRO: ' + e.message, 'error');
+      showToast('Gagal aktifkan/perpanjang Pro: ' + e.message, 'error');
     } finally {
       btn.disabled = false;
       const userNow = allUsers.find(u => u.id === selectedUserId) || {};
-      btn.textContent = getPlanStatus(userNow) === 'pro' ? 'Perpanjang PRO' : 'Aktifkan PRO';
+      btn.textContent = getPlanStatus(userNow) === 'pro' ? 'Perpanjang Pro' : 'Aktifkan Pro';
     }
   }
 

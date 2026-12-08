@@ -96,7 +96,7 @@ export default async function handler(req, res) {
     requireEnvironment();
     const user = await verifySupabaseUser(getBearerToken(req));
     if (!(await verifyProAccess(user))) {
-      return json(res, 403, { ok: false, error: 'Upload template custom hanya tersedia di versi PRO.' });
+      return json(res, 403, { ok: false, error: 'Upload template custom hanya tersedia di versi Pro.' });
     }
 
     const masterSize = Number(req.body?.masterSize || 0);

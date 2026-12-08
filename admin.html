@@ -987,13 +987,13 @@
   <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--pink,#C43B6E),var(--navy,#1D3557));color:#fff;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;">
     <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
   </div>
-  <h2 style="font-size:20px;font-weight:900;color:var(--text,#1D3557);margin-bottom:6px;">Upload Template Custom Tersedia di Versi PRO</h2>
+  <h2 style="font-size:20px;font-weight:900;color:var(--text,#1D3557);margin-bottom:6px;">Upload Template Custom Tersedia di Versi Pro</h2>
   <p style="font-size:13.5px;font-weight:600;color:var(--text2,#54688A);max-width:480px;margin:0 auto 18px;line-height:1.55;">
-    Pada akun <b>Free</b>, foto tetap bisa diambil dan disimpan secara lokal di perangkat ini tanpa upload ke cloud. Upgrade ke <b>PRO</b> untuk upload template frame sendiri, QR Code download, dan penyimpanan cloud.
+    Pada akun <b>Free</b>, foto tetap bisa diambil dan disimpan secara lokal di perangkat ini tanpa upload ke cloud. Upgrade ke <b>Pro</b> untuk upload template frame sendiri, QR Code download, dan penyimpanan cloud.
   </p>
-  <button type="button" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:800;" onclick="LuxSubscribe && LuxSubscribe.open({ title: 'Upgrade ke PRO untuk Upload Template', subtitle: 'Isi data singkat di bawah untuk langsung terhubung ke WhatsApp admin LUX Photobooth.', topic: 'Berlangganan / Upgrade PRO', note: 'Saya ingin upgrade ke PRO agar bisa upload template custom.' })">
+  <button type="button" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:800;" onclick="LuxSubscribe && LuxSubscribe.open({ title: 'Upgrade ke Pro untuk Upload Template', subtitle: 'Isi data singkat di bawah untuk langsung terhubung ke WhatsApp admin LUX Photobooth.', topic: 'Berlangganan / Upgrade Pro', note: 'Saya ingin upgrade ke Pro agar bisa upload template custom.' })">
     <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    Berlangganan PRO via WhatsApp
+    Berlangganan Pro via WhatsApp
   </button>
 </div>
 
@@ -1290,9 +1290,9 @@
 
     if (status === 'pro') {
       const crown = ico('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>');
-      badge.innerHTML = `${crown} PRO`;
-      if (topBadge) topBadge.innerHTML = `${crown} PRO${days > 0 ? ` · ${days} hari lagi` : ''}`;
-      detail.textContent = p.pro_ends_at ? `Berlaku sampai ${end}.` : 'Akun ini aktif sebagai PRO.';
+      badge.innerHTML = `${crown} Pro`;
+      if (topBadge) topBadge.innerHTML = `${crown} Pro${days > 0 ? ` · ${days} hari lagi` : ''}`;
+      detail.textContent = p.pro_ends_at ? `Berlaku sampai ${end}.` : 'Akun ini aktif sebagai Pro.';
       daysEl.textContent = Math.max(0, days);
       daysBox.style.display = p.pro_ends_at ? '' : 'none';
     } else if (status === 'inactive') {
@@ -1443,7 +1443,7 @@
         throw new Error('Nomor WhatsApp tidak valid. Gunakan format 08..., 628..., atau +628...');
       }
 
-      // Upload logo kalau ada file baru (khusus PRO agar Free tidak push gambar ke cloud)
+      // Upload logo kalau ada file baru (khusus Pro agar Free tidak push gambar ke cloud)
       const logoInput = document.getElementById('logoFileInput');
       let logoUrl = Auth.getProfile()?.logo_url || null;
       if (logoInput.files[0]) {
@@ -1451,13 +1451,13 @@
           logoInput.value = '';
           if (window.LuxSubscribe) {
             window.LuxSubscribe.open({
-              title: 'Upload Logo Khusus Versi PRO',
-              subtitle: 'Di akun Free, upload gambar ke cloud dinonaktifkan. Upgrade ke PRO untuk upload logo brand & template custom.',
-              topic: 'Berlangganan / Upgrade PRO',
-              note: 'Saya ingin upgrade ke PRO untuk upload logo dan template custom.'
+              title: 'Upload Logo Khusus Versi Pro',
+              subtitle: 'Di akun Free, upload gambar ke cloud dinonaktifkan. Upgrade ke Pro untuk upload logo brand & template custom.',
+              topic: 'Berlangganan / Upgrade Pro',
+              note: 'Saya ingin upgrade ke Pro untuk upload logo dan template custom.'
             });
           }
-          throw new Error('Upload logo tersedia di versi PRO.');
+          throw new Error('Upload logo tersedia di versi Pro.');
         }
         logoUrl = await Auth.uploadLogo(logoInput.files[0]);
         if (!logoUrl) throw new Error('Upload logo gagal');
@@ -1494,7 +1494,7 @@
     }
   }
 
-  // Pada akun Free, sembunyikan form upload template dan tampilkan kartu info PRO + WA.
+  // Pada akun Free, sembunyikan form upload template dan tampilkan kartu info Pro + WA.
   function applyFreeTemplateLock() {
     const isFree = (Auth.isFree && Auth.isFree()) || (!Auth.isSuperAdmin() && Auth.getPlanStatus() === 'free');
     const box = document.getElementById('freeTemplateUpgradeBox');

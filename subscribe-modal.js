@@ -1,5 +1,5 @@
 /**
- * LUX Photobooth — Reusable Subscribe / Upgrade PRO WhatsApp Modal
+ * LUX Photobooth — Reusable Subscribe / Upgrade Pro WhatsApp Modal
  *
  * Menampilkan form singkat (Nama, Keperluan, Pesan opsional) lalu langsung
  * mengarahkan ke WhatsApp nomor HP yang terdaftar di akun super admin
@@ -65,7 +65,7 @@
       '<div class="lux-sub-box">' +
         '<div class="lux-sub-head">' +
           '<div>' +
-            '<div class="lux-sub-title" id="luxSubTitle">Upgrade ke PRO / Hubungi Admin</div>' +
+            '<div class="lux-sub-title" id="luxSubTitle">Upgrade ke Pro / Hubungi Admin</div>' +
             '<div class="lux-sub-sub" id="luxSubSubtitle">Isi detail singkat di bawah, lalu kamu akan langsung diarahkan ke WhatsApp admin LUX Photobooth.</div>' +
           '</div>' +
           '<button type="button" class="lux-sub-close" id="luxSubCloseBtn" aria-label="Tutup">×</button>' +
@@ -74,7 +74,7 @@
         '<input type="text" class="lux-sub-input" id="luxSubName" placeholder="Contoh: Dhita / Studio Foto" autocomplete="name">' +
         '<label class="lux-sub-label">Keperluan</label>' +
         '<div class="lux-sub-options">' +
-          '<label class="lux-sub-opt"><input type="radio" name="luxSubTopic" value="Berlangganan / Upgrade PRO" checked><span>Berlangganan PRO</span></label>' +
+          '<label class="lux-sub-opt"><input type="radio" name="luxSubTopic" value="Berlangganan / Upgrade Pro" checked><span>Berlangganan Pro</span></label>' +
           '<label class="lux-sub-opt"><input type="radio" name="luxSubTopic" value="Tanya-tanya Fitur & Harga"><span>Tanya Fitur &amp; Harga</span></label>' +
           '<label class="lux-sub-opt"><input type="radio" name="luxSubTopic" value="Konsultasi Event / Custom"><span>Konsultasi Event</span></label>' +
           '<label class="lux-sub-opt"><input type="radio" name="luxSubTopic" value="Bantuan Teknis"><span>Bantuan Teknis</span></label>' +
@@ -115,7 +115,7 @@
     var errEl = document.getElementById('luxSubError');
 
     if (errEl) errEl.style.display = 'none';
-    if (titleEl) titleEl.textContent = opts.title || 'Upgrade ke PRO / Hubungi Admin';
+    if (titleEl) titleEl.textContent = opts.title || 'Upgrade ke Pro / Hubungi Admin';
     if (subEl) subEl.textContent = opts.subtitle || 'Isi detail singkat di bawah, lalu kamu akan langsung diarahkan ke WhatsApp admin LUX Photobooth.';
 
     if (nameInput && !nameInput.value.trim()) {
@@ -156,7 +156,7 @@
   async function sendWhatsApp() {
     var name = (document.getElementById('luxSubName').value || '').trim();
     var checked = document.querySelector('input[name="luxSubTopic"]:checked');
-    var topic = checked ? checked.value : 'Berlangganan / Upgrade PRO';
+    var topic = checked ? checked.value : 'Berlangganan / Upgrade Pro';
     var note = (document.getElementById('luxSubNote').value || '').trim();
     var errEl = document.getElementById('luxSubError');
     var btn = document.getElementById('luxSubSendBtn');

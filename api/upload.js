@@ -46,7 +46,7 @@ async function verifyProUser(accessToken) {
     (!profile.pro_ends_at || Date.parse(profile.pro_ends_at) > Date.now())
   );
   if (!isPro) {
-    const err = new Error('Upload ke cloud hanya tersedia di versi PRO.');
+    const err = new Error('Upload ke cloud hanya tersedia di versi Pro.');
     err.status = 403;
     throw err;
   }

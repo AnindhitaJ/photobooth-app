@@ -717,7 +717,7 @@ Object.assign(Auth, {
     return this.getPlanStatus() !== 'inactive';
   },
 
-  // Sisa hari PRO, untuk Free nilainya 0.
+  // Sisa hari Pro, untuk Free nilainya 0.
   getDaysLeft() {
     const p = this.getProfile();
     if (!p || !p.pro_ends_at || this.getPlanStatus() !== 'pro') return 0;

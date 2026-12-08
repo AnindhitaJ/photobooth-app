@@ -83,7 +83,7 @@
   <div id="accessBlock" class="pro-block" style="display:none">
     <div class="icon"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
     <h2>Anda tidak memiliki akses ke Event ini</h2>
-    <p class="sub" style="margin:8px 0 16px">Ganti jadi PRO dengan hubungi admin.</p>
+    <p class="sub" style="margin:8px 0 16px">Ganti jadi Pro dengan hubungi admin.</p>
     <button class="btn" onclick="location.href='/app'">Kembali</button>
   </div>
 
@@ -339,7 +339,7 @@
   }
 
   async function saveEvent() {
-    if (!hasEventAccess()) { toast('Anda tidak memiliki akses ke Event ini. Ganti jadi PRO dengan hubungi admin.', true); return; }
+    if (!hasEventAccess()) { toast('Anda tidak memiliki akses ke Event ini. Ganti jadi Pro dengan hubungi admin.', true); return; }
     const name = document.getElementById('eventName').value.trim();
     if (!name) { toast('Isi nama event dulu.', true); return; }
     if (!selectedTemplateIds.size) { toast('Pilih minimal 1 template.', true); return; }

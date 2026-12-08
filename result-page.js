@@ -150,7 +150,7 @@ async function saveGallerySessionMetadata(filePath, sessionId) {
 
 async function uploadToSupabase(blob, filename, options = {}) {
     if (Auth.isFree && Auth.isFree()) {
-      throw new Error('Mode Free: hasil foto hanya disimpan lokal (upload cloud tersedia di versi PRO).');
+      throw new Error('Mode Free: hasil foto hanya disimpan lokal (upload cloud tersedia di versi Pro).');
     }
     // Jangan mengubah file master download/cetak.
     // Hanya mengecilkan copy yang dikirim ke R2.
@@ -1468,17 +1468,17 @@ async function uploadToSupabase(blob, filename, options = {}) {
 
     // Akun Free tidak mengupload gambar apa pun ke cloud/R2 — hasil hanya lokal.
     if (Auth.isFree && Auth.isFree()) {
-      if (qrStatus) qrStatus.textContent = 'Mode Free: hasil foto disimpan lokal. QR Code & Cloud tersedia di versi PRO.';
-      if (btnLabel) btnLabel.textContent = 'QR & Cloud (PRO)';
+      if (qrStatus) qrStatus.textContent = 'Mode Free: hasil foto disimpan lokal. QR Code & Cloud tersedia di versi Pro.';
+      if (btnLabel) btnLabel.textContent = 'QR & Cloud (Pro)';
       if (btnQR) {
         btnQR.disabled = false;
         btnQR.onclick = () => {
           if (window.LuxSubscribe) {
             window.LuxSubscribe.open({
-              title: 'Fitur QR & Cloud Khusus PRO',
-              subtitle: 'Di versi Free, foto tetap bisa didownload & dicetak lokal. Upgrade ke PRO untuk QR download, cloud galeri, dan upload template custom.',
-              topic: 'Berlangganan / Upgrade PRO',
-              note: 'Saya ingin upgrade ke PRO untuk fitur QR Code, Cloud Galeri, dan Upload Template.'
+              title: 'Fitur QR & Cloud Khusus Pro',
+              subtitle: 'Di versi Free, foto tetap bisa didownload & dicetak lokal. Upgrade ke Pro untuk QR download, cloud galeri, dan upload template custom.',
+              topic: 'Berlangganan / Upgrade Pro',
+              note: 'Saya ingin upgrade ke Pro untuk fitur QR Code, Cloud Galeri, dan Upload Template.'
             });
           }
         };

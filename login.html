@@ -250,12 +250,54 @@
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 12px;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text2);
       line-height: 1.45;
+      text-align: center;
     }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      color: var(--text2);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .auth-tab.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(29, 53, 87, 0.08);
+    }
+    .link-switch {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 800;
+      color: var(--pink, #D84B7E);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .link-switch:hover { opacity: 0.82; }
+    .form-panel .hidden { display: none; }
 
     @media (max-width: 780px) {
       body { padding: 14px; }
@@ -309,6 +351,11 @@
 
   <!-- Right Form Panel -->
   <section class="form-panel">
+    <div class="auth-tabs" role="tablist" aria-label="Pilih mode masuk atau daftar">
+      <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" onclick="switchAuthMode('login')">Masuk</button>
+      <button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false" onclick="switchAuthMode('register')">Daftar Akun</button>
+    </div>
+
     <div class="logo-title" id="cardTitle">Selamat Datang</div>
     <div class="logo-sub" id="cardSub">Login ke dashboard photobooth kamu</div>
 
@@ -335,21 +382,67 @@
           </span>
           <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password"
             onkeydown="if(event.key==='Enter') doLogin()">
-          <button type="button" class="pw-toggle" id="btnTogglePw" onclick="togglePasswordVisibility()" aria-label="Tampilkan password">
+          <button type="button" class="pw-toggle" id="btnTogglePw" onclick="togglePasswordVisibility('loginPassword', 'pwEyeIcon')" aria-label="Tampilkan password">
             <svg class="ico ico-sm" id="pwEyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
       </div>
 
-      <button class="btn" id="btnLogin" onclick="doLogin()">
+      <button type="button" class="btn" id="btnLogin" onclick="doLogin()">
         <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
         Masuk ke Dashboard
       </button>
     </div>
 
-    <div class="form-footer">
-      <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-      <span>Pendaftaran akun dikelola oleh administrator.</span>
+    <!-- REGISTER FORM -->
+    <div id="formRegister" class="hidden">
+      <div class="form-group">
+        <label for="regEmail">Email</label>
+        <div class="input-wrap">
+          <span class="input-ico" aria-hidden="true">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </span>
+          <input type="email" id="regEmail" placeholder="email@kamu.com" autocomplete="email">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="regWhatsapp">Nomor HP / WhatsApp</label>
+        <div class="input-wrap">
+          <span class="input-ico" aria-hidden="true">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <input type="tel" id="regWhatsapp" placeholder="081234567890" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="regPassword">Password</label>
+        <div class="input-wrap">
+          <span class="input-ico" aria-hidden="true">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <input type="password" id="regPassword" placeholder="Minimal 6 karakter" autocomplete="new-password"
+            onkeydown="if(event.key==='Enter') doRegister()">
+          <button type="button" class="pw-toggle" id="btnToggleRegPw" onclick="togglePasswordVisibility('regPassword', 'regPwEyeIcon')" aria-label="Tampilkan password">
+            <svg class="ico ico-sm" id="regPwEyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn" id="btnRegister" onclick="doRegister()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+        Daftar &amp; Masuk
+      </button>
+    </div>
+
+    <div class="form-footer" id="footerLogin">
+      <span>Belum punya akun?</span>
+      <button type="button" class="link-switch" onclick="switchAuthMode('register')">Daftar sekarang</button>
+    </div>
+    <div class="form-footer hidden" id="footerRegister">
+      <span>Sudah punya akun?</span>
+      <button type="button" class="link-switch" onclick="switchAuthMode('login')">Masuk di sini</button>
     </div>
   </section>
 </main>
@@ -361,10 +454,32 @@
   const SUPABASE_ANON = window.LUX_CONFIG?.SUPABASE_ANON_KEY || '';
 
   const LOGIN_BTN_HTML = '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg> Masuk ke Dashboard';
+  const REGISTER_BTN_HTML = '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg> Daftar &amp; Masuk';
 
-  function togglePasswordVisibility() {
-    const input = document.getElementById('loginPassword');
-    const icon = document.getElementById('pwEyeIcon');
+  function switchAuthMode(mode) {
+    const isReg = mode === 'register';
+    hideMessages();
+    document.getElementById('formLogin').classList.toggle('hidden', isReg);
+    document.getElementById('formRegister').classList.toggle('hidden', !isReg);
+    document.getElementById('footerLogin').classList.toggle('hidden', isReg);
+    document.getElementById('footerRegister').classList.toggle('hidden', !isReg);
+    document.getElementById('tabLogin').classList.toggle('active', !isReg);
+    document.getElementById('tabRegister').classList.toggle('active', isReg);
+    document.getElementById('tabLogin').setAttribute('aria-selected', String(!isReg));
+    document.getElementById('tabRegister').setAttribute('aria-selected', String(isReg));
+    document.getElementById('cardTitle').textContent = isReg ? 'Buat Akun Baru' : 'Selamat Datang';
+    document.getElementById('cardSub').textContent = isReg
+      ? 'Daftar langsung tanpa perlu verifikasi email'
+      : 'Login ke dashboard photobooth kamu';
+    setTimeout(() => {
+      const target = document.getElementById(isReg ? 'regEmail' : 'loginEmail');
+      if (target) target.focus();
+    }, 30);
+  }
+
+  function togglePasswordVisibility(inputId = 'loginPassword', iconId = 'pwEyeIcon') {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
     if (!input) return;
     const isPassword = input.type === 'password';
     input.type = isPassword ? 'text' : 'password';
@@ -428,6 +543,36 @@
     document.getElementById('successMsg').style.display = 'none';
   }
 
+  async function signInWithPassword(email, password) {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error_description || data.msg || 'Login gagal');
+    // Kunci identitas akun sejak login sampai logout.
+    const tokenPayload = decodeJwtPayload(data.access_token);
+    if (!data?.user?.id || tokenPayload?.sub !== data.user.id) {
+      throw new Error('Identitas akun pada token tidak valid.');
+    }
+    const existingLock = localStorage.getItem('sb_account_lock');
+    if (existingLock && existingLock !== data.user.id) {
+      throw new Error('Browser masih dikunci oleh akun lain. Logout atau bersihkan sesi terlebih dahulu.');
+    }
+
+    localStorage.setItem('sb_session', JSON.stringify(data));
+    localStorage.setItem('sb_user_id', data.user.id);
+    localStorage.setItem('sb_user_email', data.user.email || '');
+    localStorage.setItem('sb_account_lock', data.user.id);
+    sessionStorage.setItem('lux_flow_owner_id', data.user.id);
+
+    // Load profile untuk user yang sama.
+    await loadProfile(data.access_token, data.user.id);
+    const next = new URLSearchParams(location.search).get('next');
+    window.location.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/app');
+  }
+
   async function doLogin() {
     const email    = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
@@ -435,37 +580,43 @@
     const btn = document.getElementById('btnLogin');
     btn.disabled = true; btn.textContent = 'Memproses...';
     try {
-      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
-        method: 'POST',
-        headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error_description || data.msg || 'Login gagal');
-      // Kunci identitas akun sejak login sampai logout.
-      const tokenPayload = decodeJwtPayload(data.access_token);
-      if (!data?.user?.id || tokenPayload?.sub !== data.user.id) {
-        throw new Error('Identitas akun pada token tidak valid.');
-      }
-      const existingLock = localStorage.getItem('sb_account_lock');
-      if (existingLock && existingLock !== data.user.id) {
-        throw new Error('Browser masih dikunci oleh akun lain. Logout atau bersihkan sesi terlebih dahulu.');
-      }
-
-      localStorage.setItem('sb_session', JSON.stringify(data));
-      localStorage.setItem('sb_user_id', data.user.id);
-      localStorage.setItem('sb_user_email', data.user.email || '');
-      localStorage.setItem('sb_account_lock', data.user.id);
-      sessionStorage.setItem('lux_flow_owner_id', data.user.id);
-
-      // Load profile untuk user yang sama.
-      await loadProfile(data.access_token, data.user.id);
-      const next = new URLSearchParams(location.search).get('next');
-      window.location.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/app');
+      await signInWithPassword(email, password);
     } catch(e) {
       showError(e.message);
     } finally {
       btn.disabled = false; btn.innerHTML = LOGIN_BTN_HTML;
+    }
+  }
+
+  async function doRegister() {
+    const email    = document.getElementById('regEmail').value.trim().toLowerCase();
+    const whatsapp = document.getElementById('regWhatsapp').value.replace(/[\s\-().]/g, '');
+    const password = document.getElementById('regPassword').value;
+
+    if (!/^\S+@\S+\.\S+$/.test(email)) return showError('Format email tidak valid');
+    if (!/^\+?[0-9]{8,20}$/.test(whatsapp)) return showError('Nomor HP / WhatsApp tidak valid (8–20 digit)');
+    if (password.length < 6) return showError('Password minimal 6 karakter');
+
+    const btn = document.getElementById('btnRegister');
+    btn.disabled = true; btn.textContent = 'Mendaftarkan...';
+    hideMessages();
+    try {
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, whatsapp_number: whatsapp, password })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || `Pendaftaran gagal (HTTP ${res.status})`);
+      }
+
+      btn.textContent = 'Masuk ke dashboard...';
+      await signInWithPassword(email, password);
+    } catch(e) {
+      showError(e.message || 'Gagal mendaftar');
+    } finally {
+      btn.disabled = false; btn.innerHTML = REGISTER_BTN_HTML;
     }
   }
 

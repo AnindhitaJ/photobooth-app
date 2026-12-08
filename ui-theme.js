@@ -251,14 +251,30 @@
     if (T) doStyle(style);
   }
 
+  /* ───────── Auto-resume interactive spotlight tour across pages ───────── */
+  function loadActiveTourIfNeeded() {
+    try {
+      if (window.self !== window.top) return;
+      if (!sessionStorage.getItem('lux_active_tour')) return;
+      if (window.LuxTour || document.getElementById('lux-tour-script')) return;
+      var s = document.createElement('script');
+      s.id = 'lux-tour-script';
+      s.src = '/tour.js';
+      s.async = true;
+      (document.head || document.documentElement).appendChild(s);
+    } catch (_) {}
+  }
+
   document.documentElement.setAttribute('data-lux-theme', activeId);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       injectGlobalUxBaseline();
+      loadActiveTourIfNeeded();
       if (T) sweep(false);
     });
   } else {
     injectGlobalUxBaseline();
+    loadActiveTourIfNeeded();
     if (T) sweep(false);
   }
   if (T) startObserver();

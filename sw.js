@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lux-photobooth-v1.49-cleanup-preview';
+const CACHE_NAME = 'lux-photobooth-v1.50-interactive-tour';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [
@@ -9,7 +9,7 @@ const CORE_ASSETS = [
   '/event.html', '/event-run.html', '/ganci.html', '/kalender.html',
   '/idcard.html', '/icon-portrait.html', '/game-character.html',
   '/certificate.html', '/trading-card.html', '/detective-case.html',
-  '/newspaper.html', '/magazine.html', '/vintage.html', '/vintage-themes.js', '/ui-theme.js', '/popup.js',
+  '/newspaper.html', '/magazine.html', '/vintage.html', '/vintage-themes.js', '/ui-theme.js', '/tour.js', '/popup.js',
   '/config.js', '/auth.js',
   '/lux-utils.js', '/template-page.js', '/result-page.js', '/gallery-page.js', '/admin-page.js', '/camera-page.js', '/filter-page.js', '/kalender-page.js', '/idcard-page.js', '/cms-page.js',
   '/local-camera.js', '/shutter-sound.js', '/cekrek.mp3', '/beautify.js', '/product-photobooth.js',

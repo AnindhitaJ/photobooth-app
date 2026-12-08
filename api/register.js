@@ -63,7 +63,7 @@ export default async function handler(req, res) {
     const email = String(body.email || '').trim().toLowerCase();
     const whatsapp = String(body.whatsapp_number || '').replace(/[\s\-().]/g, '');
     const password = String(body.password || '');
-    const boothName = String(body.booth_name || '').trim() || email.split('@')[0] || 'LUX Photobooth';
+    const boothName = String(body.booth_name || '').trim() || 'Photobooth';
     const permissions = ['all'];
 
     if (!/^\S+@\S+\.\S+$/.test(email)) {

@@ -92,8 +92,7 @@ export default async function handler(req, res) {
     const email = String(body.email || '').trim().toLowerCase();
     const whatsapp = String(body.whatsapp_number || '').replace(/[\s\-().]/g, '');
     const password = String(body.password || '12345678');
-    const defaultBoothName = email.split('@')[0] || 'LUX Photobooth';
-    const boothName = String(body.booth_name || '').trim() || defaultBoothName;
+    const boothName = String(body.booth_name || '').trim() || 'Photobooth';
     // Permission akun baru selalu dimulai dari semua fitur. Nilai dari browser
     // tidak dipercaya agar default tidak dapat diubah di luar CMS.
     const permissions = ['all'];

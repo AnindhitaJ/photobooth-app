@@ -578,9 +578,9 @@
 
         <button class="product-card box" data-lux-permission="photobooth" onmouseenter="setPreviewFormat('photobox')" onfocus="setPreviewFormat('photobox')" onclick="mulaiPhotobox()">
           <div class="product-card-body">
-            <span class="size-pill">10×15 / 4R</span>
-            <span class="product-title">Photobox 4R</span>
-            <span class="product-desc">Layout langsung cetak 4R.</span>
+            <span class="size-pill">10×15 cm</span>
+            <span class="product-title">Photobox</span>
+            <span class="product-desc">Layout langsung cetak.</span>
             <span class="product-cta">Pilih Format →</span>
           </div>
           <div class="mini-wireframe box-wf" aria-hidden="true">
@@ -604,7 +604,7 @@
           <p>Pilih jenis hasil dulu, lanjut pilih template, lalu upload fotonya.</p>
           <div class="upload-modal-opts">
             <button class="upload-modal-opt" onclick="mulaiUploadFoto('photostrip')"><span><svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg></span>Photostrip<small>strip 5×15</small></button>
-            <button class="upload-modal-opt" onclick="mulaiUploadFoto('photobox')"><span><svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>Photobox 4R<small>10×15 / 4R</small></button>
+            <button class="upload-modal-opt" onclick="mulaiUploadFoto('photobox')"><span><svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>Photobox<small>10×15 cm</small></button>
           </div>
           <button class="upload-modal-cancel" onclick="tutupUploadFoto()">Batal</button>
         </div>
@@ -730,7 +730,7 @@
             <div class="stage-slot tall"></div>
             <div class="stage-slot"></div>
             <div class="stage-slot"></div>
-            <div class="stage-caption">LUX 4R</div>
+            <div class="stage-caption">LUX</div>
           </div>
         </div>
 
@@ -777,10 +777,10 @@
       const desc = document.getElementById('previewDesc');
       const stripMock = document.getElementById('previewStripMock');
       const boxMock = document.getElementById('previewBoxMock');
-      if (badge) badge.textContent = isBox ? '10×15 cm · 4R' : '5×15 cm · 1-2 Strip';
-      if (title) title.textContent = isBox ? 'Photobox 4R' : 'Photostrip';
+      if (badge) badge.textContent = isBox ? '10×15 cm' : '5×15 cm · 1-2 Strip';
+      if (title) title.textContent = isBox ? 'Photobox' : 'Photostrip';
       if (desc) desc.textContent = isBox
-        ? 'Layout 10×15 / 4R, hasil langsung cetak 4R.'
+        ? 'Layout 10×15 cm, hasil langsung cetak.'
         : 'Template strip 5×15, hasil bisa cetak 1 strip atau 2 strip.';
       if (stripMock) stripMock.style.display = isBox ? 'none' : 'flex';
       if (boxMock) boxMock.style.display = isBox ? 'grid' : 'none';

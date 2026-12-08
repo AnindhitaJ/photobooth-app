@@ -678,6 +678,7 @@
   </script>
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
+  <script src="/subscribe-modal.js"></script>
 </head>
 <body>
 
@@ -1080,80 +1081,9 @@
     });
 
     // ── Subscribe / Hubungi Admin WhatsApp (untuk akun Free) ──
-    let _adminWaCache = null;
-
     function openSubscribeModal() {
-      const modal = document.getElementById('subscribeModal');
-      const nameInput = document.getElementById('subName');
-      const errEl = document.getElementById('subError');
-      if (errEl) errEl.style.display = 'none';
-      if (nameInput && !nameInput.value.trim()) {
-        const profile = Auth.getProfile ? Auth.getProfile() : null;
-        const defaultName = profile?.booth_name && profile.booth_name !== 'Photobooth' ? profile.booth_name : '';
-        nameInput.value = defaultName;
-      }
-      if (modal) modal.classList.add('open');
-      setTimeout(() => nameInput && nameInput.focus(), 60);
-    }
-
-    function closeSubscribeModal() {
-      document.getElementById('subscribeModal')?.classList.remove('open');
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeSubscribeModal();
-    });
-
-    async function fetchAdminWhatsApp() {
-      if (_adminWaCache) return _adminWaCache;
-      const res = await fetch('/api/admin-contact', { cache: 'no-store' });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok || !data.whatsapp_number) {
-        throw new Error(data.error || 'Nomor WhatsApp admin belum tersedia.');
-      }
-      _adminWaCache = data.whatsapp_number;
-      return _adminWaCache;
-    }
-
-    async function sendSubscribeWhatsApp() {
-      const name = (document.getElementById('subName')?.value || '').trim();
-      const topic = document.querySelector('input[name="subTopic"]:checked')?.value || 'Berlangganan / Upgrade PRO';
-      const note = (document.getElementById('subNote')?.value || '').trim();
-      const errEl = document.getElementById('subError');
-      const btn = document.getElementById('btnSendSubscribeWa');
-
-      if (!name) {
-        if (errEl) { errEl.textContent = 'Isi nama kamu dulu ya.'; errEl.style.display = 'block'; }
-        document.getElementById('subName')?.focus();
-        return;
-      }
-      if (errEl) errEl.style.display = 'none';
-
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.textContent = 'Menyiapkan WhatsApp...';
-      try {
-        const waNumber = await fetchAdminWhatsApp();
-        const userEmail = localStorage.getItem('sb_user_email') || Auth.getProfile?.()?.email || '-';
-        const lines = [
-          'Halo Admin LUX Photobooth,',
-          '',
-          `Nama: ${name}`,
-          `Email Akun: ${userEmail}`,
-          `Keperluan: ${topic}`
-        ];
-        if (note) lines.push(`Pesan: ${note}`);
-        lines.push('', 'Mohon infonya ya, terima kasih!');
-
-        const waUrl = `https://wa.me/${encodeURIComponent(waNumber)}?text=${encodeURIComponent(lines.join('\n'))}`;
-        closeSubscribeModal();
-        const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
-        if (!opened) window.location.href = waUrl;
-      } catch (e) {
-        if (errEl) { errEl.textContent = e.message || 'Gagal membuka WhatsApp.'; errEl.style.display = 'block'; }
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = origHtml;
+      if (window.LuxSubscribe) {
+        window.LuxSubscribe.open();
       }
     }
 

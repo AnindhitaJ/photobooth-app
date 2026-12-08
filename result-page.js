@@ -149,6 +149,9 @@ async function saveGallerySessionMetadata(filePath, sessionId) {
   }
 
 async function uploadToSupabase(blob, filename, options = {}) {
+    if (Auth.isFree && Auth.isFree()) {
+      throw new Error('Mode Free: hasil foto hanya disimpan lokal (upload cloud tersedia di versi PRO).');
+    }
     // Jangan mengubah file master download/cetak.
     // Hanya mengecilkan copy yang dikirim ke R2.
     blob = await optimizeImageForR2(blob);
@@ -190,9 +193,13 @@ async function uploadToSupabase(blob, filename, options = {}) {
         binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
       }
       const base64 = btoa(binary);
+      const token = Auth.getToken();
       const res = await fetch('/api/upload', {
         method:'POST',
-        headers:{'Content-Type':'application/json'},
+        headers:{
+          'Content-Type':'application/json',
+          ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+        },
         body: JSON.stringify({fileName:path, contentType:blob.type || 'image/jpeg', data:base64})
       });
       if (!res.ok) throw new Error('R2 upload gagal');
@@ -1458,6 +1465,27 @@ async function uploadToSupabase(blob, filename, options = {}) {
     const qrStatus = document.getElementById('qrStatus');
     const btnQR    = document.getElementById('btnQR');
     const btnLabel = document.getElementById('btnQRLabel');
+
+    // Akun Free tidak mengupload gambar apa pun ke cloud/R2 — hasil hanya lokal.
+    if (Auth.isFree && Auth.isFree()) {
+      if (qrStatus) qrStatus.textContent = 'Mode Free: hasil foto disimpan lokal. QR Code & Cloud tersedia di versi PRO.';
+      if (btnLabel) btnLabel.textContent = 'QR & Cloud (PRO)';
+      if (btnQR) {
+        btnQR.disabled = false;
+        btnQR.onclick = () => {
+          if (window.LuxSubscribe) {
+            window.LuxSubscribe.open({
+              title: 'Fitur QR & Cloud Khusus PRO',
+              subtitle: 'Di versi Free, foto tetap bisa didownload & dicetak lokal. Upgrade ke PRO untuk QR download, cloud galeri, dan upload template custom.',
+              topic: 'Berlangganan / Upgrade PRO',
+              note: 'Saya ingin upgrade ke PRO untuk fitur QR Code, Cloud Galeri, dan Upload Template.'
+            });
+          }
+        };
+      }
+      return;
+    }
+
     qrStatus.textContent = 'Mengupload foto strip...';
     try {
       cloudSessionId = cloudSessionId || Date.now();

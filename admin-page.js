@@ -343,6 +343,17 @@
   }
 
   async function uploadTemplateImage(dataURL, name) {
+    if (Auth.isFree && Auth.isFree()) {
+      if (window.LuxSubscribe) {
+        window.LuxSubscribe.open({
+          title: 'Upload Template Custom Tersedia di PRO',
+          subtitle: 'Upgrade ke PRO untuk mengunggah frame custom ke cloud.',
+          topic: 'Berlangganan / Upgrade PRO',
+          note: 'Saya ingin upgrade ke PRO agar bisa upload template custom.'
+        });
+      }
+      throw new Error('Upload template custom hanya tersedia di versi PRO.');
+    }
     const token = Auth.getToken();
     const userId = Auth.getUserId();
     if (!token || !userId) throw new Error('Session user tidak ditemukan. Login ulang.');

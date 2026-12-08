@@ -89,17 +89,17 @@ export default async function handler(req, res) {
     }
     if (!body || typeof body !== 'object' || Array.isArray(body)) body = {};
 
-    const boothName = String(body.booth_name || '').trim();
     const email = String(body.email || '').trim().toLowerCase();
     const whatsapp = String(body.whatsapp_number || '').replace(/[\s\-().]/g, '');
-    const password = String(body.password || '');
+    const password = String(body.password || '12345678');
+    const defaultBoothName = email.split('@')[0] || 'LUX Photobooth';
+    const boothName = String(body.booth_name || '').trim() || defaultBoothName;
     // Permission akun baru selalu dimulai dari semua fitur. Nilai dari browser
     // tidak dipercaya agar default tidak dapat diubah di luar CMS.
     const permissions = ['all'];
 
-    if (!boothName) return send(res, 400, { ok: false, error: 'Nama photobooth harus diisi.' });
     if (!/^\S+@\S+\.\S+$/.test(email)) return send(res, 400, { ok: false, error: 'Email tidak valid.' });
-    if (!/^\+?[0-9]{8,20}$/.test(whatsapp)) return send(res, 400, { ok: false, error: 'Nomor WhatsApp tidak valid.' });
+    if (!/^\+?[0-9]{8,20}$/.test(whatsapp)) return send(res, 400, { ok: false, error: 'Nomor HP / WhatsApp tidak valid.' });
     if (password.length < 6) return send(res, 400, { ok: false, error: 'Password minimal 6 karakter.' });
 
     const createResponse = await fetch(`${SUPABASE_URL}/auth/v1/admin/users`, {

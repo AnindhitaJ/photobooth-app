@@ -42,13 +42,15 @@
   });
 
   // ── CREATE ACCOUNT (SUPER ADMIN ONLY) ────────────────────────────────
+  const DEFAULT_ACCOUNT_PASSWORD = '12345678';
+
   function normalizeCreateWhatsapp(value) {
     return String(value || '').replace(/[\s\-().]/g, '');
   }
 
   function openCreateAccountModal() {
     document.getElementById('createAccountModal').classList.add('open');
-    setTimeout(() => document.getElementById('createBoothName').focus(), 50);
+    setTimeout(() => document.getElementById('createEmail').focus(), 50);
   }
 
   function closeCreateAccountModal() {
@@ -56,17 +58,13 @@
   }
 
   async function confirmCreateAccount() {
-    const boothName = document.getElementById('createBoothName').value.trim();
     const email = document.getElementById('createEmail').value.trim().toLowerCase();
     const whatsapp = normalizeCreateWhatsapp(document.getElementById('createWhatsapp').value);
-    const password = document.getElementById('createPassword').value;
     const btn = document.getElementById('btnConfirmCreateAccount');
     const session = Auth.getSession();
 
-    if (!boothName) return showToast('Nama photobooth harus diisi', 'error');
     if (!/^\S+@\S+\.\S+$/.test(email)) return showToast('Email tidak valid', 'error');
-    if (!/^\+?[0-9]{8,20}$/.test(whatsapp)) return showToast('Nomor WhatsApp tidak valid', 'error');
-    if (password.length < 6) return showToast('Password minimal 6 karakter', 'error');
+    if (!/^\+?[0-9]{8,20}$/.test(whatsapp)) return showToast('Nomor HP / WhatsApp tidak valid', 'error');
     if (!session?.access_token) return showToast('Session admin habis. Login ulang.', 'error');
 
     btn.disabled = true;
@@ -79,10 +77,9 @@
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          booth_name: boothName,
           email,
           whatsapp_number: whatsapp,
-          password,
+          password: DEFAULT_ACCOUNT_PASSWORD,
           permissions: ['all']
         })
       });
@@ -92,11 +89,11 @@
         throw new Error(data.error || `Gagal membuat akun (HTTP ${response.status})`);
       }
 
-      ['createBoothName','createEmail','createWhatsapp','createPassword'].forEach(id => {
+      ['createEmail', 'createWhatsapp'].forEach(id => {
         document.getElementById(id).value = '';
       });
       closeCreateAccountModal();
-      showToast(`Akun ${email} berhasil dibuat`, 'success');
+      showToast(`Akun ${email} berhasil dibuat (password: ${DEFAULT_ACCOUNT_PASSWORD})`, 'success');
       await loadUsers();
     } catch (error) {
       showToast(error.message || 'Gagal membuat akun', 'error');

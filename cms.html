@@ -466,17 +466,15 @@
     <div class="modal-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg> Tambah Akun</div>
     <div class="modal-sub">Hanya super admin yang dapat membuat akun baru.</div>
 
-    <label class="modal-field-label" for="createBoothName">Nama Photobooth</label>
-    <input type="text" class="modal-input" id="createBoothName" placeholder="Contoh: LUX Photobooth" autocomplete="organization">
-
     <label class="modal-field-label" for="createEmail">Email Login</label>
     <input type="email" class="modal-input" id="createEmail" placeholder="email@pemilik.com" autocomplete="off">
 
-    <label class="modal-field-label" for="createWhatsapp">Nomor WhatsApp</label>
-    <input type="tel" class="modal-input" id="createWhatsapp" placeholder="Contoh: 081234567890" autocomplete="off">
+    <label class="modal-field-label" for="createWhatsapp">Nomor HP / WhatsApp</label>
+    <input type="tel" class="modal-input" id="createWhatsapp" placeholder="Contoh: 081234567890" autocomplete="off" onkeydown="if(event.key==='Enter') confirmCreateAccount()">
 
-    <label class="modal-field-label" for="createPassword">Password Awal</label>
-    <input type="password" class="modal-input" id="createPassword" placeholder="Minimal 6 karakter" autocomplete="new-password" onkeydown="if(event.key==='Enter') confirmCreateAccount()">
+    <div class="permission-help" style="margin-top:4px;padding:10px 12px;border-radius:12px;background:var(--soft,#FFF0F6);border:1.5px solid var(--border,#f5c6da);color:var(--text,#1D3557);">
+      Password default: <b style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0.5px;">12345678</b>
+    </div>
     <div class="permission-help">Akun baru otomatis memperoleh permission <b>Semua Fitur</b>. Permission dapat diubah setelah akun dibuat.</div>
 
     <div class="modal-actions">

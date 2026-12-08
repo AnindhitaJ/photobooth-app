@@ -104,21 +104,92 @@
   }
 
   // ── LOAD USERS ───────────────────────────────────────────────────────
+  let everProUserIds = new Set();
+  let lastProEndByUser = new Map();
+
   async function loadUsers() {
     try {
       const session = Auth.getSession();
-      const res = await fetch(`${CMS_URL}/rest/v1/profiles?select=*&order=created_at.desc`, {
-        headers: {
-          'apikey': CMS_ANON,
-          'Authorization': `Bearer ${session.access_token}`
+      const headers = {
+        'apikey': CMS_ANON,
+        'Authorization': `Bearer ${session.access_token}`
+      };
+      const [profilesRes, logsRes] = await Promise.all([
+        fetch(`${CMS_URL}/rest/v1/profiles?select=*&order=created_at.desc`, { headers }),
+        fetch(`${CMS_URL}/rest/v1/pro_extension_logs?select=owner_user_id,new_pro_ends_at&order=created_at.desc&limit=5000`, { headers }).catch(() => null)
+      ]);
+      allUsers = await profilesRes.json();
+
+      everProUserIds = new Set();
+      lastProEndByUser = new Map();
+      if (logsRes && logsRes.ok) {
+        const logs = await logsRes.json().catch(() => []);
+        if (Array.isArray(logs)) {
+          logs.forEach(row => {
+            if (!row?.owner_user_id) return;
+            everProUserIds.add(row.owner_user_id);
+            if (row.new_pro_ends_at && !lastProEndByUser.has(row.owner_user_id)) {
+              lastProEndByUser.set(row.owner_user_id, row.new_pro_ends_at);
+            }
+          });
         }
-      });
-      allUsers = await res.json();
+      }
+
       renderStats();
       renderTable(allUsers);
     } catch(e) {
       document.getElementById('tableWrap').innerHTML = `<div class="empty">Gagal memuat data: ${e.message}</div>`;
     }
+  }
+
+  function hasEverSubscribed(u) {
+    return Boolean(u?.pro_ends_at) || everProUserIds.has(u?.id);
+  }
+
+  function normalizeWaForLink(raw) {
+    let digits = String(raw || '').replace(/[^0-9]/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+    return digits;
+  }
+
+  function openFollowUpWa(userId, mode) {
+    const u = allUsers.find(item => item.id === userId);
+    if (!u) return;
+    const wa = normalizeWaForLink(u.whatsapp_number);
+    if (!wa) return showToast('Akun ini belum memiliki nomor WhatsApp', 'error');
+
+    const boothName = (u.booth_name && u.booth_name !== 'Photobooth') ? ` ${u.booth_name}` : '';
+    const email = u.email || '-';
+    let msg = '';
+
+    if (mode === 'renew') {
+      const endRaw = u.pro_ends_at || lastProEndByUser.get(u.id);
+      const endLabel = endRaw ? ` pada ${new Date(endRaw).toLocaleDateString('id-ID')}` : '';
+      msg = [
+        `Halo kak${boothName}, kami dari tim LUX Photobooth.`,
+        ``,
+        `Kami lihat masa aktif paket PRO untuk akun ${email} sudah berakhir${endLabel}.`,
+        ``,
+        `Yuk perpanjang paket PRO supaya semua fitur premium (tanpa watermark, QR Code download, cloud galeri, upload template custom, dan mode Event) bisa langsung dipakai lagi dengan lancar!`,
+        ``,
+        `Kalau mau perpanjang atau tanya paket terbaru (1 minggu / 1 bulan / 3 bulan), balas chat ini ya kak. Terima kasih!`
+      ].join('\n');
+    } else {
+      msg = [
+        `Halo kak${boothName}, kami dari tim LUX Photobooth.`,
+        ``,
+        `Terima kasih sudah mendaftar dan mencoba LUX Photobooth dengan akun ${email}.`,
+        ``,
+        `Kalau kakak ingin hasil foto lebih profesional untuk booth atau event — tanpa watermark, bisa QR Code download untuk tamu, upload template frame sendiri, simpan ke cloud galeri, plus mode Event — yuk upgrade ke paket PRO!`,
+        ``,
+        `Mau kami kirimkan info harga & paket PRO yang tersedia? Balas chat ini ya kak, terima kasih!`
+      ].join('\n');
+    }
+
+    const url = `https://wa.me/${encodeURIComponent(wa)}?text=${encodeURIComponent(msg)}`;
+    const opened = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!opened) window.location.href = url;
   }
 
   function getPlanStatus(u) {
@@ -151,9 +222,10 @@
     const cmsIco = (d, s = 14) => `<svg class="ico" style="width:${s}px;height:${s}px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     const rows = users.map(u => {
       const status = getPlanStatus(u);
+      const wasPro = status === 'free' && hasEverSubscribed(u);
       const badgeMap = {
         pro:      `<span class="badge badge-pro">${cmsIco('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>', 13)} PRO</span>`,
-        free:     `<span class="badge badge-free">${cmsIco('<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>', 13)} Free</span>`,
+        free:     `<span class="badge badge-free">${cmsIco('<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>', 13)} Free</span>${wasPro ? '<div><span class="badge-expro">Ex-PRO</span></div>' : ''}`,
         inactive: `<span class="badge badge-inactive">${cmsIco('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>', 13)} Nonaktif</span>`,
       };
       const badge = badgeMap[status] || badgeMap.free;
@@ -176,6 +248,11 @@
       const waBtn = u.whatsapp_number
         ? `<button class="btn-sm btn-free" onclick="copyWhatsapp('${String(u.whatsapp_number || '').replace(/'/g, '&#39;')}')">${cmsIco('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>')} Copy WA</button>`
         : '';
+      const followUpBtn = (status === 'free' && u.whatsapp_number)
+        ? (wasPro
+            ? `<button class="btn-sm btn-followup-renew" onclick="openFollowUpWa('${u.id}','renew')">${cmsIco('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>')} Follow Up Perpanjang</button>`
+            : `<button class="btn-sm btn-followup-sub" onclick="openFollowUpWa('${u.id}','subscribe')">${cmsIco('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>')} Follow Up Berlangganan</button>`)
+        : '';
 
       return `<tr>
         <td data-label="Akun">
@@ -187,7 +264,7 @@
         <td data-label="Berlaku" style="font-size:12px;color:var(--text2)">${endInfo}</td>
         <td data-label="Permission"><span class="permission-badge">${permissionInfo}</span></td>
         <td data-label="Daftar" style="font-size:12px;color:var(--text2)">${new Date(u.created_at).toLocaleDateString('id-ID')}</td>
-        <td data-label="Aksi"><div class="btn-actions">${permissionBtn}${proBtn}${activeBtn}${passBtn}${waBtn}</div></td>
+        <td data-label="Aksi"><div class="btn-actions">${permissionBtn}${proBtn}${followUpBtn}${activeBtn}${passBtn}${waBtn}</div></td>
       </tr>`;
     }).join('');
 

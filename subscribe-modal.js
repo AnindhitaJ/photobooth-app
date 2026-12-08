@@ -50,6 +50,32 @@
     document.head.appendChild(s);
   }
 
+  var FREE_OPTIONS = [
+    { value: 'Berlangganan / Upgrade Pro', label: 'Berlangganan Pro' },
+    { value: 'Tanya-tanya Fitur & Harga', label: 'Tanya Fitur & Harga' },
+    { value: 'Konsultasi Event / Custom', label: 'Konsultasi Event' },
+    { value: 'Bantuan Teknis', label: 'Bantuan Teknis' }
+  ];
+
+  var PRO_OPTIONS = [
+    { value: 'Perpanjang Paket Pro', label: 'Perpanjang Pro' },
+    { value: 'Lapor Error Aplikasi', label: 'Error Aplikasi' },
+    { value: 'Konsultasi Penggunaan / Event', label: 'Konsultasi' },
+    { value: 'Request Fitur / Bantuan Lainnya', label: 'Bantuan Lainnya' }
+  ];
+
+  function renderOptions(list, selectedValue) {
+    var box = document.getElementById('luxSubOptions');
+    if (!box) return;
+    box.innerHTML = list.map(function (item, idx) {
+      var checked = selectedValue ? (item.value === selectedValue) : (idx === 0);
+      return '<label class="lux-sub-opt">' +
+        '<input type="radio" name="luxSubTopic" value="' + item.value.replace(/"/g, '&quot;') + '"' + (checked ? ' checked' : '') + '>' +
+        '<span>' + item.label + '</span>' +
+      '</label>';
+    }).join('');
+  }
+
   function ensureModal() {
     if (initialized && document.getElementById('luxSubscribeModal')) return;
     initialized = true;
@@ -73,12 +99,7 @@
         '<label class="lux-sub-label" for="luxSubName">Nama Kamu / Nama Booth</label>' +
         '<input type="text" class="lux-sub-input" id="luxSubName" placeholder="Contoh: Dhita / Studio Foto" autocomplete="name">' +
         '<label class="lux-sub-label">Keperluan</label>' +
-        '<div class="lux-sub-options">' +
-          '<label class="lux-sub-opt"><input type="radio" name="luxSubTopic" value="Berlangganan / Upgrade Pro" checked><span>Berlangganan Pro</span></label>' +
-          '<label class="lux-sub-opt"><input type="radio" name="luxSubTopic" value="Tanya-tanya Fitur & Harga"><span>Tanya Fitur &amp; Harga</span></label>' +
-          '<label class="lux-sub-opt"><input type="radio" name="luxSubTopic" value="Konsultasi Event / Custom"><span>Konsultasi Event</span></label>' +
-          '<label class="lux-sub-opt"><input type="radio" name="luxSubTopic" value="Bantuan Teknis"><span>Bantuan Teknis</span></label>' +
-        '</div>' +
+        '<div class="lux-sub-options" id="luxSubOptions"></div>' +
         '<label class="lux-sub-label" for="luxSubNote">Pesan Tambahan (Opsional)</label>' +
         '<textarea class="lux-sub-textarea" id="luxSubNote" placeholder="Contoh: Mau tanya paket langganan bulanan / tahunan..."></textarea>' +
         '<div class="lux-sub-error" id="luxSubError"></div>' +
@@ -114,23 +135,30 @@
     var noteInput = document.getElementById('luxSubNote');
     var errEl = document.getElementById('luxSubError');
 
+    var isProMode = opts.mode === 'pro';
+    var optionsList = Array.isArray(opts.options) && opts.options.length
+      ? opts.options
+      : (isProMode ? PRO_OPTIONS : FREE_OPTIONS);
+    renderOptions(optionsList, opts.topic || '');
+
     if (errEl) errEl.style.display = 'none';
-    if (titleEl) titleEl.textContent = opts.title || 'Upgrade ke Pro / Hubungi Admin';
-    if (subEl) subEl.textContent = opts.subtitle || 'Isi detail singkat di bawah, lalu kamu akan langsung diarahkan ke WhatsApp admin LUX Photobooth.';
+    if (titleEl) {
+      titleEl.textContent = opts.title || (isProMode ? 'Perpanjang Pro & Bantuan' : 'Upgrade ke Pro / Hubungi Admin');
+    }
+    if (subEl) {
+      subEl.textContent = opts.subtitle || 'Isi detail singkat di bawah, lalu kamu akan langsung diarahkan ke WhatsApp admin LUX Photobooth.';
+    }
 
     if (nameInput && !nameInput.value.trim()) {
       var profile = window.Auth && window.Auth.getProfile ? window.Auth.getProfile() : null;
       var defName = profile && profile.booth_name && profile.booth_name !== 'Photobooth' ? profile.booth_name : '';
       nameInput.value = defName;
     }
-    if (opts.topic) {
-      var radios = document.querySelectorAll('input[name="luxSubTopic"]');
-      for (var i = 0; i < radios.length; i++) {
-        if (radios[i].value === opts.topic) radios[i].checked = true;
-      }
-    }
-    if (noteInput && opts.note !== undefined) {
-      noteInput.value = opts.note;
+    if (noteInput) {
+      noteInput.placeholder = isProMode
+        ? 'Contoh: Mau perpanjang 1 bulan / kendala di halaman kamera...'
+        : 'Contoh: Mau tanya paket langganan bulanan / tahunan...';
+      if (opts.note !== undefined) noteInput.value = opts.note;
     }
 
     modal.classList.add('open');
@@ -176,11 +204,15 @@
       var waNumber = await fetchAdminWhatsApp();
       var profile = window.Auth && window.Auth.getProfile ? window.Auth.getProfile() : null;
       var userEmail = localStorage.getItem('sb_user_email') || (profile && profile.email) || '-';
+      var isPro = window.Auth && window.Auth.isPro ? window.Auth.isPro() : false;
+      var daysLeft = window.Auth && window.Auth.getDaysLeft ? window.Auth.getDaysLeft() : 0;
+      var planInfo = isPro ? ('Pro' + (daysLeft > 0 ? ' (sisa ' + daysLeft + ' hari)' : ' aktif')) : 'Free';
       var lines = [
         'Halo Admin LUX Photobooth,',
         '',
         'Nama: ' + name,
         'Email Akun: ' + userEmail,
+        'Status Akun: ' + planInfo,
         'Keperluan: ' + topic
       ];
       if (note) lines.push('Pesan: ' + note);

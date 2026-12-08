@@ -1495,14 +1495,18 @@
   }
 
   // Pada akun Free, sembunyikan form upload template dan tampilkan kartu info PRO + WA.
+  function applyFreeTemplateLock() {
+    const isFree = (Auth.isFree && Auth.isFree()) || (!Auth.isSuperAdmin() && Auth.getPlanStatus() === 'free');
+    const box = document.getElementById('freeTemplateUpgradeBox');
+    const layout = document.getElementById('templateManagerLayout');
+    if (box) box.style.display = isFree ? 'block' : 'none';
+    if (layout) layout.style.display = isFree ? 'none' : '';
+  }
+
   window.addEventListener('DOMContentLoaded', async () => {
+    applyFreeTemplateLock();
     try { await Promise.resolve(Auth.ready); } catch (_) {}
-    if (Auth.isFree && Auth.isFree()) {
-      const box = document.getElementById('freeTemplateUpgradeBox');
-      const layout = document.getElementById('templateManagerLayout');
-      if (box) box.style.display = 'block';
-      if (layout) layout.style.display = 'none';
-    }
+    applyFreeTemplateLock();
   });
 </script>
 

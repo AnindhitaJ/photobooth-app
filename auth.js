@@ -729,8 +729,12 @@ Object.assign(Auth, {
     return String(email).trim().toLowerCase() === String(LUX_SUPER_ADMIN_EMAIL).trim().toLowerCase();
   },
 
-  needsProWatermark() {
+  isFree() {
     return !this.isSuperAdmin() && this.getPlanStatus() === 'free';
+  },
+
+  needsProWatermark() {
+    return this.isFree();
   },
 
   drawProWatermark(ctx, width, height, options = {}) {

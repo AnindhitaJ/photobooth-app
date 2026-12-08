@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lux-photobooth-v1.51-free-local-only';
+const CACHE_NAME = 'lux-photobooth-v1.52-fix-free-check';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [

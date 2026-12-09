@@ -14,7 +14,7 @@
   document.getElementById('subText').textContent = (isGanciMode || isProductMode) ? '1 foto · retake bebas' : (isEventMode ? 'Event · ' : '') + (isPhotoboxMode ? 'Photobox 4R · ' : '') + templateName + ' · ' + slotCount + ' foto';
   if (isGanciMode) {
     document.body.classList.add('ganci-mode');
-    document.title = 'Kamera Ganci - LUX Photobooth';
+    document.title = 'Kamera Ganci - Lux Photobooth';
   }
 
   const video        = document.getElementById('video');

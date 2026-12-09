@@ -882,7 +882,7 @@ async function uploadToSupabase(blob, filename, options = {}) {
   }
 
   if (isPhotoboxMode) {
-    document.title = 'Hasil Photobox 4R - LUX Photobooth';
+    document.title = 'Hasil Photobox 4R - Lux Photobooth';
 
     const previewMeta = document.getElementById('previewMeta');
     const printMode1 = document.getElementById('printMode1');
@@ -2264,8 +2264,8 @@ async function uploadToSupabase(blob, filename, options = {}) {
       try {
         await navigator.share({
           files: [file],
-          title: title || 'LUX Photobooth',
-          text: options.text || 'Hasil foto dari LUX Photobooth'
+          title: title || 'Lux Photobooth',
+          text: options.text || 'Hasil foto dari Lux Photobooth'
         });
         return 'shared';
       } catch (e) {
@@ -2630,8 +2630,8 @@ async function uploadToSupabase(blob, filename, options = {}) {
   }
 
   async function shareStripBlob(blob, filename, label) {
-    const mode = await shareOrDownloadBlob(blob, filename, `LUX Photobooth - ${label}`, {
-      text: `${label} dari LUX Photobooth`,
+    const mode = await shareOrDownloadBlob(blob, filename, `Lux Photobooth - ${label}`, {
+      text: `${label} dari Lux Photobooth`,
       suppressCancel: true
     });
 

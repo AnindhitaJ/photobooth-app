@@ -1,6 +1,6 @@
 {
-  "name": "LUX Photobooth",
-  "short_name": "LUX Photo",
+  "name": "Lux Photobooth",
+  "short_name": "Lux Photo",
   "description": "Aplikasi photobooth digital untuk photostrip, photobox 4R, kartu, kalender, download, dan hasil siap cetak.",
   "start_url": "/app",
   "display": "standalone",

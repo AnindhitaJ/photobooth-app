@@ -694,13 +694,13 @@
         const file = LuxMedia.makeFile(activeStripBlob, filename, session.strip.url);
         await navigator.share({
           files: [file],
-          title: 'Foto Strip LUX Photobooth',
-          text: 'Hasil foto dari LUX Photobooth'
+          title: 'Foto Strip Lux Photobooth',
+          text: 'Hasil foto dari Lux Photobooth'
         });
       } else {
         await navigator.share({
-          title: 'Foto Strip LUX Photobooth',
-          text: 'Hasil foto dari LUX Photobooth',
+          title: 'Foto Strip Lux Photobooth',
+          text: 'Hasil foto dari Lux Photobooth',
           url: session.strip.url
         });
       }
@@ -720,7 +720,7 @@
 
   function shareStripWhatsApp() {
     if (!activeSess) return;
-    const message = `Hasil foto dari LUX Photobooth\n${activeSess.strip.url}`;
+    const message = `Hasil foto dari Lux Photobooth\n${activeSess.strip.url}`;
     const shareURL = `https://wa.me/?text=${encodeURIComponent(message)}`;
     const opened = window.open(shareURL, '_blank', 'noopener,noreferrer');
     if (!opened) {

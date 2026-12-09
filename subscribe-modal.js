@@ -1,5 +1,5 @@
 /**
- * LUX Photobooth — Reusable Subscribe / Upgrade Pro WhatsApp Modal
+ * Lux Photobooth — Reusable Subscribe / Upgrade Pro WhatsApp Modal
  *
  * Menampilkan form singkat (Nama, Keperluan, Pesan opsional) lalu langsung
  * mengarahkan ke WhatsApp nomor HP yang terdaftar di akun super admin
@@ -92,7 +92,7 @@
         '<div class="lux-sub-head">' +
           '<div>' +
             '<div class="lux-sub-title" id="luxSubTitle">Upgrade ke Pro / Hubungi Admin</div>' +
-            '<div class="lux-sub-sub" id="luxSubSubtitle">Isi detail singkat di bawah, lalu kamu akan langsung diarahkan ke WhatsApp admin LUX Photobooth.</div>' +
+            '<div class="lux-sub-sub" id="luxSubSubtitle">Isi detail singkat di bawah, lalu kamu akan langsung diarahkan ke WhatsApp admin Lux Photobooth.</div>' +
           '</div>' +
           '<button type="button" class="lux-sub-close" id="luxSubCloseBtn" aria-label="Tutup">×</button>' +
         '</div>' +
@@ -146,7 +146,7 @@
       titleEl.textContent = opts.title || (isProMode ? 'Perpanjang Pro & Bantuan' : 'Upgrade ke Pro / Hubungi Admin');
     }
     if (subEl) {
-      subEl.textContent = opts.subtitle || 'Isi detail singkat di bawah, lalu kamu akan langsung diarahkan ke WhatsApp admin LUX Photobooth.';
+      subEl.textContent = opts.subtitle || 'Isi detail singkat di bawah, lalu kamu akan langsung diarahkan ke WhatsApp admin Lux Photobooth.';
     }
 
     if (nameInput && !nameInput.value.trim()) {
@@ -208,7 +208,7 @@
       var daysLeft = window.Auth && window.Auth.getDaysLeft ? window.Auth.getDaysLeft() : 0;
       var planInfo = isPro ? ('Pro' + (daysLeft > 0 ? ' (sisa ' + daysLeft + ' hari)' : ' aktif')) : 'Free';
       var lines = [
-        'Halo Admin LUX Photobooth,',
+        'Halo Admin Lux Photobooth,',
         '',
         'Nama: ' + name,
         'Email Akun: ' + userEmail,

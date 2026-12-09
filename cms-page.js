@@ -167,7 +167,7 @@
       const endRaw = u.pro_ends_at || lastProEndByUser.get(u.id);
       const endLabel = endRaw ? ` pada ${new Date(endRaw).toLocaleDateString('id-ID')}` : '';
       msg = [
-        `Halo kak${boothName}, kami dari tim LUX Photobooth.`,
+        `Halo kak${boothName}, kami dari tim Lux Photobooth.`,
         ``,
         `Kami lihat masa aktif paket Pro untuk akun ${email} sudah berakhir${endLabel}.`,
         ``,
@@ -177,9 +177,9 @@
       ].join('\n');
     } else {
       msg = [
-        `Halo kak${boothName}, kami dari tim LUX Photobooth.`,
+        `Halo kak${boothName}, kami dari tim Lux Photobooth.`,
         ``,
-        `Terima kasih sudah mendaftar dan mencoba LUX Photobooth dengan akun ${email}.`,
+        `Terima kasih sudah mendaftar dan mencoba Lux Photobooth dengan akun ${email}.`,
         ``,
         `Kalau kakak ingin hasil foto lebih profesional untuk booth atau event — tanpa watermark, bisa QR Code download untuk tamu, upload template frame sendiri, simpan ke cloud galeri, plus mode Event — yuk upgrade ke paket Pro!`,
         ``,

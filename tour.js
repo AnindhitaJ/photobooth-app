@@ -1,5 +1,5 @@
 /**
- * LUX Photobooth — Interactive Spotlight Guided Tour Engine
+ * Lux Photobooth — Interactive Spotlight Guided Tour Engine
  *
  * Membawa pengguna langsung ke halaman fitur terkait, menyorot ("mengotaki")
  * elemen UI asli dengan spotlight cutout, dan menampilkan kartu panduan

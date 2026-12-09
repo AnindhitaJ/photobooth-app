@@ -617,17 +617,17 @@ function applyAuthenticatedUi() {
   });
   document.querySelectorAll('[data-auth-boothname]').forEach(el => { el.textContent = boothName; });
   document.querySelectorAll('.logo-text span, .header-title span:not([style]), .hud-logo').forEach(el => {
-    if (el.textContent.includes('LUX PHOTOBOOTH') || el.textContent.includes('My Photobooth')) {
+    if (el.textContent.includes('Lux Photobooth') || el.textContent.includes('My Photobooth')) {
       el.textContent = boothName;
     }
   });
   document.querySelectorAll('.footer').forEach(el => {
-    if (el.textContent.includes('LUX PHOTOBOOTH')) {
-      el.innerHTML = el.innerHTML.replace('LUX PHOTOBOOTH', boothName);
+    if (el.textContent.includes('Lux Photobooth')) {
+      el.innerHTML = el.innerHTML.replace('Lux Photobooth', boothName);
     }
   });
   if (document.title.includes('LUX')) {
-    document.title = document.title.replace('LUX Photobooth', boothName);
+    document.title = document.title.replace('Lux Photobooth', boothName);
   }
 }
 

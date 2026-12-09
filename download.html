@@ -10,9 +10,9 @@
   <meta name="theme-color" content="#1D3557">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="LUX Photo">
+  <meta name="apple-mobile-web-app-title" content="Lux Photo">
   <meta name="mobile-web-app-capable" content="yes">
-  <title>Download - LUX Photobooth</title>
+  <title>Download - Lux Photobooth</title>
   <style>
     :root {
       --orange: #C43B6E;
@@ -932,8 +932,8 @@
 <header class="header">
   <div class="header-inner">
     <div class="header-logo">
-      <img data-auth-logo src="/logo.png" alt="LUX Photobooth">
-      <span>LUX PHOTOBOOTH</span>
+      <img data-auth-logo src="/logo.png" alt="Lux Photobooth">
+      <span>Lux Photobooth</span>
     </div>
     <div class="header-pill" id="headerPill" aria-live="polite">
       <span class="header-pill-dot" aria-hidden="true"></span>
@@ -1562,16 +1562,16 @@
         const file = LuxMedia.makeFile(preparedPhotoBlob, 'lux-photobooth.jpg', photoURL);
         await navigator.share({
           files: [file],
-          title: 'Foto LUX Photobooth',
-          text: 'Hasil foto dari LUX Photobooth'
+          title: 'Foto Lux Photobooth',
+          text: 'Hasil foto dari Lux Photobooth'
         });
         return;
       }
 
       if (navigator.share) {
         await navigator.share({
-          title: 'Foto LUX Photobooth',
-          text: 'Hasil foto dari LUX Photobooth',
+          title: 'Foto Lux Photobooth',
+          text: 'Hasil foto dari Lux Photobooth',
           url: photoURL
         });
         return;

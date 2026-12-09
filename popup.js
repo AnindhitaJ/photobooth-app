@@ -1,5 +1,5 @@
 /**
- * LUX Photobooth — Popup halaman depan
+ * Lux Photobooth — Popup halaman depan
  *
  * Isi popup (judul, deskripsi, banner, aktif/nonaktif) diatur di CMS dan disimpan di
  * tabel public.site_popup (baris id='main'). Dibaca oleh semua orang, termasuk yang belum login.

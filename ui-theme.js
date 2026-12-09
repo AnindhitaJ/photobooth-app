@@ -1,5 +1,5 @@
 /**
- * LUX Photobooth — Tema warna aplikasi (per akun)
+ * Lux Photobooth — Tema warna aplikasi (per akun)
  *
  * Tema disimpan di kolom profiles.ui_theme (default 'pink') dan dibaca dari cache
  * profil di localStorage ('sb_profile'), jadi tema mengikuti akun di perangkat mana pun.

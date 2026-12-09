@@ -152,7 +152,7 @@
   const ganciConfig = (() => { try { return JSON.parse(localStorage.getItem('ganciConfig') || '{}'); } catch(e) { return {}; } })();
 
   if (isPhotoboxMode) {
-    document.title = 'Filter Photobox 4R - LUX Photobooth';
+    document.title = 'Filter Photobox 4R - Lux Photobooth';
     const title = document.getElementById('pageTitle');
     const sub = document.getElementById('pageSub');
     if (title) title.textContent = 'Filter Photobox 4R';
@@ -160,7 +160,7 @@
   }
   if (isGanciMode) {
     document.body.classList.add('ganci-mode');
-    document.title = 'Filter Ganci - LUX Photobooth';
+    document.title = 'Filter Ganci - Lux Photobooth';
     document.getElementById('pageTitle').textContent = 'Filter Ganci';
     document.getElementById('pageSub').textContent = 'Edit 1 foto ganci, lalu simpan ke state Ganci';
     document.getElementById('applyNote').innerHTML = 'Filter diterapkan ke <span>foto Ganci</span>.';

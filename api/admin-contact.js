@@ -58,7 +58,7 @@ export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=600');
     return res.status(200).json({
       ok: true,
-      booth_name: row?.booth_name || 'LUX Photobooth',
+      booth_name: row?.booth_name || 'Lux Photobooth',
       whatsapp_number: whatsapp
     });
   } catch (error) {

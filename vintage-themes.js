@@ -1,5 +1,5 @@
 /**
- * LUX Photobooth — Vintage Photostrip
+ * Lux Photobooth — Vintage Photostrip
  *
  * 10 tema vintage PRESET (digambar lewat canvas, bukan upload dari admin).
  * Format sama seperti photostrip: 591 x 1772 px (5x15 cm @300dpi), 4 slot foto.

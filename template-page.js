@@ -2720,7 +2720,7 @@
   });
 
   if (isEventMode) {
-    document.title = 'Pilih Template Event - LUX Photobooth';
+    document.title = 'Pilih Template Event - Lux Photobooth';
     const h2 = document.querySelector('h2');
     const sub = document.querySelector('.sub');
     const eventName = eventStorageGet('activeEventName') || 'Event';
@@ -2729,7 +2729,7 @@
     const btn = document.getElementById('btnLanjut');
     if (btn) btn.textContent = 'Mulai Foto Event →';
   } else if (isPhotoboxMode) {
-    document.title = 'Pilih Template Photobox 4R - LUX Photobooth';
+    document.title = 'Pilih Template Photobox 4R - Lux Photobooth';
     const h2 = document.querySelector('h2');
     const sub = document.querySelector('.sub');
     if (h2) h2.textContent = 'Pilih Template Photobox 4R';

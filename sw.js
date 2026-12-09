@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lux-photobooth-v1.57-brand-lux';
+const CACHE_NAME = 'lux-photobooth-v1.58-seo-keywords';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [

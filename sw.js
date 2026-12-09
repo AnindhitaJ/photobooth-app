@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lux-photobooth-v1.55-pro-support-btn';
+const CACHE_NAME = 'lux-photobooth-v1.56-seo-landing';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [
@@ -20,7 +20,7 @@ const CORE_ASSETS = [
 ];
 
 const CLEAN_ROUTE_FALLBACKS = Object.freeze({
-  '/': '/login.html',
+  '/': '/index.html',
   '/about': '/about.html',
   '/app': '/app.html',
   '/login': '/login.html',

@@ -2,15 +2,513 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta http-equiv="refresh" content="0;url=/login">
-  <title>Mengarahkan ke Login - LUX Photobooth</title>
-  <script>
-    window.location.replace('/login' + window.location.search + window.location.hash);
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LUX Photobooth — Aplikasi Photobooth Web Indonesia (Photostrip, Photobox &amp; QR Download)</title>
+  <meta name="description" content="LUX Photobooth adalah aplikasi photobooth berbasis web untuk bisnis event, wedding, dan self-photo studio. Buat photostrip 5×15, photobox 10×15, ID card, cover majalah, QR download instan, dan cetak langsung dari browser. Coba gratis sekarang!">
+  <meta name="keywords" content="aplikasi photobooth, photobooth web indonesia, software photobooth, photostrip, photobox, self photo studio, qr download photobooth, bisnis photobooth, lux photobooth">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://lux-photo.web.id/">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta name="theme-color" content="#1D3557">
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="LUX Photobooth">
+  <meta property="og:title" content="LUX Photobooth — Aplikasi Photobooth Web Indonesia">
+  <meta property="og:description" content="Buat photostrip 5×15, photobox 10×15, 10+ mode kreatif, filter &amp; GIF, QR download instan, dan cetak langsung dari browser. Daftar gratis sekarang!">
+  <meta property="og:url" content="https://lux-photo.web.id/">
+  <meta property="og:image" content="https://lux-photo.web.id/icon-512.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LUX Photobooth — Aplikasi Photobooth Web Indonesia">
+  <meta name="twitter:description" content="Aplikasi photobooth digital berbasis web untuk bisnis event, wedding, dan self-photo studio. Coba gratis di browser.">
+  <meta name="twitter:image" content="https://lux-photo.web.id/icon-512.png">
+
+  <!-- Structured Data (JSON-LD) untuk Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://lux-photo.web.id/#organization",
+        "name": "LUX Photobooth",
+        "url": "https://lux-photo.web.id/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://lux-photo.web.id/logo.png"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://lux-photo.web.id/#website",
+        "url": "https://lux-photo.web.id/",
+        "name": "LUX Photobooth",
+        "alternateName": "LUX Photo",
+        "inLanguage": "id-ID",
+        "publisher": { "@id": "https://lux-photo.web.id/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://lux-photo.web.id/#application",
+        "name": "LUX Photobooth",
+        "url": "https://lux-photo.web.id/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web, Windows, macOS, iOS, Android",
+        "inLanguage": "id-ID",
+        "image": "https://lux-photo.web.id/icon-512.png",
+        "description": "Aplikasi photobooth berbasis web untuk membuat photostrip 5×15 cm, photobox 10×15 cm, ID card, cover majalah, trading card, kalender, GIF animasi, QR download instan, dan cetak langsung dari browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "IDR",
+          "description": "Tersedia versi Free untuk mencoba dan paket Pro untuk kebutuhan komersial, event, dan upload template custom."
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://lux-photo.web.id/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Apa itu LUX Photobooth?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LUX Photobooth adalah aplikasi photobooth berbasis web yang berjalan langsung di browser laptop, PC, atau tablet/iPad tanpa perlu install software rumit. Cocok untuk bisnis photobooth, wedding, ulang tahun, acara kantor, dan self-photo studio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah LUX Photobooth bisa dicoba gratis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ya, kamu bisa langsung daftar akun Free di lux-photo.web.id tanpa perlu konfirmasi email dan mencoba alur foto, filter, serta simpan lokal. Untuk hasil tanpa watermark, QR Code download, cloud galeri, mode Event, dan upload template PNG custom, kamu bisa upgrade ke paket Pro kapan saja."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Format foto apa saja yang tersedia di LUX Photobooth?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tersedia Photostrip 5×15 cm (cetak 1 atau 2 strip), Photobox 10×15 cm, serta 10+ mode kreatif seperti Photobooth Vintage, Ganci Photo Insert, Kalender Custom, ID Card, Magazine Cover, Newspaper Cover, Trading Card, Certificate, Game Character, dan Detective Case File."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah bisa upload template frame desain sendiri?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bisa! Pada akun Pro tersedia Template Manager untuk mengunggah frame PNG buatan sendiri, mengatur posisi slot foto, menambahkan teks custom, dan mengelompokkannya per kategori atau event."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana tamu mendapatkan softcopy foto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pada akun Pro, setiap sesi foto otomatis menghasilkan QR Code. Tamu cukup scan QR dari HP untuk mengunduh foto utama kualitas penuh, foto satuan, GIF animasi, dan Live Strip video."
+            }
+          }
+        ]
+      }
+    ]
+  }
   </script>
+
+  <style>
+    :root {
+      --navy: #1D3557;
+      --pink: #C43B6E;
+      --pink-bright: #D84B7E;
+      --gold: #E5B842;
+      --paper: #FFF8FC;
+      --soft: #FFF0F6;
+      --white: #ffffff;
+      --muted: #54688A;
+      --line: #f3c6da;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--paper);
+      color: var(--navy);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(circle, rgba(216,75,126,0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-color: var(--paper);
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid var(--line);
+    }
+    nav {
+      min-height: 70px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 900; font-size: 16px; letter-spacing: -0.3px;
+    }
+    .brand img { width: 38px; height: 38px; border-radius: 12px; object-fit: cover; border: 1.5px solid var(--line); }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 700; }
+    .nav-links a { text-decoration: none; color: var(--muted); }
+    .nav-links a:hover { color: var(--pink); }
+    .nav-cta { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; border-radius: 14px; padding: 11px 20px; min-height: 44px;
+      font-size: 14px; font-weight: 800; transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      cursor: pointer; border: 1.5px solid transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--navy));
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(196, 59, 110, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(196, 59, 110, 0.36); color: #ffffff; }
+    .btn-secondary {
+      background: var(--white); color: var(--navy); border-color: var(--line);
+    }
+    .btn-secondary:hover { border-color: var(--pink); color: var(--pink); transform: translateY(-1px); }
+
+    .hero { padding: 72px 0 56px; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 48px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--soft); border: 1.5px solid var(--line);
+      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px;
+      color: var(--pink); margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(36px, 5.2vw, 62px);
+      line-height: 1.06; letter-spacing: -2px; font-weight: 900;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--pink), var(--navy));
+      -webkit-background-clip: text; color: transparent;
+    }
+    .lead { font-size: 17px; color: var(--muted); max-width: 600px; margin: 20px 0 28px; font-weight: 600; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .trust-row {
+      display: flex; gap: 16px; flex-wrap: wrap; margin-top: 22px;
+      font-size: 13px; font-weight: 700; color: var(--muted);
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+
+    .hero-card {
+      background: var(--white); border: 1.5px solid var(--line);
+      border-radius: 28px; padding: 20px;
+      box-shadow: 0 24px 60px rgba(29, 53, 87, 0.10);
+    }
+    .screen {
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fff1f7, #fff9e8);
+      border: 1.5px solid var(--line);
+      padding: 28px 24px;
+      display: grid; gap: 14px;
+    }
+    .screen-logo { width: 68px; height: 68px; border-radius: 18px; object-fit: cover; border: 2px solid var(--white); box-shadow: 0 10px 24px rgba(196,59,110,0.22); }
+    .screen h2 { font-size: 24px; line-height: 1.18; font-weight: 900; letter-spacing: -0.5px; }
+    .screen p { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .chip {
+      padding: 6px 12px; background: var(--white); border: 1.5px solid var(--line);
+      border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--navy);
+    }
+
+    section { padding: 64px 0; }
+    .section-title { font-size: clamp(26px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -1px; font-weight: 900; max-width: 720px; }
+    .section-copy { color: var(--muted); max-width: 680px; margin-top: 10px; font-size: 15.5px; font-weight: 600; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+    .card {
+      background: var(--white); border: 1.5px solid var(--line); border-radius: 22px;
+      padding: 22px; box-shadow: 0 6px 22px rgba(29, 53, 87, 0.05);
+    }
+    .icon-box {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: var(--soft); border: 1px solid var(--line); color: var(--pink);
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 17px; font-weight: 900; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 13.5px; font-weight: 600; line-height: 1.5; }
+
+    .how { background: var(--navy); color: #ffffff; }
+    .how .section-copy { color: #cbd5e1; }
+    .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+    .step {
+      counter-increment: step;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px; padding: 24px;
+    }
+    .step::before {
+      content: counter(step);
+      display: grid; place-items: center;
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--gold); color: var(--navy);
+      font-weight: 900; font-size: 16px; margin-bottom: 16px;
+    }
+    .step h3 { font-size: 18px; font-weight: 900; }
+    .step p { color: #cbd5e1; font-size: 14px; margin-top: 7px; font-weight: 500; }
+
+    .faq { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: start; }
+    details {
+      background: var(--white); border: 1.5px solid var(--line);
+      border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    }
+    summary { font-weight: 800; font-size: 15px; cursor: pointer; color: var(--navy); }
+    details p { color: var(--muted); padding-top: 10px; font-size: 14px; font-weight: 600; line-height: 1.55; }
+
+    .cta {
+      padding: 40px; border-radius: 28px;
+      background: linear-gradient(135deg, var(--pink), var(--navy));
+      color: #ffffff;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .cta h2 { font-size: clamp(24px, 3.6vw, 36px); line-height: 1.15; letter-spacing: -0.8px; font-weight: 900; }
+    .cta p { color: rgba(255,255,255,0.88); margin-top: 6px; font-size: 15px; font-weight: 600; }
+    .cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cta .btn-white { background: #ffffff; color: var(--navy); }
+    .cta .btn-ghost { background: rgba(255,255,255,0.14); color: #ffffff; border-color: rgba(255,255,255,0.28); }
+
+    footer { padding: 32px 0 44px; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .footer-row {
+      display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap;
+      border-top: 1.5px solid var(--line); padding-top: 24px;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--pink); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .faq { grid-template-columns: 1fr; }
+      .grid, .steps { grid-template-columns: 1fr 1fr; }
+      .nav-links .nav-anchor { display: none; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 24px, 1120px); }
+      .hero { padding: 44px 0 36px; }
+      section { padding: 44px 0; }
+      .grid, .steps { grid-template-columns: 1fr; }
+      .cta { padding: 28px 22px; }
+      .nav-cta .btn-secondary { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
 <body>
-  <p>Mengarahkan ke halaman login… <a href="/login">Buka login</a></p>
+  <header>
+    <nav class="wrap" aria-label="Navigasi utama">
+      <a class="brand" href="/" aria-label="Beranda LUX Photobooth">
+        <img src="/logo.png" alt="Logo LUX Photobooth" width="38" height="38">
+        <span>LUX PHOTOBOOTH</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-anchor" href="#fitur">Fitur</a>
+        <a class="nav-anchor" href="#cara-kerja">Cara Kerja</a>
+        <a class="nav-anchor" href="#faq">FAQ</a>
+        <a class="nav-anchor" href="/about">Tentang</a>
+        <div class="nav-cta" id="navCta">
+          <a class="btn btn-secondary" href="/login">Masuk</a>
+          <a class="btn btn-primary" href="/login?mode=register">Daftar Gratis</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Aplikasi Photobooth Berbasis Web</div>
+          <h1>Studio photobooth lengkap, <span>langsung dari browser</span>.</h1>
+          <p class="lead">LUX Photobooth membantu pemilik event, wedding, dan self-photo studio membuat photostrip 5×15 cm, photobox 10×15 cm, 10+ mode kreatif, QR download instan, hingga cetak langsung dari laptop atau iPad.</p>
+          <div class="actions" id="heroActions">
+            <a class="btn btn-primary" href="/login?mode=register">Coba Gratis Sekarang</a>
+            <a class="btn btn-secondary" href="/login">Masuk ke Dashboard</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ Tanpa install software</span>
+            <span>✓ Daftar langsung aktif</span>
+            <span>✓ Siap cetak &amp; QR</span>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Ringkasan fitur LUX Photobooth">
+          <div class="screen">
+            <img class="screen-logo" src="/logo.png" alt="LUX Photobooth Indonesia" width="68" height="68">
+            <h2>10+ Mode Kreatif dalam Satu Dashboard</h2>
+            <p>Pilih format, ambil foto dengan countdown otomatis, pasang filter &amp; beautify, lalu bagikan via QR atau cetak instan.</p>
+            <div class="chips">
+              <span class="chip">Photostrip 5×15</span>
+              <span class="chip">Photobox 10×15</span>
+              <span class="chip">Vintage Film</span>
+              <span class="chip">ID Card</span>
+              <span class="chip">Magazine Cover</span>
+              <span class="chip">Trading Card</span>
+              <span class="chip">Kalender &amp; Ganci</span>
+              <span class="chip">GIF &amp; Live Strip</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur">
+      <div class="wrap">
+        <h2 class="section-title">Semua kebutuhan bisnis photobooth modern</h2>
+        <p class="section-copy">Dirancang untuk kecepatan antrean di venue event, tampilan rapi di tablet maupun laptop, dan fleksibilitas branding untuk pemilik booth.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 9h4"/><path d="M3 15h4"/><path d="M17 9h4"/><path d="M17 15h4"/></svg></div>
+            <h3>Photostrip &amp; Photobox</h3>
+            <p>Dukung cetak 1 strip, 2 strip berdampingan (5×15 cm), dan layout penuh 10×15 cm langsung siap print.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+            <h3>Upload Template Custom</h3>
+            <p>Unggah desain frame PNG transparan milikmu sendiri, atur posisi slot foto, teks, dan kategori acara di Template Manager.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/></svg></div>
+            <h3>QR Code, GIF &amp; Live Strip</h3>
+            <p>Tamu cukup scan QR untuk langsung menyimpan foto HD, foto satuan, GIF bergerak, dan video Live Strip ke HP.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="18" x="5" y="3" rx="2"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></div>
+            <h3>10+ Mode Produk Kreatif</h3>
+            <p>Sediakan ID Card, Trading Card, Magazine Cover, Newspaper, Certificate, Kalender, hingga Ganci Photo Insert.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg></div>
+            <h3>Mode Event &amp; Welcome Screen</h3>
+            <p>Buat sesi khusus wedding, ulang tahun, atau corporate dengan welcome screen custom dan pilihan template terkontrol.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></div>
+            <h3>Galeri, Analytics &amp; Consent</h3>
+            <p>Pantau jumlah sesi, jam ramai, template favorit, cetak ulang dari galeri, hingga kumpulkan izin repost pelanggan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="cara-kerja">
+      <div class="wrap">
+        <h2 class="section-title">Mulai dalam 3 langkah mudah</h2>
+        <p class="section-copy">Tanpa instalasi rumit — cukup buka Chrome di laptop atau tablet, sambungkan kamera, dan booth siap jalan.</p>
+        <div class="steps">
+          <article class="step">
+            <h3>Daftar &amp; pilih format</h3>
+            <p>Buat akun gratis dalam hitungan detik, lalu pilih Photostrip, Photobox, atau mode kreatif sesuai acara.</p>
+          </article>
+          <article class="step">
+            <h3>Ambil foto &amp; atur filter</h3>
+            <p>Ikuti countdown kamera otomatis, lalu percantik foto dengan pilihan filter warna dan beautify.</p>
+          </article>
+          <article class="step">
+            <h3>Scan QR atau cetak instan</h3>
+            <p>Bagikan langsung ke HP tamu lewat QR Code atau cetak 1/2 strip langsung ke printer photobooth.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap faq">
+        <div>
+          <h2 class="section-title">Pertanyaan yang sering ditanyakan</h2>
+          <p class="section-copy">Semua hal penting sebelum memulai bisnis atau event dengan LUX Photobooth.</p>
+        </div>
+        <div>
+          <details open>
+            <summary>Apa itu LUX Photobooth?</summary>
+            <p>LUX Photobooth adalah aplikasi photobooth berbasis web yang berjalan langsung di browser laptop, PC, atau tablet/iPad tanpa perlu install software rumit. Cocok untuk bisnis photobooth, wedding, ulang tahun, acara kantor, dan self-photo studio.</p>
+          </details>
+          <details>
+            <summary>Apakah LUX Photobooth bisa dicoba gratis?</summary>
+            <p>Ya, kamu bisa langsung daftar akun Free di lux-photo.web.id tanpa perlu konfirmasi email dan mencoba alur foto, filter, serta simpan lokal. Untuk hasil tanpa watermark, QR Code download, cloud galeri, mode Event, dan upload template PNG custom, kamu bisa upgrade ke paket Pro kapan saja.</p>
+          </details>
+          <details>
+            <summary>Format foto apa saja yang tersedia di LUX Photobooth?</summary>
+            <p>Tersedia Photostrip 5×15 cm (cetak 1 atau 2 strip), Photobox 10×15 cm, serta 10+ mode kreatif seperti Photobooth Vintage, Ganci Photo Insert, Kalender Custom, ID Card, Magazine Cover, Newspaper Cover, Trading Card, Certificate, Game Character, dan Detective Case File.</p>
+          </details>
+          <details>
+            <summary>Apakah bisa upload template frame desain sendiri?</summary>
+            <p>Bisa! Pada akun Pro tersedia Template Manager untuk mengunggah frame PNG buatan sendiri, mengatur posisi slot foto, menambahkan teks custom, dan mengelompokkannya per kategori atau event.</p>
+          </details>
+          <details>
+            <summary>Bagaimana tamu mendapatkan softcopy foto?</summary>
+            <p>Pada akun Pro, setiap sesi foto otomatis menghasilkan QR Code. Tamu cukup scan QR dari HP untuk mengunduh foto utama kualitas penuh, foto satuan, GIF animasi, dan Live Strip video.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap cta">
+        <div>
+          <h2>Siap jalankan photobooth pertamamu hari ini?</h2>
+          <p>Daftar gratis sekarang, langsung masuk dashboard tanpa ribet.</p>
+        </div>
+        <div class="cta-btns">
+          <a class="btn btn-white" href="/login?mode=register">Daftar Gratis</a>
+          <a class="btn btn-ghost" href="/login">Masuk Akun</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© 2026 LUX Photobooth Indonesia.</span>
+      <div class="footer-links">
+        <a href="/about">Tentang Aplikasi</a>
+        <a href="/login">Masuk</a>
+        <a href="/login?mode=register">Daftar Gratis</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Jika user sudah login di browser ini, tampilkan tombol pintas ke Dashboard (tanpa mengganggu Googlebot).
+    (function () {
+      try {
+        var raw = localStorage.getItem('sb_session');
+        if (!raw) return;
+        var s = JSON.parse(raw);
+        if (s && s.access_token && s.expires_at > Date.now() / 1000) {
+          var navCta = document.getElementById('navCta');
+          if (navCta) navCta.innerHTML = '<a class="btn btn-primary" href="/app">Buka Dashboard</a>';
+          var heroActions = document.getElementById('heroActions');
+          if (heroActions) heroActions.innerHTML = '<a class="btn btn-primary" href="/app">Buka Dashboard</a><a class="btn btn-secondary" href="#fitur">Lihat Fitur</a>';
+        }
+      } catch (_) {}
+    })();
+  </script>
 </body>
 </html>

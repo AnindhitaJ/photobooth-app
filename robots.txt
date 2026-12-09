@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /supabase/
+Disallow: /promo/
+Disallow: /migrate-templates
 
-Sitemap: https://www.lux-photo.web.id/sitemap.xml
+Sitemap: https://lux-photo.web.id/sitemap.xml

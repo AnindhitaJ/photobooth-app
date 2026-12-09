@@ -500,6 +500,9 @@
   if (_recToken && _recType === 'recovery') {
     window.location.href = '/reset-password' + window.location.hash + window.location.search;
   }
+  if (_query.get('mode') === 'register') {
+    window.addEventListener('DOMContentLoaded', () => switchAuthMode('register'));
+  }
 
   // Cek kalau sudah login, langsung redirect
   const session = localStorage.getItem('sb_session');

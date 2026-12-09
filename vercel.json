@@ -319,14 +319,9 @@
   ],
   "redirects": [
     {
-      "source": "/",
-      "destination": "/login",
-      "permanent": false
-    },
-    {
       "source": "/index.html",
-      "destination": "/login",
-      "permanent": false
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/app.html",

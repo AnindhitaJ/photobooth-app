@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Promo Banner Pack 9:16 — LUX Photobooth</title>
+  <style>
+    :root {
+      --pink: #C43B6E;
+      --navy: #1D3557;
+      --gold: #E5B842;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 18px 48px;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    .top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 22px;
+    }
+    h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.4px; }
+    .sub { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .btn {
+      border: 0; border-radius: 14px; padding: 12px 20px;
+      font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+      color: #fff; background: linear-gradient(135deg, #D84B7E, #1D3557);
+      box-shadow: 0 10px 24px rgba(216,75,126,0.32);
+    }
+    .btn:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-sm {
+      width: 100%; margin-top: 10px; padding: 10px 14px; font-size: 13px;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: #0f172a; color: #fff; font-weight: 800; cursor: pointer;
+    }
+    .btn-sm:hover { border-color: #D84B7E; color: #f9a8d4; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .banner-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+    }
+    .banner-card canvas {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      display: block;
+      background: #0b1120;
+    }
+    .banner-title {
+      font-size: 14px; font-weight: 800; margin-top: 10px;
+    }
+    .banner-sub {
+      font-size: 12px; color: var(--muted); margin-top: 2px;
+    }
+    @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>LUX Photobooth — Promo Banner Pack (9:16 PNG)</h1>
+      <p class="sub">4 slide visual Full HD <b>1080×1920 PNG</b> siap langsung masuk ke CapCut, Canva, IG Story, atau TikTok Carousel.</p>
+    </div>
+    <button type="button" class="btn" onclick="downloadAll()">Download Semua (4 PNG)</button>
+  </div>
+
+  <div class="grid">
+    <div class="banner-card">
+      <canvas id="c1" width="1080" height="1920"></canvas>
+      <div class="banner-title">1. Hook / Cover Thumbnail</div>
+      <div class="banner-sub">Pembuka 0–3 detik / Cover Reels</div>
+      <button type="button" class="btn-sm" onclick="downloadOne('c1', 'lux-banner-1-hook.png')">Download PNG</button>
+    </div>
+    <div class="banner-card">
+      <canvas id="c2" width="1080" height="1920"></canvas>
+      <div class="banner-title">2. 10+ Mode Kreatif</div>
+      <div class="banner-sub">Highlight fitur & katalog produk</div>
+      <button type="button" class="btn-sm" onclick="downloadOne('c2', 'lux-banner-2-fitur.png')">Download PNG</button>
+    </div>
+    <div class="banner-card">
+      <canvas id="c3" width="1080" height="1920"></canvas>
+      <div class="banner-title">3. Scan QR &amp; Cetak Instan</div>
+      <div class="banner-sub">Keunggulan alur tamu di venue</div>
+      <button type="button" class="btn-sm" onclick="downloadOne('c3', 'lux-banner-3-qr-print.png')">Download PNG</button>
+    </div>
+    <div class="banner-card">
+      <canvas id="c4" width="1080" height="1920"></canvas>
+      <div class="banner-title">4. Closing CTA</div>
+      <div class="banner-sub">Penutup & ajakan coba gratis</div>
+      <button type="button" class="btn-sm" onclick="downloadOne('c4', 'lux-banner-4-cta.png')">Download PNG</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const W = 1080, H = 1920;
+  const img1 = new Image(), img2 = new Image(), logo = new Image();
+  let loaded = 0;
+  function onAsset() { loaded++; renderAll(); }
+  img1.onload = onAsset; img1.onerror = onAsset; img1.src = './pose1.jpg';
+  img2.onload = onAsset; img2.onerror = onAsset; img2.src = './pose2.jpg';
+  logo.onload = onAsset; logo.onerror = onAsset; logo.src = '/logo.png';
+
+  function bg(ctx, light = false) {
+    if (light) {
+      ctx.fillStyle = '#FFF8FC';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(196,59,110,0.08)';
+      for (let x = 36; x < W; x += 56) for (let y = 36; y < H; y += 56) {
+        ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+      return;
+    }
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#1D3557'); g.addColorStop(0.55, '#592045'); g.addColorStop(1, '#C43B6E');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    for (let x = 40; x < W; x += 64) for (let y = 40; y < H; y += 64) {
+      ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function pill(ctx, text, cx, y, fill, color, size = 30) {
+    ctx.save();
+    ctx.font = `800 ${size}px 'Segoe UI', system-ui, sans-serif`;
+    const tw = ctx.measureText(text).width;
+    const pw = tw + 56, ph = size + 34;
+    ctx.beginPath(); ctx.roundRect(cx - pw/2, y - ph/2, pw, ph, ph/2);
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, y + 1);
+    ctx.restore();
+  }
+
+  function drawCover(ctx, img, x, y, w, h, r = 16) {
+    ctx.save();
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.clip();
+    if (img.complete && img.naturalWidth) {
+      const ir = img.naturalWidth / img.naturalHeight, tr = w / h;
+      let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
+      if (ir > tr) { sw = sh * tr; sx = (img.naturalWidth - sw)/2; }
+      else { sh = sw / tr; sy = (img.naturalHeight - sh)/2; }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    } else {
+      ctx.fillStyle = '#fbcfe8'; ctx.fillRect(x, y, w, h);
+    }
+    ctx.restore();
+  }
+
+  function strip(ctx, cx, cy, w, angle) {
+    const pad = w * 0.075, sw = w - pad*2, sh = sw * 0.72, fh = w * 0.28;
+    const h = pad + 3 * (sh + pad) + fh;
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(angle);
+    ctx.shadowColor = 'rgba(15,23,42,0.35)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 20;
+    ctx.beginPath(); ctx.roundRect(-w/2, -h/2, w, h, 24);
+    ctx.fillStyle = '#fff'; ctx.fill(); ctx.shadowColor = 'transparent';
+    [img1, img2, img1].forEach((im, i) => drawCover(ctx, im, -sw/2, -h/2 + pad + i*(sh+pad), sw, sh, 12));
+    ctx.fillStyle = '#1D3557'; ctx.font = `900 ${Math.round(w*0.08)}px 'Segoe UI', system-ui, sans-serif`;
+    ctx.textAlign = 'center'; ctx.fillText('LUX PHOTOBOOTH', 0, h/2 - fh*0.52);
+    ctx.restore();
+  }
+
+  function textCenter(ctx, lines, cx, startY, lineH, font, color) {
+    ctx.save(); ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    lines.forEach((l, i) => ctx.fillText(l, cx, startY + i * lineH));
+    ctx.restore();
+  }
+
+  function renderAll() {
+    // 1. Hook Cover
+    const c1 = document.getElementById('c1').getContext('2d');
+    bg(c1);
+    pill(c1, 'LUX PHOTOBOOTH', W/2, 130, 'rgba(255,255,255,0.14)', '#fff', 28);
+    pill(c1, 'BISNIS PHOTOBOOTH TANPA RIBET', W/2, 260, '#E5B842', '#1D3557', 28);
+    textCenter(c1, ['MAU BUKA', 'BISNIS', 'PHOTOBOOTH?'], W/2, 430, 108, "900 92px 'Segoe UI', system-ui, sans-serif", '#fff');
+    textCenter(c1, ['Cukup modal Laptop / iPad,', 'langsung siap terima klien event!'], W/2, 760, 52, "600 38px 'Segoe UI', system-ui, sans-serif", 'rgba(255,255,255,0.88)');
+    strip(c1, 310, 1360, 350, -0.11);
+    strip(c1, 770, 1410, 350, 0.10);
+
+    // 2. 10+ Mode Kreatif
+    const c2 = document.getElementById('c2').getContext('2d');
+    bg(c2, true);
+    pill(c2, 'FITUR LENGKAP ALL-IN-ONE', W/2, 170, '#FFF0F6', '#C43B6E', 28);
+    textCenter(c2, ['10+ Mode Kreatif', 'Siap Jualan!'], W/2, 310, 86, "900 74px 'Segoe UI', system-ui, sans-serif", '#1D3557');
+    const modes = [
+      ['Photostrip 5×15', 'Cetak 1 atau 2 strip'],
+      ['Photobox 10×15', 'Layout langsung cetak'],
+      ['Vintage Film', 'Tone kamera klasik'],
+      ['ID Card', 'Kartu identitas lucu'],
+      ['Magazine Cover', 'Sampul majalah hits'],
+      ['Newspaper Cover', 'Halaman koran unik'],
+      ['Trading Card', 'Kartu koleksi RPG'],
+      ['Kalender & Ganci', 'Suvenir siap cetak']
+    ];
+    modes.forEach(([title, sub], i) => {
+      const col = i % 2, row = Math.floor(i / 2);
+      const x = 68 + col * 484, y = 480 + row * 246;
+      c2.save();
+      c2.shadowColor = 'rgba(29,53,87,0.08)'; c2.shadowBlur = 24; c2.shadowOffsetY = 10;
+      c2.beginPath(); c2.roundRect(x, y, 456, 214, 28);
+      c2.fillStyle = '#fff'; c2.fill(); c2.shadowColor = 'transparent';
+      c2.lineWidth = 3; c2.strokeStyle = '#f3c6da'; c2.stroke();
+      c2.fillStyle = '#C43B6E'; c2.font = "900 22px 'Segoe UI', system-ui, sans-serif";
+      c2.fillText(`0${i+1}`, x + 36, y + 54);
+      c2.fillStyle = '#1D3557'; c2.font = "900 38px 'Segoe UI', system-ui, sans-serif";
+      c2.fillText(title, x + 36, y + 114);
+      c2.fillStyle = '#54688A'; c2.font = "600 26px 'Segoe UI', system-ui, sans-serif";
+      c2.fillText(sub, x + 36, y + 162);
+      c2.restore();
+    });
+    pill(c2, '+ Upload Template Frame PNG Sendiri', W/2, 1560, '#1D3557', '#E5B842', 30);
+    textCenter(c2, ['lux-photo.web.id'], W/2, 1740, 44, "900 42px ui-monospace, monospace", '#C43B6E');
+
+    // 3. Scan QR & Print
+    const c3 = document.getElementById('c3').getContext('2d');
+    bg(c3);
+    pill(c3, 'TAMU PUAS, ANTREAN LANCAR', W/2, 170, '#E5B842', '#1D3557', 28);
+    textCenter(c3, ['Scan QR Langsung', 'Masuk HP!'], W/2, 320, 88, "900 76px 'Segoe UI', system-ui, sans-serif", '#fff');
+    strip(c3, 320, 1080, 380, -0.07);
+    c3.save();
+    c3.beginPath(); c3.roundRect(560, 680, 450, 760, 36);
+    c3.fillStyle = '#fff'; c3.fill();
+    c3.fillStyle = '#1D3557'; c3.font = "900 38px 'Segoe UI', system-ui, sans-serif"; c3.textAlign = 'center';
+    c3.fillText('Hasil Instan:', 785, 768);
+    ['JPG Kualitas Penuh', 'Foto Satuan HD', 'GIF Animasi', 'Live Strip Video', 'Cetak 1 / 2 Strip'].forEach((item, idx) => {
+      c3.beginPath(); c3.roundRect(596, 825 + idx * 108, 378, 86, 20);
+      c3.fillStyle = idx === 4 ? '#FFF0F6' : '#f8fafc'; c3.fill();
+      c3.lineWidth = 2; c3.strokeStyle = idx === 4 ? '#C43B6E' : '#e2e8f0'; c3.stroke();
+      c3.fillStyle = idx === 4 ? '#C43B6E' : '#1D3557';
+      c3.font = "800 30px 'Segoe UI', system-ui, sans-serif";
+      c3.fillText(item, 785, 876 + idx * 108);
+    });
+    c3.restore();
+    textCenter(c3, ['Cocok untuk Wedding, Ulang Tahun & Self-Photo Studio'], W/2, 1720, 44, "700 34px 'Segoe UI', system-ui, sans-serif", 'rgba(255,255,255,0.9)');
+
+    // 4. CTA Outro
+    const c4 = document.getElementById('c4').getContext('2d');
+    bg(c4);
+    if (logo.complete && logo.naturalWidth) {
+      c4.save();
+      c4.beginPath(); c4.arc(W/2, 460, 120, 0, Math.PI * 2); c4.fillStyle = '#fff'; c4.fill(); c4.clip();
+      c4.drawImage(logo, W/2 - 120, 340, 240, 240);
+      c4.restore();
+    }
+    textCenter(c4, ['LUX PHOTOBOOTH'], W/2, 680, 88, "900 82px 'Segoe UI', system-ui, sans-serif", '#fff');
+    textCenter(c4, ['Daftar langsung tanpa ribet.', 'Coba versi Free sekarang,', 'upgrade ke Pro kapan saja!'], W/2, 860, 58, "600 40px 'Segoe UI', system-ui, sans-serif", 'rgba(255,255,255,0.88)');
+    c4.beginPath(); c4.roundRect(W/2 - 360, 1180, 720, 136, 68);
+    c4.fillStyle = '#E5B842'; c4.fill();
+    c4.fillStyle = '#1D3557'; c4.font = "900 46px 'Segoe UI', system-ui, sans-serif"; c4.textAlign = 'center'; c4.textBaseline = 'middle';
+    c4.fillText('Coba GRATIS Sekarang →', W/2, 1250);
+    textCenter(c4, ['lux-photo.web.id'], W/2, 1450, 56, "900 54px ui-monospace, monospace", '#fff');
+    pill(c4, 'Klik Link di Bio / DM Kami', W/2, 1620, 'rgba(255,255,255,0.16)', '#fff', 32);
+  }
+
+  function downloadOne(canvasId, filename) {
+    const c = document.getElementById(canvasId);
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function downloadAll() {
+    [
+      ['c1', 'lux-banner-1-hook.png'],
+      ['c2', 'lux-banner-2-fitur.png'],
+      ['c3', 'lux-banner-3-qr-print.png'],
+      ['c4', 'lux-banner-4-cta.png']
+    ].forEach(([id, name], idx) => {
+      setTimeout(() => downloadOne(id, name), idx * 350);
+    });
+  }
+
+  renderAll();
+</script>
+</body>
+</html>

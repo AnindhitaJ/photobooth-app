@@ -61,6 +61,13 @@
           tip: 'Gunakan PNG transparan beresolusi tinggi agar hasil cetak tajam.'
         },
         {
+          screen: 'result',
+          selector: '#demo-result-qr-btn',
+          title: 'Buka QR Code Setelah Selesai Foto',
+          desc: 'Begitu sesi foto &amp; filter selesai, di halaman Hasil tombol <b>Tampilkan QR Code</b> langsung aktif — tamu bisa langsung scan QR untuk mengunduh foto HD, foto satuan, GIF &amp; Live Strip ke HP.',
+          tip: 'Kalau tamu lupa scan, QR Code tetap bisa dibuka ulang kapan saja dari Galeri.'
+        },
+        {
           screen: 'gallery',
           selector: '#demo-tab-print',
           title: 'Galeri & Cetak Ulang',
@@ -94,7 +101,14 @@
           selector: '#demo-preview-card',
           title: '3. Cek Preview & Mulai',
           desc: 'Panel kanan menampilkan preview layout yang dipilih. Klik tombol <b>Mulai Ambil Foto</b> di bawahnya untuk masuk ke pemilihan template & kamera.',
-          tip: 'Di kamera, ikuti hitung mundur lalu atur filter sebelum download atau print.'
+          tip: 'Di kamera, ikuti hitung mundur lalu atur filter sebelum masuk halaman Hasil.'
+        },
+        {
+          screen: 'result',
+          selector: '#demo-result-qr-btn',
+          title: '4. Buka QR Code Setelah Foto',
+          desc: 'Setelah selesai foto dan filter, langsung klik tombol <b>Tampilkan QR Code</b> di halaman Hasil agar tamu bisa scan dan simpan foto HD, foto satuan, GIF &amp; Live Strip langsung ke HP mereka.',
+          tip: 'Kamu juga bisa langsung cetak 1/2 strip atau buka ulang QR dari Galeri kapan saja.'
         }
       ]
     },

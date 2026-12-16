@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lux-photobooth-v1.60-tutorial-sandbox';
+const CACHE_NAME = 'lux-photobooth-v1.61-tour-qr-after-photo';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [

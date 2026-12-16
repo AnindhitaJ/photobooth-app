@@ -17,6 +17,8 @@
   var ICON_GALLERY = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
   var ICON_ANALYTICS = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>';
   var ICON_SETUP = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>';
+  var ICON_QR = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/></svg>';
+  var ICON_PRINT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>';
 
   var TOURS = {
     all: {
@@ -261,6 +263,77 @@
           title: 'Grafik Tren & Insight',
           desc: 'Pantau grafik jumlah sesi harian, jam paling ramai (peak hours), template terpopuler, hingga persentase consent pelanggan.',
           tip: 'Gunakan insight ini untuk menentukan template favorit dan jam sibuk event.'
+        }
+      ]
+    },
+    qrShare: {
+      icon: ICON_QR,
+      title: 'QR Code & Share ke Tamu',
+      desc: 'Cara bagikan softcopy foto HD, foto satuan, GIF & Live Strip ke HP tamu lewat QR Code.',
+      steps: [
+        {
+          url: '/gallery',
+          selector: '#tabView',
+          title: 'QR Otomatis & Bisa Dibuka Ulang',
+          desc: 'Pada akun <b>Pro</b>, setiap sesi foto selesai otomatis membuat <b>QR Code</b> di halaman Hasil. Jika tamu lupa scan di booth, kamu bisa buka ulang QR kapan saja dari tab <b>Lihat</b> di Galeri.',
+          tip: '1 kali scan QR membawa foto utama HD, foto satuan, GIF animasi, dan Live Strip.'
+        },
+        {
+          url: '/gallery',
+          selector: '#sessionsGrid',
+          title: 'Klik Sesi untuk Tampilkan QR',
+          desc: 'Klik salah satu kartu foto di daftar ini untuk membuka jendela detail, lalu klik tombol <b>QR Code</b> agar tamu langsung scan dari HP mereka.',
+          tip: 'Link download QR aktif selama 14 hari sebelum dibersihkan otomatis.'
+        },
+        {
+          url: '/admin',
+          clickBefore: '.admin-side-link[data-section="profil-photobooth"]',
+          selector: '#autoDownloadToggle',
+          title: 'Opsi Auto-Download saat Scan QR',
+          desc: 'Aktifkan toggle <b>Auto-Download</b> ini di Profil Photobooth jika ingin semua file foto otomatis terunduh begitu tamu membuka link QR di HP.',
+          tip: 'Jangan lupa klik Simpan Profil setelah mengubah pengaturan ini.'
+        },
+        {
+          url: '/content-sharing',
+          selector: '#enabled',
+          title: 'Popup Izin Repost di Halaman QR',
+          desc: 'Jika <b>Content Sharing</b> diaktifkan, tamu akan melihat popup izin repost & kolom username IG/TikTok sebelum download — tetap opsional dan tidak menghambat download.',
+          tip: 'Cocok untuk mengumpulkan izin konten promosi brand booth kamu.'
+        }
+      ]
+    },
+    printGuide: {
+      icon: ICON_PRINT,
+      title: 'Cetak 1/2 Strip (Laptop & iPad)',
+      desc: 'Panduan cetak ukuran 10×15 cm di laptop maupun iPad + printer Epson non-AirPrint.',
+      steps: [
+        {
+          url: '/app',
+          selector: '.product-card.strip',
+          title: 'Format Photostrip (5×15 cm)',
+          desc: 'Photostrip bisa dicetak sebagai <b>1 Strip</b> atau <b>2 Strip berdampingan</b> dalam 1 lembar kertas 10×15 cm.',
+          tip: 'Di halaman Hasil, pilih 2 Strip sebelum cetak supaya langsung penuh 1 lembar 10×15 cm.'
+        },
+        {
+          url: '/app',
+          selector: '.product-card.box',
+          title: 'Format Photobox (10×15 cm)',
+          desc: 'Photobox sudah berukuran penuh <b>10×15 cm</b>, jadi cukup dicetak 1 file tanpa perlu digandakan 2 strip.',
+          tip: 'Atur scale 100% dan margin 0 (borderless) di pengaturan printer.'
+        },
+        {
+          url: '/gallery',
+          selector: '#tabPrint',
+          title: 'Cetak Ulang dari Galeri',
+          desc: 'Buka tab <b>Print</b> di Galeri untuk mencetak ulang sesi lama. Untuk Photostrip kamu bisa gabungkan 2 sesi strip berbeda dalam 1 lembar 10×15 cm.',
+          tip: 'Gunakan filter Photostrip / Photobox di sampingnya agar tidak tertukar.'
+        },
+        {
+          url: '/gallery',
+          selector: '#prodPhotostrip',
+          title: 'Tips iPad + Printer Epson (Non-AirPrint)',
+          desc: 'Jika pakai <b>iPad</b> dengan printer yang tidak support AirPrint (misal <b>Epson L8050 / L3250</b>), di halaman Hasil pilih <b>Share / Bagikan → 2 Strip → Share Sekarang</b>, lalu kirim langsung ke <b>Epson Smart Panel</b> atau <b>Simpan Gambar</b>.',
+          tip: 'Untuk printer AirPrint (seperti Canon SELPHY CP1500) atau Laptop Windows/Mac, tombol Cetak Sekarang bisa langsung dipakai.'
         }
       ]
     }

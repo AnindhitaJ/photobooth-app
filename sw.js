@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lux-photobooth-v1.65-cms-access-popup';
+const CACHE_NAME = 'lux-photobooth-v1.66-cms-operator-wording';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [

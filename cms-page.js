@@ -21,7 +21,7 @@
 
   function ensureExpectedSuperAdmin() {
     if (normalizedSessionEmail() !== String(SUPER_ADMIN_EMAIL).trim().toLowerCase()) {
-      throw new Error('Akses ditolak. Halaman ini khusus untuk administrator Lux Photobooth.');
+      throw new Error('Akses ditolak. Halaman ini khusus untuk operator Lux Photobooth.');
     }
     return true;
   }

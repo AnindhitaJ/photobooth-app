@@ -297,13 +297,6 @@
           title: 'Buka Ulang QR dari Galeri',
           desc: 'Kalau tamu lupa scan di booth, buka <b>Galeri → tab Lihat</b> lalu klik kartu foto sesinya — QR Code bisa ditampilkan ulang kapan saja!',
           tip: 'Di modal detail sesi juga tersedia tombol Download dan Copy Link.'
-        },
-        {
-          screen: 'content',
-          selector: '#demo-consent-toggle',
-          title: 'Popup Izin Repost di Halaman QR',
-          desc: 'Jika <b>Content Sharing</b> diaktifkan, tamu akan melihat popup izin repost &amp; kolom username IG/TikTok sebelum download — tetap opsional dan tidak menghambat download.',
-          tip: 'Cocok untuk mengumpulkan izin konten promosi brand booth kamu.'
         }
       ]
     },

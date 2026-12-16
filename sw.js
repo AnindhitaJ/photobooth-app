@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lux-photobooth-v1.63-tour-wording-sync';
+const CACHE_NAME = 'lux-photobooth-v1.64-tour-qr-concise';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [

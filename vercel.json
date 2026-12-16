@@ -205,6 +205,10 @@
       "destination": "/tutorial.html"
     },
     {
+      "source": "/tutorial-demo",
+      "destination": "/tutorial-demo.html"
+    },
+    {
       "source": "/content-sharing",
       "destination": "/content-sharing.html"
     },

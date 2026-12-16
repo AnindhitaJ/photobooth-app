@@ -1,11 +1,11 @@
-const CACHE_NAME = 'lux-photobooth-v1.59-tour-qr-print';
+const CACHE_NAME = 'lux-photobooth-v1.60-tutorial-sandbox';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [
   '/', '/index.html', '/about.html', '/app.html', '/login.html', '/reset-password.html',
   '/template.html', '/camera.html', '/upload-photo.html', '/filter.html',
   '/result.html', '/download.html', '/gallery.html', '/admin.html',
-  '/cms.html', '/tutorial.html', '/analytics.html', '/content-sharing.html',
+  '/cms.html', '/tutorial.html', '/tutorial-demo.html', '/analytics.html', '/content-sharing.html',
   '/event.html', '/event-run.html', '/ganci.html', '/kalender.html',
   '/idcard.html', '/icon-portrait.html', '/game-character.html',
   '/certificate.html', '/trading-card.html', '/detective-case.html',
@@ -35,6 +35,7 @@ const CLEAN_ROUTE_FALLBACKS = Object.freeze({
   '/admin': '/admin.html',
   '/cms': '/cms.html',
   '/tutorial': '/tutorial.html',
+  '/tutorial-demo': '/tutorial-demo.html',
   '/analytics': '/analytics.html',
   '/content-sharing': '/content-sharing.html',
   '/event': '/event.html',

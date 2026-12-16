@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script src="/ui-theme.js"></script>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Simulasi Tutorial Interaktif - Lux Photobooth</title>
+  <script src="/tour.js"></script>
+  <style>
+    :root {
+      --pink: #C43B6E;
+      --orange: #C43B6E;
+      --yellow: #E5B842;
+      --navy: #1D3557;
+      --purple: #1D3557;
+      --bg: #FFF8FC;
+      --soft: #FFF0F6;
+      --card: #ffffff;
+      --border: #f3c6da;
+      --text: #1D3557;
+      --text2: #54688A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 140px;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(circle, rgba(216,75,126,0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-color: var(--bg);
+    }
+
+    /* ── Simulation Banner ── */
+    .sim-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+    }
+    .sim-bar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sim-badge {
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .sim-bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sim-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .sim-btn:hover { background: rgba(255,255,255,0.22); }
+    .sim-btn.primary { background: var(--pink); border-color: transparent; }
+
+    /* ── Demo Screens Container ── */
+    .demo-screen { display: none; max-width: 1160px; margin: 20px auto; padding: 0 18px; }
+    .demo-screen.active { display: block; }
+
+    /* Common Mockup Components */
+    .mock-topbar {
+      background: rgba(255,255,255,0.95);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .mock-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mock-menu-btn {
+      background: var(--navy); color: var(--yellow); border: 0; border-radius: 12px;
+      padding: 9px 14px; font-weight: 900; font-size: 13px;
+    }
+    .mock-brand { font-weight: 900; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
+    .mock-brand img { width: 32px; height: 32px; border-radius: 10px; object-fit: cover; }
+    .mock-pro-pill {
+      background: #d1fae5; color: #047857; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    }
+    .mock-panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 4px 18px rgba(29,53,87,0.05);
+    }
+    .mock-h2 { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+    .mock-sub { font-size: 13px; color: var(--text2); font-weight: 600; margin-bottom: 14px; }
+    .mock-label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text2); margin: 12px 0 6px; }
+    .mock-input {
+      width: 100%; border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+      border-radius: 12px; padding: 11px 13px; font: inherit; font-size: 13.5px; font-weight: 700;
+    }
+    .mock-cta {
+      width: 100%; border: 0; border-radius: 14px; padding: 13px 18px;
+      background: linear-gradient(135deg, var(--pink), var(--navy));
+      color: #fff; font: inherit; font-size: 14.5px; font-weight: 800;
+      box-shadow: 0 8px 22px rgba(196,59,110,0.28);
+    }
+
+    /* Screen 1: App Dashboard */
+    .dash-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 18px; align-items: start; }
+    .prod-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .prod-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .prod-card.active { border-color: var(--pink); background: var(--soft); }
+    .prod-pill { display: inline-block; background: var(--soft); color: var(--pink); border: 1px solid var(--border); border-radius: 999px; font-size: 11px; font-weight: 800; padding: 3px 9px; margin-bottom: 6px; }
+    .prod-title { font-size: 17px; font-weight: 900; }
+    .prod-desc { font-size: 12px; color: var(--text2); font-weight: 600; margin-top: 2px; }
+    .modes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .mode-item { background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; font-size: 13px; font-weight: 800; }
+    .mode-item small { display: block; color: var(--text2); font-size: 11.5px; font-weight: 600; margin-top: 2px; }
+    .preview-stage { background: var(--bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 24px; display: flex; justify-content: center; gap: 12px; margin-bottom: 14px; }
+    .mini-strip { width: 68px; background: #fff; border: 2px solid var(--pink); border-radius: 10px; padding: 6px; display: flex; flex-direction: column; gap: 5px; }
+    .mini-slot { height: 32px; background: var(--soft); border-radius: 5px; }
+
+    /* Screen 2 & 3: Admin */
+    .admin-grid { display: grid; grid-template-columns: 240px 1fr; gap: 18px; align-items: start; }
+    .admin-nav { display: flex; flex-direction: column; gap: 8px; }
+    .admin-link { padding: 11px 14px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--card); font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .admin-link.active { background: var(--soft); border-color: var(--pink); color: var(--pink); }
+    .swatch-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .swatch { width: 38px; height: 38px; border-radius: 12px; border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); border: 1.5px solid var(--border); margin-top: 12px; }
+    .fake-switch { width: 46px; height: 26px; border-radius: 999px; background: var(--pink); position: relative; flex-shrink: 0; }
+    .fake-switch::after { content: ''; position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+    .upload-drop { border: 2px dashed var(--pink); background: var(--soft); border-radius: 18px; padding: 28px 18px; text-align: center; margin-bottom: 14px; }
+    .tpl-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tpl-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; background: var(--bg); display: flex; align-items: center; gap: 10px; }
+    .tpl-thumb { width: 42px; height: 64px; border-radius: 8px; background: linear-gradient(135deg, #fbcfe8, #dbeafe); border: 1px solid var(--border); flex-shrink: 0; }
+
+    /* Screen 4: Event */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    .event-card { border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .mini-btn { background: linear-gradient(135deg, var(--pink), var(--navy)); color: #fff; border: 0; border-radius: 10px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; }
+
+    /* Screen 5: Gallery */
+    .tab-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-pill { padding: 9px 15px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--card); font-size: 13px; font-weight: 800; color: var(--text); }
+    .tab-pill.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+    .gal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .gal-item { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 10px; text-align: center; }
+    .gal-thumb { height: 140px; border-radius: 10px; background: linear-gradient(145deg, #fce7f3, #e0e7ff); margin-bottom: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: var(--navy); font-size: 12px; }
+    .qr-preview-card {
+      margin-top: 16px; background: var(--card); border: 2px solid var(--pink); border-radius: 20px; padding: 16px;
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .qr-box {
+      width: 96px; height: 96px; border-radius: 14px; background: #fff; border: 2px solid var(--navy);
+      display: grid; place-items: center; flex-shrink: 0; font-weight: 900; font-size: 13px; color: var(--navy);
+    }
+
+    /* Screen 6: Result */
+    .res-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 18px; align-items: start; }
+    .choice-box { border: 1.5px solid var(--border); background: var(--bg); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .choice-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+    .seg { display: inline-flex; background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 3px; gap: 3px; }
+    .seg span { padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 800; }
+    .seg span.active { background: var(--navy); color: #fff; }
+
+    /* Screen 7: Analytics */
+    .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; }
+    .kpi-val { font-size: 26px; font-weight: 900; margin-top: 4px; }
+    .bars { display: flex; align-items: flex-end; gap: 12px; height: 150px; padding: 14px; background: var(--bg); border-radius: 14px; border: 1.5px solid var(--border); }
+    .bar { flex: 1; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, var(--pink), var(--navy)); }
+
+    /* ── Spotlight Overlay ── */
+    .spot-box {
+      position: fixed;
+      z-index: 200;
+      border-radius: 16px;
+      pointer-events: none;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.60), 0 0 0 3px var(--pink), 0 0 28px rgba(196, 59, 110, 0.45);
+      transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease;
+    }
+    .tour-popover {
+      position: fixed;
+      z-index: 201;
+      width: min(380px, calc(100vw - 24px));
+      background: #ffffff;
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.30);
+    }
+    .pop-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .pop-kicker { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px; color: var(--pink); }
+    .pop-bar { height: 5px; background: var(--soft); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .pop-bar span { display: block; height: 100%; background: linear-gradient(135deg, var(--pink), var(--navy)); transition: width 0.25s ease; }
+    .pop-title { font-size: 17px; font-weight: 900; margin-bottom: 6px; }
+    .pop-desc { font-size: 13.5px; font-weight: 600; color: var(--text2); line-height: 1.55; }
+    .pop-desc b { color: var(--text); font-weight: 800; }
+    .pop-tip { margin-top: 10px; padding: 9px 11px; border-radius: 12px; background: var(--bg); border: 1.5px dashed var(--border); font-size: 12px; font-weight: 700; color: var(--text2); line-height: 1.45; }
+    .pop-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+    .pop-actions-right { display: flex; gap: 8px; margin-left: auto; }
+    .pop-btn {
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 12px; padding: 9px 13px; min-height: 40px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .pop-btn.primary { border-color: transparent; background: linear-gradient(135deg, var(--pink), var(--navy)); color: #fff; }
+
+    @media (max-width: 860px) {
+      .dash-grid, .admin-grid, .two-col, .res-grid { grid-template-columns: 1fr; }
+      .prod-row, .modes-grid, .tpl-list, .gal-grid, .kpi-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="sim-bar">
+  <div class="sim-bar-left">
+    <span class="sim-badge">Simulasi Dummy</span>
+    <span id="simTourName">Tutorial Interaktif Lux Photobooth</span>
+  </div>
+  <div class="sim-bar-actions">
+    <a class="sim-btn" href="/tutorial">← Daftar Tutorial</a>
+    <a class="sim-btn primary" id="simRealLink" href="/app">Buka Halaman Asli →</a>
+  </div>
+</div>
+
+<!-- 1. SCREEN: DASHBOARD (/app) -->
+<section class="demo-screen" id="screen-app">
+  <div class="mock-topbar">
+    <div class="mock-left">
+      <button type="button" class="mock-menu-btn" id="demo-menu-btn">☰ Menu</button>
+      <div class="mock-brand"><img src="/logo.png" alt="Lux"> Lux Photobooth</div>
+      <span class="mock-pro-pill">Pro · 30 hari lagi</span>
+    </div>
+    <span style="font-size:12.5px;font-weight:800;color:var(--text2);">Filter Keren · GIF Animasi · Live Strip</span>
+  </div>
+  <div class="dash-grid">
+    <div>
+      <div class="prod-row">
+        <div class="prod-card active" id="demo-strip-card">
+          <div>
+            <span class="prod-pill">5×15 cm</span>
+            <div class="prod-title">Photostrip</div>
+            <div class="prod-desc">Cetak 1 atau 2 strip foto.</div>
+          </div>
+          <div class="mini-strip" style="width:44px;"><div class="mini-slot" style="height:18px"></div><div class="mini-slot" style="height:18px"></div><div class="mini-slot" style="height:18px"></div></div>
+        </div>
+        <div class="prod-card" id="demo-box-card">
+          <div>
+            <span class="prod-pill">10×15 cm</span>
+            <div class="prod-title">Photobox</div>
+            <div class="prod-desc">Layout langsung cetak.</div>
+          </div>
+          <div class="mini-strip" style="width:52px;border-color:var(--border);"><div class="mini-slot" style="height:56px"></div></div>
+        </div>
+      </div>
+      <div class="mock-panel" id="demo-modes-panel">
+        <div class="mock-h2">Template &amp; Mode Kreatif</div>
+        <div class="mock-sub">10+ mode siap pakai langsung dari browser</div>
+        <div class="modes-grid">
+          <div class="mode-item">Photobooth Vintage<small>Tone film klasik</small></div>
+          <div class="mode-item">Ganci Photo Insert<small>Gantungan kunci</small></div>
+          <div class="mode-item">Photobooth Kalender<small>Kalender custom</small></div>
+          <div class="mode-item">ID Card &amp; Trading Card<small>Kartu koleksi lucu</small></div>
+          <div class="mode-item">Magazine &amp; Newspaper<small>Sampul editorial</small></div>
+          <div class="mode-item">Certificate &amp; RPG<small>Sertifikat &amp; karakter</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="mock-panel" id="demo-preview-card">
+      <div class="mock-h2">Preview Template</div>
+      <div class="mock-sub">5×15 cm · 1–2 Strip</div>
+      <div class="preview-stage">
+        <div class="mini-strip"><div class="mini-slot"></div><div class="mini-slot"></div><div class="mini-slot"></div></div>
+        <div class="mini-strip" style="opacity:0.55;"><div class="mini-slot"></div><div class="mini-slot"></div><div class="mini-slot"></div></div>
+      </div>
+      <button type="button" class="mock-cta" id="demo-start-btn">Mulai Ambil Foto →</button>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SCREEN: ADMIN PROFIL -->
+<section class="demo-screen" id="screen-admin-profile">
+  <div class="admin-grid">
+    <div class="mock-panel admin-nav">
+      <div class="admin-link active" id="demo-admin-nav-profile">Profil Photobooth</div>
+      <div class="admin-link">Ganti Password</div>
+      <div class="admin-link">Template Manager</div>
+      <div class="admin-link">Business Analytics</div>
+      <div class="admin-link">Content Sharing</div>
+    </div>
+    <div class="mock-panel">
+      <div class="mock-h2">Profil Photobooth</div>
+      <div class="mock-sub">Atur identitas brand, logo, tema warna, dan perilaku download QR.</div>
+      <label class="mock-label">Nama Photobooth</label>
+      <input class="mock-input" value="Lux Studio Jakarta" readonly>
+      <label class="mock-label">Tema Warna Aplikasi</label>
+      <div class="swatch-row" id="demo-theme-picker">
+        <div class="swatch" style="background:#D84B7E;"></div>
+        <div class="swatch" style="background:#2563eb;"></div>
+        <div class="swatch" style="background:#0d9488;"></div>
+        <div class="swatch" style="background:#16a34a;"></div>
+        <div class="swatch" style="background:#7c3aed;"></div>
+        <div class="swatch" style="background:#d97706;"></div>
+      </div>
+      <div class="toggle-row" id="demo-autodl-toggle">
+        <div>
+          <div style="font-weight:800;font-size:13.5px;">Auto-Download di Halaman QR</div>
+          <div style="font-size:12px;color:var(--text2);font-weight:600;">Otomatis unduh semua hasil foto saat tamu scan QR.</div>
+        </div>
+        <div class="fake-switch"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SCREEN: ADMIN TEMPLATE MANAGER -->
+<section class="demo-screen" id="screen-admin-template">
+  <div class="admin-grid">
+    <div class="mock-panel admin-nav">
+      <div class="admin-link">Profil Photobooth</div>
+      <div class="admin-link">Ganti Password</div>
+      <div class="admin-link active" id="demo-admin-nav-template">Template Manager</div>
+      <div class="admin-link">Business Analytics</div>
+      <div class="admin-link">Content Sharing</div>
+    </div>
+    <div class="mock-panel">
+      <div class="mock-h2">Template Manager</div>
+      <div class="mock-sub">Unggah frame PNG transparan milikmu dan atur slot foto.</div>
+      <div class="upload-drop" id="demo-upload-area">
+        <div style="font-size:16px;font-weight:900;color:var(--pink);margin-bottom:4px;">Klik atau Drag &amp; Drop PNG Template</div>
+        <div style="font-size:12.5px;color:var(--text2);font-weight:600;">Ukuran ideal 591×1772 px (Photostrip) · Area foto wajib transparan (bolong)</div>
+      </div>
+      <div class="mock-label">Template Tersimpan</div>
+      <div class="tpl-list" id="demo-template-list">
+        <div class="tpl-card"><div class="tpl-thumb"></div><div><b>Wedding Pastel Floral</b><div style="font-size:12px;color:var(--text2);">3 slot foto · Photostrip</div></div></div>
+        <div class="tpl-card"><div class="tpl-thumb"></div><div><b>Birthday Sparkle</b><div style="font-size:12px;color:var(--text2);">4 slot foto · Photobox</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SCREEN: EVENT -->
+<section class="demo-screen" id="screen-event">
+  <div class="two-col">
+    <div class="mock-panel">
+      <div class="mock-h2">Create Event</div>
+      <div class="mock-sub">Buat mode booth khusus acara dengan template terkontrol.</div>
+      <label class="mock-label">Nama Event</label>
+      <input class="mock-input" id="demo-event-name" value="Wedding Amel & Raka" readonly>
+      <label class="mock-label">Welcome Screen (Opsional)</label>
+      <div class="upload-drop" id="demo-welcome-upload" style="padding:18px;margin-top:4px;">
+        <b style="color:var(--pink);">Klik untuk upload PNG Welcome Screen</b>
+      </div>
+      <label class="mock-label">Pilih Template Event</label>
+      <div id="demo-event-templates" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="toggle-row" style="margin:0;"><span><b>✓ Wedding Pastel Floral</b> (Photostrip)</span></div>
+        <div class="toggle-row" style="margin:0;"><span><b>✓ Classic Gold Frame</b> (Photobox)</span></div>
+      </div>
+    </div>
+    <div class="mock-panel" id="demo-event-list">
+      <div class="mock-h2">Mulai Event</div>
+      <div class="mock-sub">Pilih event yang sudah dibuat untuk langsung menjalankan mode booth.</div>
+      <div class="event-card">
+        <div><b>Wedding Amel &amp; Raka</b><div style="font-size:12px;color:var(--text2);">2 template aktif</div></div>
+        <button type="button" class="mini-btn">Mulai Event →</button>
+      </div>
+      <div class="event-card">
+        <div><b>Corporate Gathering 2026</b><div style="font-size:12px;color:var(--text2);">3 template aktif</div></div>
+        <button type="button" class="mini-btn">Mulai Event →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SCREEN: GALLERY + QR MODAL PREVIEW -->
+<section class="demo-screen" id="screen-gallery">
+  <div class="mock-panel">
+    <div class="mock-h2">Galeri Hasil Foto</div>
+    <div class="mock-sub">Simulasi tampilan galeri dengan contoh sesi foto &amp; QR Code.</div>
+    <div class="tab-row">
+      <span class="tab-pill active" id="demo-tab-view">Lihat</span>
+      <span class="tab-pill" id="demo-tab-print">Print</span>
+      <span class="tab-pill" id="demo-tab-delete">Hapus</span>
+    </div>
+    <div class="tab-row" id="demo-prod-filter">
+      <span class="tab-pill active">Semua (4 sesi)</span>
+      <span class="tab-pill">Photostrip</span>
+      <span class="tab-pill">Photobox</span>
+    </div>
+    <div class="gal-grid" id="demo-sessions-grid">
+      <div class="gal-item"><div class="gal-thumb">Sesi #01 · Strip</div><div style="font-size:11.5px;color:var(--text2);font-weight:700;">19:42 · Photostrip</div></div>
+      <div class="gal-item"><div class="gal-thumb">Sesi #02 · Strip</div><div style="font-size:11.5px;color:var(--text2);font-weight:700;">19:45 · Photostrip</div></div>
+      <div class="gal-item"><div class="gal-thumb">Sesi #03 · Box</div><div style="font-size:11.5px;color:var(--text2);font-weight:700;">19:49 · Photobox</div></div>
+      <div class="gal-item"><div class="gal-thumb">Sesi #04 · Strip</div><div style="font-size:11.5px;color:var(--text2);font-weight:700;">19:53 · Photostrip</div></div>
+    </div>
+    <div class="qr-preview-card" id="demo-qr-modal-box">
+      <div class="qr-box">QR CODE</div>
+      <div>
+        <div style="font-size:15px;font-weight:900;">Detail Sesi #01 — QR Download Tamu</div>
+        <div style="font-size:12.5px;color:var(--text2);font-weight:600;margin-top:3px;">Tamu scan QR ini dari HP untuk unduh Foto Utama HD, Foto Satuan, GIF Animasi, dan Live Strip.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SCREEN: RESULT (PRINT, SHARE, QR) -->
+<section class="demo-screen" id="screen-result">
+  <div class="res-grid">
+    <div class="mock-panel" style="text-align:center;">
+      <div class="mock-h2">Hasil Photostrip</div>
+      <div class="mock-sub">Siap cetak &amp; bagikan ke tamu</div>
+      <div class="preview-stage" style="padding:28px;">
+        <div class="mini-strip" style="width:120px;padding:10px;gap:8px;">
+          <div class="mini-slot" style="height:68px;"></div>
+          <div class="mini-slot" style="height:68px;"></div>
+          <div class="mini-slot" style="height:68px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mock-panel">
+      <div class="choice-box" id="demo-result-print-box">
+        <div style="font-weight:900;font-size:15px;">Print / Cetak</div>
+        <div style="font-size:12px;color:var(--text2);font-weight:600;">Buat file siap cetak 10×15 cm</div>
+        <div class="choice-row">
+          <div class="seg"><span>1 Strip</span><span class="active">2 Strip</span></div>
+          <button type="button" class="mini-btn" style="padding:10px 18px;">Cetak Sekarang</button>
+        </div>
+      </div>
+      <div class="choice-box" id="demo-result-share-box">
+        <div style="font-weight:900;font-size:15px;">Share / Bagikan (iPad + Epson Smart Panel)</div>
+        <div style="font-size:12px;color:var(--text2);font-weight:600;">Kirim 2 Strip 10×15 ke Epson Smart Panel, WhatsApp, atau Simpan Gambar</div>
+        <div class="choice-row">
+          <div class="seg"><span>1 Strip</span><span class="active">2 Strip</span></div>
+          <button type="button" class="mini-btn" style="padding:10px 18px;">Share Sekarang</button>
+        </div>
+      </div>
+      <button type="button" class="mock-cta" id="demo-result-qr-btn">Tampilkan QR Code Download Tamu</button>
+    </div>
+  </div>
+</section>
+
+<!-- 7. SCREEN: CONTENT SHARING -->
+<section class="demo-screen" id="screen-content">
+  <div class="mock-panel">
+    <div class="mock-h2">Content Sharing &amp; Izin Repost</div>
+    <div class="mock-sub">Minta persetujuan repost &amp; tag media sosial tamu secara sukarela sebelum download QR.</div>
+    <div class="two-col">
+      <div>
+        <label class="mock-label">Status Consent</label>
+        <input class="mock-input" id="demo-consent-toggle" value="Aktif — tampilkan popup izin repost" readonly>
+      </div>
+      <div>
+        <label class="mock-label">Instagram &amp; TikTok Brand</label>
+        <input class="mock-input" id="demo-consent-brand" value="@luxphotobooth.id" readonly>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. SCREEN: ANALYTICS -->
+<section class="demo-screen" id="screen-analytics">
+  <div class="mock-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+      <div>
+        <div class="mock-h2">Business Analytics</div>
+        <div class="mock-sub" style="margin:0;">Pantau tren sesi, jam ramai, dan template favorit.</div>
+      </div>
+      <input class="mock-input" id="demo-analytics-range" value="30 Hari Terakhir · Semua Event" readonly style="width:auto;min-width:240px;">
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="mock-label" style="margin:0;">Total Sesi</div><div class="kpi-val">248</div></div>
+      <div class="kpi-card"><div class="mock-label" style="margin:0;">Total Foto</div><div class="kpi-val">744</div></div>
+      <div class="kpi-card"><div class="mock-label" style="margin:0;">Jam Tersibuk</div><div class="kpi-val">19:00</div></div>
+      <div class="kpi-card"><div class="mock-label" style="margin:0;">Consent Rate</div><div class="kpi-val">82%</div></div>
+    </div>
+    <div class="bars" id="demo-analytics-chart">
+      <div class="bar" style="height:40%;"></div>
+      <div class="bar" style="height:62%;"></div>
+      <div class="bar" style="height:54%;"></div>
+      <div class="bar" style="height:88%;"></div>
+      <div class="bar" style="height:75%;"></div>
+      <div class="bar" style="height:95%;"></div>
+      <div class="bar" style="height:70%;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Spotlight & Popover -->
+<div class="spot-box" id="spotBox"></div>
+<div class="tour-popover" id="tourPopover" role="dialog" aria-modal="true"></div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const tours = window.LUX_TOURS || {};
+  const tourKey = tours[params.get('tour')] ? params.get('tour') : 'all';
+  const tour = tours[tourKey];
+  let stepIdx = Math.max(0, Math.min(Number(params.get('step')) || 0, tour.steps.length - 1));
+
+  document.getElementById('simTourName').textContent = tour.title;
+  document.getElementById('simRealLink').href = tour.realUrl || '/app';
+
+  let currentEl = null;
+
+  function showScreen(screenId) {
+    document.querySelectorAll('.demo-screen').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById('screen-' + screenId);
+    if (target) target.classList.add('active');
+  }
+
+  function positionSpotlight() {
+    const spot = document.getElementById('spotBox');
+    const pop = document.getElementById('tourPopover');
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const pad = 8;
+
+    if (currentEl) {
+      const r = currentEl.getBoundingClientRect();
+      const top = Math.max(4, r.top - pad);
+      const left = Math.max(4, r.left - pad);
+      const width = Math.min(vw - left - 4, r.width + pad * 2);
+      const height = Math.min(vh - top - 4, r.height + pad * 2);
+
+      spot.style.display = 'block';
+      spot.style.top = top + 'px';
+      spot.style.left = left + 'px';
+      spot.style.width = width + 'px';
+      spot.style.height = height + 'px';
+
+      const pr = pop.getBoundingClientRect();
+      const gap = 14;
+      const popLeft = Math.max(12, Math.min(vw - pr.width - 12, left + (width - pr.width) / 2));
+      let popTop;
+      if (vh - (top + height) >= pr.height + gap + 12) {
+        popTop = top + height + gap;
+      } else if (top >= pr.height + gap + 62) {
+        popTop = top - pr.height - gap;
+      } else {
+        popTop = Math.max(66, vh - pr.height - 14);
+      }
+      pop.style.left = popLeft + 'px';
+      pop.style.top = popTop + 'px';
+      pop.style.transform = 'none';
+    } else {
+      spot.style.display = 'none';
+      pop.style.left = '50%';
+      pop.style.top = '50%';
+      pop.style.transform = 'translate(-50%, -50%)';
+    }
+  }
+
+  function renderStep() {
+    const s = tour.steps[stepIdx];
+    const isLast = stepIdx >= tour.steps.length - 1;
+    const pct = Math.round(((stepIdx + 1) / tour.steps.length) * 100);
+
+    showScreen(s.screen);
+    currentEl = s.selector ? document.querySelector(s.selector) : null;
+
+    const pop = document.getElementById('tourPopover');
+    pop.innerHTML = `
+      <div class="pop-head">
+        <div class="pop-kicker">${tour.title} · ${stepIdx + 1}/${tour.steps.length}</div>
+        <button type="button" class="pop-btn" style="min-height:30px;padding:4px 10px;" onclick="exitTour()" aria-label="Tutup">×</button>
+      </div>
+      <div class="pop-bar"><span style="width:${pct}%"></span></div>
+      <div class="pop-title">${s.title}</div>
+      <div class="pop-desc">${s.desc}</div>
+      ${s.tip ? `<div class="pop-tip"><b>Tips:</b> ${s.tip}</div>` : ''}
+      <div class="pop-actions">
+        ${stepIdx > 0
+          ? '<button type="button" class="pop-btn" onclick="prevStep()">← Kembali</button>'
+          : '<button type="button" class="pop-btn" onclick="exitTour()">Daftar Tutorial</button>'}
+        <div class="pop-actions-right">
+          ${isLast
+            ? `<button type="button" class="pop-btn" onclick="exitTour()">Selesai</button><button type="button" class="pop-btn primary" onclick="openRealPage()">Buka Halaman Asli →</button>`
+            : '<button type="button" class="pop-btn primary" onclick="nextStep()">Lanjut →</button>'}
+        </div>
+      </div>
+    `;
+
+    if (currentEl) {
+      try { currentEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' }); } catch (_) {}
+      setTimeout(positionSpotlight, 50);
+      setTimeout(positionSpotlight, 300);
+    } else {
+      positionSpotlight();
+    }
+  }
+
+  function nextStep() {
+    if (stepIdx < tour.steps.length - 1) { stepIdx++; renderStep(); }
+    else exitTour();
+  }
+  function prevStep() {
+    if (stepIdx > 0) { stepIdx--; renderStep(); }
+  }
+  function exitTour() { window.location.href = '/tutorial'; }
+  function openRealPage() { window.location.href = tour.realUrl || '/app'; }
+
+  window.addEventListener('resize', positionSpotlight);
+  window.addEventListener('scroll', positionSpotlight, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') exitTour();
+    else if (e.key === 'ArrowRight') nextStep();
+    else if (e.key === 'ArrowLeft') prevStep();
+  });
+
+  renderStep();
+</script>
+</body>
+</html>

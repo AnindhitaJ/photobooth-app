@@ -299,13 +299,6 @@
           tip: 'Di modal detail sesi juga tersedia tombol Download dan Copy Link.'
         },
         {
-          screen: 'admin-profile',
-          selector: '#demo-autodl-toggle',
-          title: 'Opsi Auto-Download saat Scan QR',
-          desc: 'Aktifkan toggle <b>Auto-Download</b> di Profil Photobooth jika ingin semua file foto otomatis terunduh begitu tamu membuka link QR di HP.',
-          tip: 'Jangan lupa klik Simpan Profil setelah mengubah pengaturan ini.'
-        },
-        {
           screen: 'content',
           selector: '#demo-consent-toggle',
           title: 'Popup Izin Repost di Halaman QR',

@@ -64,7 +64,7 @@
           screen: 'result',
           selector: '#demo-result-qr-btn',
           title: 'Buka QR Code Setelah Selesai Foto',
-          desc: 'Begitu sesi foto &amp; filter selesai, di halaman Hasil tombol <b>Tampilkan QR Code</b> langsung aktif — tamu bisa langsung scan QR untuk mengunduh foto HD, foto satuan, GIF &amp; Live Strip ke HP.',
+          desc: 'Begitu sesi foto &amp; filter selesai, di halaman Hasil tombol <b>Scan QR — Download ke HP</b> langsung aktif — tamu bisa langsung scan QR untuk mengunduh foto HD, foto satuan, GIF &amp; Live Strip ke HP.',
           tip: 'Kalau tamu lupa scan, QR Code tetap bisa dibuka ulang kapan saja dari Galeri.'
         },
         {
@@ -107,7 +107,7 @@
           screen: 'result',
           selector: '#demo-result-qr-btn',
           title: '4. Buka QR Code Setelah Foto',
-          desc: 'Setelah selesai foto dan filter, langsung klik tombol <b>Tampilkan QR Code</b> di halaman Hasil agar tamu bisa scan dan simpan foto HD, foto satuan, GIF &amp; Live Strip langsung ke HP mereka.',
+          desc: 'Setelah selesai foto dan filter, langsung klik tombol <b>Scan QR — Download ke HP</b> di halaman Hasil agar tamu bisa scan dan simpan foto HD, foto satuan, GIF &amp; Live Strip langsung ke HP mereka.',
           tip: 'Kamu juga bisa langsung cetak 1/2 strip atau buka ulang QR dari Galeri kapan saja.'
         }
       ]
@@ -288,7 +288,7 @@
           screen: 'result',
           selector: '#demo-result-qr-btn',
           title: 'Tombol Scan QR di Halaman Hasil',
-          desc: 'Begitu sesi foto selesai (akun <b>Pro</b>), tombol <b>Scan QR Code</b> otomatis aktif di halaman Hasil. Tamu tinggal scan untuk unduh foto HD, foto satuan, GIF &amp; Live Strip.',
+          desc: 'Begitu sesi foto selesai (akun <b>Pro</b>), tombol <b>Scan QR — Download ke HP</b> otomatis aktif di halaman Hasil. Tamu tinggal scan untuk unduh foto HD, foto satuan, GIF &amp; Live Strip.',
           tip: 'Link download QR aktif selama 14 hari sebelum dibersihkan otomatis.'
         },
         {

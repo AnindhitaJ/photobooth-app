@@ -21,7 +21,7 @@
 
   function ensureExpectedSuperAdmin() {
     if (normalizedSessionEmail() !== String(SUPER_ADMIN_EMAIL).trim().toLowerCase()) {
-      throw new Error('Akses ditolak. Wajib login sebagai luxphotobooth.id@gmail.com.');
+      throw new Error('Akses ditolak. Halaman ini khusus untuk administrator Lux Photobooth.');
     }
     return true;
   }
@@ -30,12 +30,11 @@
   window.addEventListener('DOMContentLoaded', async () => {
     await Promise.resolve(Auth.ready).catch(() => false);
     const session = Auth.getSession();
-    if (!session) { window.location.href = '/login'; return; }
+    if (!session) { window.location.replace('/login'); return; }
     try {
       ensureExpectedSuperAdmin();
-    } catch (error) {
-      alert(error.message);
-      window.location.href = '/app';
+    } catch (_) {
+      window.location.replace('/app?reason=cms_denied');
       return;
     }
     loadUsers();

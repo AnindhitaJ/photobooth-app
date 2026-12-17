@@ -3,6 +3,5 @@ Allow: /
 Disallow: /api/
 Disallow: /supabase/
 Disallow: /promo/
-Disallow: /migrate-templates
 
 Sitemap: https://lux-photo.web.id/sitemap.xml

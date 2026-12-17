@@ -104,14 +104,12 @@
     <button class="start product-start" onclick="startCapture('photobox')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Photobox</button>
   </div>
 
-  <!-- Kiosk Setup / PIN Unlock Modal -->
+  <!-- Kiosk Setup / Account Password Unlock Modal -->
   <div class="kiosk-modal" id="kioskModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeKioskModal()">
     <div class="kiosk-box">
       <h3 id="kioskModalTitle">Aktifkan Kiosk Mode</h3>
-      <p id="kioskModalDesc">Kunci tombol keluar dengan PIN 4 digit &amp; aktifkan auto-reset layar hasil agar aman dipakai tamu tanpa operator.</p>
+      <p id="kioskModalDesc">Kunci tombol keluar dengan password akun kamu &amp; aktifkan auto-reset layar hasil agar aman dipakai tamu tanpa operator.</p>
       <div id="kioskSetupFields">
-        <label class="kiosk-label" for="kioskPinInput">PIN Keluar (4–6 digit)</label>
-        <input type="password" inputmode="numeric" maxlength="6" class="kiosk-input" id="kioskPinInput" value="1234" placeholder="Contoh: 1234">
         <label class="kiosk-label" for="kioskIdleSelect">Auto-Reset di Halaman Hasil</label>
         <select class="kiosk-input" id="kioskIdleSelect">
           <option value="45" selected>45 detik tidak aktif (Rekomendasi)</option>
@@ -121,13 +119,13 @@
         </select>
       </div>
       <div id="kioskUnlockFields" style="display:none;">
-        <label class="kiosk-label" for="kioskUnlockPin">Masukkan PIN Kiosk</label>
-        <input type="password" inputmode="numeric" maxlength="6" class="kiosk-input" id="kioskUnlockPin" placeholder="••••" onkeydown="if(event.key==='Enter')submitKioskModal()">
+        <label class="kiosk-label" for="kioskUnlockPassword">Password Akun</label>
+        <input type="password" autocomplete="current-password" maxlength="64" class="kiosk-input" id="kioskUnlockPassword" placeholder="Masukkan password login" onkeydown="if(event.key==='Enter')submitKioskModal()">
       </div>
       <div class="kiosk-err" id="kioskErr"></div>
       <div class="kiosk-actions">
         <button type="button" class="kiosk-btn-sec" onclick="closeKioskModal()">Batal</button>
-        <button type="button" class="kiosk-btn-pri" id="kioskSubmitBtn" onclick="submitKioskModal()">Aktifkan</button>
+        <button type="button" class="kiosk-btn-pri" id="kioskSubmitBtn" onclick="submitKioskModal()">Aktifkan Kiosk</button>
       </div>
     </div>
   </div>
@@ -264,9 +262,10 @@
     window.location.assign('/template?event=' + encodeURIComponent(eventId || ev.id || '') + '&product=' + type);
   }
 
-  // ── Kiosk Mode (PIN Lock + Auto-Reset Timer) ──
+  // ── Kiosk Mode (Account Password Lock + Auto-Reset Timer) ──
   const KIOSK_KEY = 'lux_kiosk_mode';
   let kioskAction = 'setup'; // 'setup' | 'unlock_stay' | 'unlock_exit'
+  let kioskSubmitting = false;
 
   function getKioskState() {
     try {
@@ -287,30 +286,33 @@
   function openKioskModal(forExit = false) {
     const state = getKioskState();
     const err = document.getElementById('kioskErr');
+    const submitBtn = document.getElementById('kioskSubmitBtn');
     err.style.display = 'none';
+    submitBtn.disabled = false;
     if (state) {
       kioskAction = forExit ? 'unlock_exit' : 'unlock_stay';
       document.getElementById('kioskModalTitle').textContent = forExit ? 'Keluar dari Kiosk Mode' : 'Matikan Kiosk Mode';
-      document.getElementById('kioskModalDesc').textContent = 'Masukkan PIN operator untuk membuka kunci layar.';
+      document.getElementById('kioskModalDesc').textContent = 'Masukkan password akun login kamu untuk membuka kunci layar.';
       document.getElementById('kioskSetupFields').style.display = 'none';
       document.getElementById('kioskUnlockFields').style.display = 'block';
-      document.getElementById('kioskUnlockPin').value = '';
-      document.getElementById('kioskSubmitBtn').textContent = forExit ? 'Buka & Keluar' : 'Matikan Kiosk';
+      document.getElementById('kioskUnlockPassword').value = '';
+      submitBtn.textContent = forExit ? 'Buka & Keluar' : 'Matikan Kiosk';
       document.getElementById('kioskModal').classList.add('open');
-      setTimeout(() => document.getElementById('kioskUnlockPin').focus(), 50);
+      setTimeout(() => document.getElementById('kioskUnlockPassword').focus(), 50);
     } else {
       kioskAction = 'setup';
       document.getElementById('kioskModalTitle').textContent = 'Aktifkan Kiosk Mode';
-      document.getElementById('kioskModalDesc').textContent = 'Kunci tombol keluar dengan PIN & aktifkan auto-reset di halaman Hasil agar aman dipakai tamu tanpa operator.';
+      document.getElementById('kioskModalDesc').textContent = 'Kunci tombol keluar dengan password akun kamu & aktifkan auto-reset di halaman Hasil agar aman dipakai tamu tanpa operator.';
       document.getElementById('kioskSetupFields').style.display = 'block';
       document.getElementById('kioskUnlockFields').style.display = 'none';
-      document.getElementById('kioskSubmitBtn').textContent = 'Aktifkan Kiosk';
+      submitBtn.textContent = 'Aktifkan Kiosk';
       document.getElementById('kioskModal').classList.add('open');
-      setTimeout(() => document.getElementById('kioskPinInput').focus(), 50);
+      setTimeout(() => document.getElementById('kioskIdleSelect').focus(), 50);
     }
   }
 
   function closeKioskModal() {
+    if (kioskSubmitting) return;
     document.getElementById('kioskModal').classList.remove('open');
   }
 
@@ -322,35 +324,77 @@
     location.href = '/event';
   }
 
-  function submitKioskModal() {
+  async function submitKioskModal() {
+    if (kioskSubmitting) return;
     const err = document.getElementById('kioskErr');
+    const submitBtn = document.getElementById('kioskSubmitBtn');
+    err.style.display = 'none';
+
     if (kioskAction === 'setup') {
-      const pin = String(document.getElementById('kioskPinInput').value || '').trim();
       const idleSeconds = Number(document.getElementById('kioskIdleSelect').value || 0);
-      if (!/^[0-9]{4,6}$/.test(pin)) {
-        err.textContent = 'PIN harus 4 sampai 6 digit angka.';
-        err.style.display = 'block';
-        return;
-      }
-      sessionStorage.setItem(KIOSK_KEY, JSON.stringify({ enabled: true, pin, idleSeconds }));
+      sessionStorage.setItem(KIOSK_KEY, JSON.stringify({ enabled: true, idleSeconds }));
       closeKioskModal();
       updateKioskUI();
       try { document.documentElement.requestFullscreen?.(); } catch (_) {}
       return;
     }
 
-    const state = getKioskState();
-    const entered = String(document.getElementById('kioskUnlockPin').value || '').trim();
-    if (!state || entered !== state.pin) {
-      err.textContent = 'PIN salah. Coba lagi.';
+    const pwInput = document.getElementById('kioskUnlockPassword');
+    const password = String(pwInput.value || '');
+    if (!password) {
+      err.textContent = 'Masukkan password akun login kamu.';
+      err.style.display = 'block';
+      pwInput.focus();
+      return;
+    }
+
+    const currentSession = Auth.getSession();
+    const currentUserId = currentSession?.user?.id || '';
+    const email = currentSession?.user?.email || localStorage.getItem('sb_user_email') || '';
+    if (!currentUserId || !email) {
+      err.textContent = 'Sesi akun tidak ditemukan. Silakan login ulang.';
       err.style.display = 'block';
       return;
     }
-    sessionStorage.removeItem(KIOSK_KEY);
-    closeKioskModal();
-    updateKioskUI();
-    try { if (document.fullscreenElement) document.exitFullscreen?.(); } catch (_) {}
-    if (kioskAction === 'unlock_exit') location.href = '/event';
+
+    kioskSubmitting = true;
+    const prevLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Memverifikasi...';
+
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_ANON,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.access_token || !data?.user?.id || data.user.id !== currentUserId) {
+        throw new Error('Password salah. Coba lagi.');
+      }
+      if (typeof Auth.setSession === 'function') {
+        Auth.setSession(data, { requireSameUser: true });
+      }
+      sessionStorage.removeItem(KIOSK_KEY);
+      kioskSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = prevLabel;
+      closeKioskModal();
+      updateKioskUI();
+      try { if (document.fullscreenElement) document.exitFullscreen?.(); } catch (_) {}
+      if (kioskAction === 'unlock_exit') location.href = '/event';
+    } catch (e) {
+      kioskSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = prevLabel;
+      err.textContent = e?.message || 'Password salah. Coba lagi.';
+      err.style.display = 'block';
+      pwInput.focus();
+      pwInput.select();
+    }
   }
 
   updateKioskUI();

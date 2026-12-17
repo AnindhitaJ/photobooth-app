@@ -113,6 +113,7 @@ export default async function handler(req, res) {
       Bucket: process.env.R2_BUCKET,
       Key: key,
       ContentType: type,
+      ContentLength: bytes,
       CacheControl: cacheControl,
     }), { expiresIn: 300 });
 

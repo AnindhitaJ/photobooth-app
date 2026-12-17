@@ -772,16 +772,20 @@
   }
 
   async function uploadPopupBanner() {
-    const path = `site/popup/${Date.now()}.jpg`;
     try {
-      const res = await fetch(`${CMS_URL}/storage/v1/object/${POPUP_BUCKET}/${path}`, {
+      const token = Auth.getSession()?.access_token || '';
+      const res = await fetch('/api/popup-banner-upload', {
         method: 'POST',
-        headers: popHeaders({ 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }),
-        body: popState.newBlob
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({ dataUrl: popState.newDataUrl })
       });
-      if (res.ok) return `${CMS_URL}/storage/v1/object/public/${POPUP_BUCKET}/${path}`;
-      console.warn('Upload banner ke Storage gagal, fallback ke data URL:', await res.text());
-    } catch (e) { console.warn('Upload banner exception, fallback ke data URL:', e); }
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out?.url) return out.url;
+      console.warn('Upload banner ke R2 gagal, fallback ke data URL:', out?.error || res.status);
+    } catch (e) { console.warn('Upload banner R2 exception, fallback ke data URL:', e); }
     return popState.newDataUrl; // fallback: simpan langsung di tabel
   }
 

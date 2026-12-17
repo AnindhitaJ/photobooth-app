@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lux-photobooth-v1.66-cms-operator-wording';
+const CACHE_NAME = 'lux-photobooth-v1.67-pro-enhancements';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [
@@ -131,6 +131,33 @@ async function assetNetworkFirst(request) {
   }
 }
 
+async function assetStaleWhileRevalidate(request, event) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request, { ignoreSearch: false })
+    || await cache.match(request, { ignoreSearch: true });
+
+  const networkPromise = fetch(request)
+    .then(response => {
+      if (response && response.ok) {
+        cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    })
+    .catch(error => {
+      if (cached) return cached;
+      throw error;
+    });
+
+  if (cached) {
+    if (event && typeof event.waitUntil === 'function') {
+      event.waitUntil(networkPromise.catch(() => {}));
+    }
+    return cached;
+  }
+
+  return networkPromise;
+}
+
 async function cacheFirst(request) {
   const cache = await caches.open(CACHE_NAME);
   const cached = await cache.match(request, { ignoreSearch: false })
@@ -159,13 +186,18 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  if (url.pathname === '/config.js') {
+    event.respondWith(assetNetworkFirst(request));
+    return;
+  }
+
   const destination = request.destination;
   const dynamicAsset = ['script', 'style', 'document'].includes(destination)
     || /\.(?:js|css|html|json)$/i.test(url.pathname)
     || url.pathname === '/manifest.json';
 
   if (dynamicAsset) {
-    event.respondWith(assetNetworkFirst(request));
+    event.respondWith(assetStaleWhileRevalidate(request, event));
     return;
   }
 

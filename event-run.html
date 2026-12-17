@@ -51,6 +51,37 @@
     @media(max-width:620px){.bottom{display:grid;grid-template-columns:1fr 1fr;padding-left:14px;padding-right:14px}.product-start{min-width:0;width:100%;padding-left:10px;padding-right:10px}}
     .lock{position:fixed;inset:0;z-index:8;background:#FFF8FC;color:#1D3557;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
     .lock-card{background:white;border:2px solid #fad0e4;border-radius:24px;padding:28px;box-shadow:0 14px 40px rgba(0,0,0,.08);max-width:380px}
+    .kiosk-top{
+      position:fixed;top:16px;right:16px;z-index:6;
+      height:46px;border-radius:14px;padding:0 16px;
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(15,23,42,.72);color:#fff;
+      border:1.5px solid rgba(255,255,255,.28);
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      font-size:13px;font-weight:800;cursor:pointer;
+    }
+    .kiosk-top.locked{background:rgba(196,59,110,.88);border-color:rgba(255,255,255,.45);}
+    .kiosk-modal{
+      position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;
+      background:rgba(15,23,42,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    }
+    .kiosk-modal.open{display:flex;}
+    .kiosk-box{
+      width:100%;max-width:380px;background:#fff;color:#1D3557;border:2px solid #f3c6da;
+      border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.32);text-align:left;
+    }
+    .kiosk-box h3{font-size:19px;font-weight:900;margin-bottom:6px;}
+    .kiosk-box p{font-size:13px;color:#54688A;font-weight:600;line-height:1.45;margin-bottom:14px;}
+    .kiosk-label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:#54688A;margin:10px 0 5px;}
+    .kiosk-input{
+      width:100%;border:1.5px solid #f3c6da;background:#FFF8FC;color:#1D3557;
+      border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;font-weight:800;
+    }
+    .kiosk-err{display:none;margin-top:8px;font-size:12.5px;font-weight:700;color:#b91c1c;}
+    .kiosk-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px;}
+    .kiosk-btn-sec{background:#fff;color:#1D3557;border:1.5px solid #f3c6da;border-radius:12px;padding:11px;font-size:13.5px;font-weight:800;}
+    .kiosk-btn-pri{background:linear-gradient(135deg,#C43B6E,#1D3557);color:#fff;border:0;border-radius:12px;padding:11px;font-size:13.5px;font-weight:800;}
+    @media(max-width:620px){.kiosk-top{top:12px;right:12px;height:42px;padding:0 12px;font-size:12px;}}
   </style>
 </head>
 <body>
@@ -63,10 +94,42 @@
       <p>Siap pilih template dan mulai foto</p>
     </div>
   </div>
-  <button class="back-top" onclick="location.href='/event'" aria-label="Kembali ke Event"><span class="arrow">‹</span><span class="label">Event</span></button>
+  <button class="back-top" onclick="handleBackToEvent()" aria-label="Kembali ke Event"><span class="arrow">‹</span><span class="label">Event</span></button>
+  <button class="kiosk-top" id="kioskToggleBtn" onclick="openKioskModal()" aria-label="Pengaturan Kiosk Mode">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <span id="kioskBtnLabel">Kiosk Mode</span>
+  </button>
   <div class="bottom">
     <button class="start product-start" onclick="startCapture('photostrip')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/></svg> Photostrip</button>
-    <button class="start product-start" onclick="startCapture('photobox')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Photobox 4R</button>
+    <button class="start product-start" onclick="startCapture('photobox')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Photobox</button>
+  </div>
+
+  <!-- Kiosk Setup / PIN Unlock Modal -->
+  <div class="kiosk-modal" id="kioskModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeKioskModal()">
+    <div class="kiosk-box">
+      <h3 id="kioskModalTitle">Aktifkan Kiosk Mode</h3>
+      <p id="kioskModalDesc">Kunci tombol keluar dengan PIN 4 digit &amp; aktifkan auto-reset layar hasil agar aman dipakai tamu tanpa operator.</p>
+      <div id="kioskSetupFields">
+        <label class="kiosk-label" for="kioskPinInput">PIN Keluar (4–6 digit)</label>
+        <input type="password" inputmode="numeric" maxlength="6" class="kiosk-input" id="kioskPinInput" value="1234" placeholder="Contoh: 1234">
+        <label class="kiosk-label" for="kioskIdleSelect">Auto-Reset di Halaman Hasil</label>
+        <select class="kiosk-input" id="kioskIdleSelect">
+          <option value="45" selected>45 detik tidak aktif (Rekomendasi)</option>
+          <option value="60">60 detik tidak aktif</option>
+          <option value="90">90 detik tidak aktif</option>
+          <option value="0">Matikan auto-reset</option>
+        </select>
+      </div>
+      <div id="kioskUnlockFields" style="display:none;">
+        <label class="kiosk-label" for="kioskUnlockPin">Masukkan PIN Kiosk</label>
+        <input type="password" inputmode="numeric" maxlength="6" class="kiosk-input" id="kioskUnlockPin" placeholder="••••" onkeydown="if(event.key==='Enter')submitKioskModal()">
+      </div>
+      <div class="kiosk-err" id="kioskErr"></div>
+      <div class="kiosk-actions">
+        <button type="button" class="kiosk-btn-sec" onclick="closeKioskModal()">Batal</button>
+        <button type="button" class="kiosk-btn-pri" id="kioskSubmitBtn" onclick="submitKioskModal()">Aktifkan</button>
+      </div>
+    </div>
   </div>
   <div class="lock" id="lock">
     <div class="lock-card">
@@ -201,6 +264,96 @@
     window.location.assign('/template?event=' + encodeURIComponent(eventId || ev.id || '') + '&product=' + type);
   }
 
+  // ── Kiosk Mode (PIN Lock + Auto-Reset Timer) ──
+  const KIOSK_KEY = 'lux_kiosk_mode';
+  let kioskAction = 'setup'; // 'setup' | 'unlock_stay' | 'unlock_exit'
+
+  function getKioskState() {
+    try {
+      const parsed = JSON.parse(sessionStorage.getItem(KIOSK_KEY) || 'null');
+      return parsed && parsed.enabled ? parsed : null;
+    } catch (_) { return null; }
+  }
+
+  function updateKioskUI() {
+    const state = getKioskState();
+    const btn = document.getElementById('kioskToggleBtn');
+    const lbl = document.getElementById('kioskBtnLabel');
+    if (!btn || !lbl) return;
+    btn.classList.toggle('locked', !!state);
+    lbl.textContent = state ? 'Kiosk Aktif' : 'Kiosk Mode';
+  }
+
+  function openKioskModal(forExit = false) {
+    const state = getKioskState();
+    const err = document.getElementById('kioskErr');
+    err.style.display = 'none';
+    if (state) {
+      kioskAction = forExit ? 'unlock_exit' : 'unlock_stay';
+      document.getElementById('kioskModalTitle').textContent = forExit ? 'Keluar dari Kiosk Mode' : 'Matikan Kiosk Mode';
+      document.getElementById('kioskModalDesc').textContent = 'Masukkan PIN operator untuk membuka kunci layar.';
+      document.getElementById('kioskSetupFields').style.display = 'none';
+      document.getElementById('kioskUnlockFields').style.display = 'block';
+      document.getElementById('kioskUnlockPin').value = '';
+      document.getElementById('kioskSubmitBtn').textContent = forExit ? 'Buka & Keluar' : 'Matikan Kiosk';
+      document.getElementById('kioskModal').classList.add('open');
+      setTimeout(() => document.getElementById('kioskUnlockPin').focus(), 50);
+    } else {
+      kioskAction = 'setup';
+      document.getElementById('kioskModalTitle').textContent = 'Aktifkan Kiosk Mode';
+      document.getElementById('kioskModalDesc').textContent = 'Kunci tombol keluar dengan PIN & aktifkan auto-reset di halaman Hasil agar aman dipakai tamu tanpa operator.';
+      document.getElementById('kioskSetupFields').style.display = 'block';
+      document.getElementById('kioskUnlockFields').style.display = 'none';
+      document.getElementById('kioskSubmitBtn').textContent = 'Aktifkan Kiosk';
+      document.getElementById('kioskModal').classList.add('open');
+      setTimeout(() => document.getElementById('kioskPinInput').focus(), 50);
+    }
+  }
+
+  function closeKioskModal() {
+    document.getElementById('kioskModal').classList.remove('open');
+  }
+
+  function handleBackToEvent() {
+    if (getKioskState()) {
+      openKioskModal(true);
+      return;
+    }
+    location.href = '/event';
+  }
+
+  function submitKioskModal() {
+    const err = document.getElementById('kioskErr');
+    if (kioskAction === 'setup') {
+      const pin = String(document.getElementById('kioskPinInput').value || '').trim();
+      const idleSeconds = Number(document.getElementById('kioskIdleSelect').value || 0);
+      if (!/^[0-9]{4,6}$/.test(pin)) {
+        err.textContent = 'PIN harus 4 sampai 6 digit angka.';
+        err.style.display = 'block';
+        return;
+      }
+      sessionStorage.setItem(KIOSK_KEY, JSON.stringify({ enabled: true, pin, idleSeconds }));
+      closeKioskModal();
+      updateKioskUI();
+      try { document.documentElement.requestFullscreen?.(); } catch (_) {}
+      return;
+    }
+
+    const state = getKioskState();
+    const entered = String(document.getElementById('kioskUnlockPin').value || '').trim();
+    if (!state || entered !== state.pin) {
+      err.textContent = 'PIN salah. Coba lagi.';
+      err.style.display = 'block';
+      return;
+    }
+    sessionStorage.removeItem(KIOSK_KEY);
+    closeKioskModal();
+    updateKioskUI();
+    try { if (document.fullscreenElement) document.exitFullscreen?.(); } catch (_) {}
+    if (kioskAction === 'unlock_exit') location.href = '/event';
+  }
+
+  updateKioskUI();
   loadEvent();
   startCamera();
 </script>

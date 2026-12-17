@@ -1452,6 +1452,7 @@ async function uploadToSupabase(blob, filename, options = {}) {
       // Tampilkan plan banner
       showPlanBanner();
       loadResultConsentSettings();
+      initKioskIdleReset();
 
     } catch(e) {
       console.error(e);
@@ -2920,6 +2921,50 @@ async function uploadToSupabase(blob, filename, options = {}) {
     sessionStorage.removeItem(RESULT_TRANSFORMS_KEY);
     await idbClearAll();
     window.location.href = isEventMode ? '/event-run' : '/app';
+  }
+
+  function initKioskIdleReset() {
+    if (!isEventMode) return;
+    let kiosk = null;
+    try {
+      kiosk = JSON.parse(sessionStorage.getItem('lux_kiosk_mode') || 'null');
+    } catch (_) {}
+    const idleSec = Number(kiosk?.enabled ? kiosk.idleSeconds : 0);
+    if (!Number.isFinite(idleSec) || idleSec < 15) return;
+
+    let remaining = idleSec;
+    let resetting = false;
+    let banner = document.getElementById('kioskIdleBanner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'kioskIdleBanner';
+      banner.style.cssText = 'display:none;position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9990;background:rgba(29,53,87,0.94);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;box-shadow:0 10px 28px rgba(15,23,42,0.28);text-align:center;max-width:calc(100vw - 24px);';
+      document.body.appendChild(banner);
+    }
+
+    const resetTimer = () => {
+      if (resetting) return;
+      remaining = idleSec;
+      banner.style.display = 'none';
+    };
+    ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(evt => {
+      window.addEventListener(evt, resetTimer, { passive: true });
+    });
+
+    const interval = setInterval(() => {
+      if (resetting) return;
+      remaining -= 1;
+      if (remaining <= 10 && remaining > 0) {
+        banner.textContent = `Kembali ke layar utama dalam ${remaining} detik · Tap layar untuk batal`;
+        banner.style.display = 'block';
+      }
+      if (remaining <= 0) {
+        resetting = true;
+        clearInterval(interval);
+        banner.textContent = 'Kembali ke layar utama...';
+        fotoLagi();
+      }
+    }, 1000);
   }
 
   generateResult();

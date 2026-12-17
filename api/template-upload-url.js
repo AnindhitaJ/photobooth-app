@@ -119,12 +119,14 @@ export default async function handler(req, res) {
         Bucket: process.env.R2_BUCKET,
         Key: masterKey,
         ContentType: 'image/png',
+        ContentLength: masterSize,
         CacheControl: CACHE_CONTROL,
       }), { expiresIn: 600 }),
       getSignedUrl(client, new PutObjectCommand({
         Bucket: process.env.R2_BUCKET,
         Key: thumbnailKey,
         ContentType: 'image/jpeg',
+        ContentLength: thumbnailSize,
         CacheControl: CACHE_CONTROL,
       }), { expiresIn: 600 }),
     ]);

@@ -710,6 +710,73 @@
       font-size: 12.5px !important;
     }
 
+    /* ── Booth Brand Follow Card ── */
+    .brand-follow-card {
+      display: none;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-follow-card.visible { display: block; }
+    .brand-follow-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .brand-follow-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      object-fit: cover;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+    .brand-follow-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .brand-follow-msg {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text2);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .brand-social-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-social-btn {
+      flex: 1;
+      min-width: 130px;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      color: var(--pink);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    }
+    .brand-social-btn:hover {
+      border-color: var(--pink);
+      background: var(--card);
+      transform: translateY(-1px);
+    }
+
     /* ── Toast ── */
     .toast {
       position: fixed;
@@ -932,8 +999,8 @@
 <header class="header">
   <div class="header-inner">
     <div class="header-logo">
-      <img data-auth-logo src="/logo.png" alt="Lux Photobooth">
-      <span>Lux Photobooth</span>
+      <img data-auth-logo id="brandHeaderLogo" src="/logo.png" alt="Lux Photobooth">
+      <span id="brandHeaderName">Lux Photobooth</span>
     </div>
     <div class="header-pill" id="headerPill" aria-live="polite">
       <span class="header-pill-dot" aria-hidden="true"></span>
@@ -1049,6 +1116,17 @@
 
         </div>
       </div>
+
+      <div class="brand-follow-card" id="boothBrandCard">
+        <div class="brand-follow-head">
+          <img class="brand-follow-logo" id="brandCardLogo" src="/logo.png" alt="Logo Booth">
+          <div>
+            <div class="brand-follow-name" id="brandCardName">Lux Photobooth</div>
+            <div class="brand-follow-msg" id="brandCardMsg">Jangan lupa tag &amp; follow kami ya!</div>
+          </div>
+        </div>
+        <div class="brand-social-row" id="brandSocialRow"></div>
+      </div>
     </aside>
 
   </div>
@@ -1121,6 +1199,62 @@
   function getOwnerIdFromURL(url) {
     const m = String(url || '').match(/results\/([^_\/]+)_\d{13}_/);
     return m ? m[1] : '';
+  }
+
+  function normalizeHandle(raw) {
+    return String(raw || '').trim().replace(/^@+/, '').replace(/[^A-Za-z0-9._]/g, '');
+  }
+
+  async function loadBoothBranding() {
+    const id = ownerId || getOwnerIdFromURL(photoURL);
+    if (!id) return;
+    try {
+      const res = await fetch(`/api/booth-brand?owner=${encodeURIComponent(id)}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok || !data.brand) return;
+      const b = data.brand;
+
+      if (b.ui_theme && window.LuxTheme && typeof window.LuxTheme.apply === 'function') {
+        window.LuxTheme.apply(b.ui_theme);
+      }
+
+      const displayName = b.booth_name && b.booth_name !== 'Photobooth' ? b.booth_name : 'Lux Photobooth';
+      const headerName = document.getElementById('brandHeaderName');
+      const headerLogo = document.getElementById('brandHeaderLogo');
+      if (headerName) headerName.textContent = displayName;
+      if (headerLogo && b.logo_url) headerLogo.src = b.logo_url;
+      document.title = `Download - ${displayName}`;
+
+      const ig = normalizeHandle(b.instagram_brand);
+      const tt = normalizeHandle(b.tiktok_brand);
+      const hasBrandInfo = Boolean(ig || tt || (b.booth_name && b.booth_name !== 'Photobooth') || b.logo_url);
+      if (!hasBrandInfo) return;
+
+      const card = document.getElementById('boothBrandCard');
+      const cardLogo = document.getElementById('brandCardLogo');
+      const cardName = document.getElementById('brandCardName');
+      const cardMsg = document.getElementById('brandCardMsg');
+      const socialRow = document.getElementById('brandSocialRow');
+
+      if (cardLogo && b.logo_url) cardLogo.src = b.logo_url;
+      if (cardName) cardName.textContent = displayName;
+      if (cardMsg) cardMsg.textContent = b.follow_message || 'Terima kasih sudah berfoto bersama kami! Jangan lupa tag & follow ya.';
+
+      if (socialRow) {
+        const links = [];
+        if (ig) {
+          links.push(`<a class="brand-social-btn" href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> @${ig}</a>`);
+        }
+        if (tt) {
+          links.push(`<a class="brand-social-btn" href="https://www.tiktok.com/@${encodeURIComponent(tt)}" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg> @${tt}</a>`);
+        }
+        socialRow.innerHTML = links.join('');
+        socialRow.style.display = links.length ? 'flex' : 'none';
+      }
+      if (card) card.classList.add('visible');
+    } catch (e) {
+      console.warn('loadBoothBranding skipped:', e);
+    }
   }
 
   async function loadConsentSettings() {
@@ -1247,11 +1381,11 @@
         return;
       }
 
-      await loadConsentSettings();
+      await Promise.all([loadConsentSettings(), loadBoothBranding()]);
       init();
     } catch(e) {
       console.error('Manifest load error:', e);
-      if (photoURL) { await loadConsentSettings(); init(); }
+      if (photoURL) { await Promise.all([loadConsentSettings(), loadBoothBranding()]); init(); }
       else showError('Link QR tidak bisa dimuat', 'Coba scan ulang QR dari halaman photobooth.');
     }
   }

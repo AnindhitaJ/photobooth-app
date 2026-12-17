@@ -232,7 +232,7 @@
     const list = document.getElementById('templateList');
     const filtered = templates.filter(t => !q || String(t.name || '').toLowerCase().includes(q) || String(t.category || '').toLowerCase().includes(q));
     if (!filtered.length) {
-      list.innerHTML = '<div class="empty" style="grid-column:1/-1">Belum ada template upload. Buat dulu di Admin Template.</div>';
+      list.innerHTML = '<div class="empty" style="grid-column:1/-1">Belum ada template upload. Buat dulu di menu Owner (Template Manager).</div>';
       return;
     }
     list.innerHTML = filtered.map(t => {

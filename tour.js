@@ -22,7 +22,7 @@
     all: {
       icon: ICON_ROCKET,
       title: 'Tur Lengkap (End-to-End)',
-      desc: 'Keliling langsung dari dashboard, pilih format foto, admin template, hasil & QR, sampai galeri.',
+      desc: 'Keliling langsung dari dashboard, pilih format foto, menu owner & template, hasil & QR, sampai galeri.',
       realUrl: '/app',
       steps: [
         {
@@ -50,8 +50,8 @@
           screen: 'app',
           selector: '#demo-menu-btn',
           title: 'Menu Navigasi Lengkap',
-          desc: 'Klik tombol <b>Menu</b> di pojok kiri atas untuk berpindah ke Galeri, Event, Admin, Analytics, dan pengaturan akun.',
-          tip: 'Kita lanjut lihat tampilan Admin & Template Manager.'
+          desc: 'Klik tombol <b>Menu</b> di pojok kiri atas untuk berpindah ke Galeri, Event, Owner, Analytics, dan pengaturan akun.',
+          tip: 'Kita lanjut lihat tampilan Owner & Template Manager.'
         },
         {
           screen: 'admin-template',
@@ -144,7 +144,7 @@
     upload: {
       icon: ICON_UPLOAD,
       title: 'Upload & Kelola Template',
-      desc: 'Langkah upload frame PNG/JPG, atur slot foto, dan kelola daftar template di Admin.',
+      desc: 'Langkah upload frame PNG/JPG, atur slot foto, dan kelola daftar template di halaman Owner.',
       realUrl: '/admin#template-manager',
       steps: [
         {

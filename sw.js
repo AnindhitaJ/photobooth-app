@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lux-photobooth-v1.67-pro-enhancements';
+const CACHE_NAME = 'lux-photobooth-v1.68-fix-event-user-filter';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [

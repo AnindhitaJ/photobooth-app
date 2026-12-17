@@ -75,8 +75,18 @@
   let activeStripBlobURL = '';
   let activeStripPrefetchToken = 0;
   let currentProductFilter = 'all';
+  let eventNameMap = {};
   const SESSION_RENDER_BATCH = 24;
   let visibleSessionCount = SESSION_RENDER_BATCH;
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   // ── PASSWORD ────────────────────────────────────────────────────────
   function checkPass() {
@@ -194,24 +204,62 @@
       // Query dibuat eksplisit per user selain tetap dilindungi RLS.
       // cache:no-store mencegah browser menampilkan daftar photo_sessions lama
       // sesaat setelah foto baru disimpan dari halaman Result.
-      const galleryQuery = new URLSearchParams({
-        select: 'file_path,product_type,template_name,template_category,created_at,session_id',
-        user_id: `eq.${currentUserId}`,
-        order: 'created_at.desc'
-      });
-
-      const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/photo_sessions?${galleryQuery.toString()}`,
-        {
-          method: 'GET',
-          cache: 'no-store',
-          headers: {
-            'apikey': SUPABASE_ANON,
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/json'
+      const fetchPhotoRows = async (withEventId) => {
+        const galleryQuery = new URLSearchParams({
+          select: withEventId
+            ? 'file_path,product_type,template_name,template_category,created_at,session_id,event_id'
+            : 'file_path,product_type,template_name,template_category,created_at,session_id',
+          user_id: `eq.${currentUserId}`,
+          order: 'created_at.desc'
+        });
+        return fetch(
+          `${SUPABASE_URL}/rest/v1/photo_sessions?${galleryQuery.toString()}`,
+          {
+            method: 'GET',
+            cache: 'no-store',
+            headers: {
+              'apikey': SUPABASE_ANON,
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/json'
+            }
           }
+        );
+      };
+
+      const fetchUserEvents = async () => {
+        try {
+          const evRes = await fetch(
+            `${SUPABASE_URL}/rest/v1/lux_events?user_id=eq.${encodeURIComponent(currentUserId)}&select=id,name&order=created_at.desc`,
+            {
+              method: 'GET',
+              cache: 'no-store',
+              headers: {
+                'apikey': SUPABASE_ANON,
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+              }
+            }
+          );
+          if (!evRes.ok) return {};
+          const evRows = await evRes.json().catch(() => []);
+          const map = {};
+          if (Array.isArray(evRows)) {
+            evRows.forEach(ev => {
+              if (ev?.id) map[String(ev.id)] = String(ev.name || 'Event').trim();
+            });
+          }
+          return map;
+        } catch (_) {
+          return {};
         }
-      );
+      };
+
+      let [res, loadedEvents] = await Promise.all([fetchPhotoRows(true), fetchUserEvents()]);
+      eventNameMap = loadedEvents || {};
+
+      if (!res.ok && res.status === 400) {
+        res = await fetchPhotoRows(false);
+      }
 
       if (!res.ok) {
         const detail = await res.text().catch(() => '');
@@ -245,11 +293,13 @@
           gif: null,
           productType: row.product_type || '',
           templateName: row.template_name || '',
-          templateCategory: row.template_category || ''
+          templateCategory: row.template_category || '',
+          eventId: row.event_id ? String(row.event_id) : ''
         };
         if (row.product_type) sessMap[key].productType = row.product_type;
         if (row.template_name) sessMap[key].templateName = row.template_name;
         if (row.template_category) sessMap[key].templateCategory = row.template_category;
+        if (row.event_id) sessMap[key].eventId = String(row.event_id);
 
         const url = getStorageUrlByDate(path, row.created_at);
 
@@ -276,8 +326,9 @@
         });
 
       // Metadata versi lama tidak menyimpan product_type. Pulihkan jenis produk
-      // dari rasio hasil final: Photobox 4R sekitar 2:3, Photostrip sekitar 1:3.
+      // dari rasio hasil final: Photobox sekitar 2:3, Photostrip sekitar 1:3.
       await hydrateLegacyProductTypes(allSessions);
+      populateSourceFilter();
 
       document.getElementById('loadingState').style.display = 'none';
       applyFilter();
@@ -360,8 +411,42 @@
 
   function productLabel(s) {
     return normalizeProductType(s) === 'photobox'
-      ? `${galIco('<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>', 12)} Photobox 4R`
+      ? `${galIco('<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>', 12)} Photobox`
       : `${galIco('<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 12h18"/><path d="M17 3v18"/>', 12)} Photostrip`;
+  }
+
+  function sourceLabelText(s) {
+    if (!s?.eventId) return 'Reguler';
+    const name = eventNameMap[s.eventId];
+    return name ? `Event: ${name}` : 'Event';
+  }
+
+  function sourceBadgeHtml(s) {
+    if (s?.eventId) {
+      const label = escapeHtml(sourceLabelText(s));
+      return `${galIco('<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>', 11)} ${label}`;
+    }
+    return `${galIco('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>', 11)} Reguler`;
+  }
+
+  function populateSourceFilter() {
+    const sel = document.getElementById('filterSource');
+    if (!sel) return;
+    const prev = sel.value || 'all';
+    const eventIdsInSessions = [...new Set(allSessions.map(s => s.eventId).filter(Boolean))];
+    const allKnownEventIds = [...new Set([...eventIdsInSessions, ...Object.keys(eventNameMap)])];
+
+    const opts = [
+      '<option value="all">Semua Sumber</option>',
+      '<option value="regular">Reguler (Non-Event)</option>',
+      '<option value="event_any">Semua Event</option>'
+    ];
+    allKnownEventIds.forEach(id => {
+      const name = eventNameMap[id] || 'Event (dihapus)';
+      opts.push(`<option value="event:${escapeHtml(id)}">Event: ${escapeHtml(name)}</option>`);
+    });
+    sel.innerHTML = opts.join('');
+    if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
   }
 
   function setProductFilter(type) {
@@ -376,11 +461,16 @@
   // ── FILTER ───────────────────────────────────────────────────────────
   function applyFilter() {
     const dv = document.getElementById('filterDate').value;
-    document.getElementById('btnClearFilter').style.display = dv ? 'block' : 'none';
+    const sv = document.getElementById('filterSource')?.value || 'all';
+    document.getElementById('btnClearFilter').style.display = (dv || sv !== 'all') ? 'inline-flex' : 'none';
     filtered = allSessions.filter(s => {
       const dateOk = dv ? s.dateStr === dv : true;
       const productOk = currentProductFilter === 'all' ? true : normalizeProductType(s) === currentProductFilter;
-      return dateOk && productOk;
+      let sourceOk = true;
+      if (sv === 'regular') sourceOk = !s.eventId;
+      else if (sv === 'event_any') sourceOk = Boolean(s.eventId);
+      else if (sv.startsWith('event:')) sourceOk = s.eventId === sv.slice(6);
+      return dateOk && productOk && sourceOk;
     });
     selected = [];
     visibleSessionCount = SESSION_RENDER_BATCH;
@@ -389,6 +479,8 @@
   }
   function clearFilter() {
     document.getElementById('filterDate').value = '';
+    const sel = document.getElementById('filterSource');
+    if (sel) sel.value = 'all';
     applyFilter();
   }
 
@@ -464,7 +556,10 @@
             <div>
               <div class="session-date">${dateLabel}</div>
               <div class="session-date" style="opacity:0.7">${timeLabel}</div>
-              <div class="product-badge">${productLabel(s)}</div>
+              <div class="session-badges">
+                <div class="product-badge">${productLabel(s)}</div>
+                <div class="source-badge ${s.eventId ? 'is-event' : 'is-regular'}" title="${escapeHtml(sourceLabelText(s))}">${sourceBadgeHtml(s)}</div>
+              </div>
             </div>
             ${indCount ? `<div class="session-count">${indCount} foto</div>` : ''}
           </div>
@@ -583,7 +678,7 @@
     const timeLabel = sess.date.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
 
     document.getElementById('smTitle').textContent = 'Sesi ' + timeLabel;
-    document.getElementById('smDate').textContent  = dateLabel;
+    document.getElementById('smDate').textContent  = `${dateLabel} · ${sourceLabelText(sess)}`;
     document.getElementById('smStripImg').src      = LuxMedia.toBrowserURL(sess.strip.url);
 
     // Individual photos

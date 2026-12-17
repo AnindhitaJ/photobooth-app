@@ -16,51 +16,59 @@
   <style>
     :root{--orange:#D84B7E;--yellow:#E5B842;--navy:#1D3557;--bg:#FFF8FC;--card:#fff;--border:#fad0e4;--text:#1D3557;--text2:#6b7fa3;--green:#10b981;--red:#ef4444}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:22px}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:14px 18px}
     body:before{content:'';position:fixed;inset:0;z-index:-1;background-image:radial-gradient(circle,rgba(216,75,126,.07) 1px,transparent 1px);background-size:28px 28px}
-    .wrap{max-width:1120px;margin:0 auto}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-    h1{font-size:28px;font-weight:950;letter-spacing:-.8px}
-    .sub{color:var(--text2);font-size:14px;margin-top:4px;font-weight:600}
-    .btn{border:0;border-radius:999px;padding:11px 16px;font-weight:900;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,var(--orange),var(--yellow));color:white;box-shadow:0 6px 20px rgba(216,75,126,.22)}
-    .btn.secondary{background:white;color:var(--text2);border:2px solid var(--border);box-shadow:none}
+    .wrap{max-width:1200px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+    h1{font-size:22px;font-weight:950;letter-spacing:-.6px}
+    .sub{color:var(--text2);font-size:13px;margin-top:2px;font-weight:600}
+    .btn{border:0;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:900;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,var(--orange),var(--yellow));color:white;box-shadow:0 6px 18px rgba(216,75,126,.2)}
+    .btn.secondary{background:white;color:var(--text2);border:1.5px solid var(--border);box-shadow:none}
     .btn.danger{background:var(--red);box-shadow:none}
+    .btn.sm{padding:6px 11px;font-size:11.5px}
     .btn:disabled{opacity:.48;cursor:not-allowed}
     .pro-block{background:white;border:2px solid #fecaca;border-radius:24px;padding:30px;text-align:center;box-shadow:0 8px 28px rgba(29,53,87,.08);margin-top:60px}
     .pro-block .icon{font-size:54px;margin-bottom:10px}
-    .grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:16px;align-items:start}
-    .card{background:white;border:2px solid var(--border);border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(29,53,87,.06)}
-    .card h2{font-size:18px;margin-bottom:12px}
-    .form-group{margin-bottom:14px}
-    label{display:block;font-size:12px;font-weight:900;color:var(--text);margin-bottom:7px}
-    input[type=text]{width:100%;border:2px solid var(--border);border-radius:14px;padding:12px 14px;font:inherit;color:var(--text);outline:none}
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+    .card{background:white;border:1.5px solid var(--border);border-radius:20px;padding:15px 16px;box-shadow:0 8px 24px rgba(29,53,87,.05)}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px;flex-wrap:wrap}
+    .card h2{font-size:16px;margin-bottom:0}
+    .card-sticky{position:sticky;top:14px;max-height:calc(100vh - 96px);overflow-y:auto}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    .form-group{margin-bottom:10px}
+    .form-row .form-group{margin-bottom:0}
+    label{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:900;color:var(--text);margin-bottom:5px}
+    .sel-pill{padding:2px 8px;border-radius:999px;background:#fff0f6;border:1px solid var(--border);color:var(--orange);font-size:10.5px;font-weight:800}
+    input[type=text]{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:9px 12px;font:inherit;font-size:13px;color:var(--text);outline:none}
     input[type=file]{display:none}
-    .upload{border:2px dashed var(--border);border-radius:18px;background:#fff8fc;padding:18px;text-align:center;cursor:pointer;color:var(--text2);font-weight:800}
-    .upload img{max-width:100%;max-height:170px;object-fit:contain;display:none;margin:0 auto 10px;border-radius:12px;background:#111}
-    .switch-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff8fc;border:2px solid var(--border);border-radius:16px;padding:12px;margin-bottom:14px}
-    .switch-title{font-size:13px;font-weight:900}
-    .switch-sub{font-size:11px;color:var(--text2);line-height:1.4}
-    .toggle{position:relative;width:48px;height:28px;flex:0 0 auto}
+    .upload{border:1.5px dashed var(--border);border-radius:12px;background:#fff8fc;padding:8px 11px;cursor:pointer;color:var(--text2);font-weight:800;display:flex;align-items:center;gap:10px;min-height:42px;text-align:left}
+    .upload img{width:34px;height:34px;object-fit:contain;display:none;border-radius:8px;background:#111;flex:0 0 auto}
+    .upload-copy{min-width:0;font-size:12px;line-height:1.25}
+    .upload-sub{font-size:10.5px;font-weight:600;color:var(--text2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .switch-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff8fc;border:1.5px solid var(--border);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+    .switch-title{font-size:12.5px;font-weight:900}
+    .switch-sub{font-size:10.5px;color:var(--text2);line-height:1.3}
+    .toggle{position:relative;width:44px;height:24px;flex:0 0 auto}
     .toggle input{opacity:0;width:0;height:0}
     .slider{position:absolute;inset:0;background:#cbd5e1;border-radius:999px;cursor:pointer;transition:.2s}
-    .slider:before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+    .slider:before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.18)}
     .toggle input:checked + .slider{background:linear-gradient(135deg,var(--orange),var(--yellow))}
     .toggle input:checked + .slider:before{transform:translateX(20px)}
-    .template-tools{display:flex;gap:8px;margin-bottom:10px}
+    .template-tools{display:flex;gap:8px;margin-bottom:8px}
     .template-tools input{flex:1}
-    .template-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:420px;overflow:auto;padding-right:3px}
-    .tpl{border:2px solid var(--border);border-radius:16px;padding:8px;background:#fffafd;display:flex;gap:8px;align-items:center;cursor:pointer}
+    .template-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:260px;overflow:auto;padding-right:3px}
+    .tpl{border:1.5px solid var(--border);border-radius:12px;padding:6px;background:#fffafd;display:flex;gap:7px;align-items:center;cursor:pointer}
     .tpl.active{border-color:var(--orange);background:#fff1f7}
-    .tpl input{width:18px;height:18px;accent-color:var(--orange)}
-    .tpl img{width:46px;height:70px;object-fit:cover;border-radius:9px;border:1px solid var(--border);background:#eee}
+    .tpl input{width:16px;height:16px;accent-color:var(--orange);flex:0 0 auto}
+    .tpl img{width:34px;height:52px;object-fit:cover;border-radius:7px;border:1px solid var(--border);background:#eee;flex:0 0 auto}
     .tpl-info{min-width:0;text-align:left}
-    .tpl-name{font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .tpl-meta{font-size:10px;color:var(--text2);margin-top:2px}
-    .event-list{display:flex;flex-direction:column;gap:10px}
-    .event-item{border:2px solid var(--border);border-radius:18px;background:#fff;padding:13px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-    .event-name{font-weight:950;font-size:15px}
-    .event-meta{font-size:12px;color:var(--text2);margin-top:2px}
-    .event-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+    .tpl-name{display:block;font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tpl-meta{display:block;font-size:9.5px;color:var(--text2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .event-list{display:flex;flex-direction:column;gap:8px}
+    .event-item{border:1.5px solid var(--border);border-radius:14px;background:#fff;padding:11px 12px;display:flex;flex-direction:column;gap:9px}
+    .event-name{font-weight:950;font-size:14px}
+    .event-meta{font-size:11.5px;color:var(--text2);margin-top:1px}
+    .event-actions{display:flex;gap:6px;flex-wrap:wrap}
     .empty{padding:22px;text-align:center;color:var(--text2);border:2px dashed var(--border);border-radius:18px;background:#fffafd}
     .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(18px);background:var(--text);color:white;border-radius:999px;padding:12px 18px;font-weight:900;font-size:13px;opacity:0;transition:.2s;z-index:50;max-width:calc(100vw - 28px);text-align:center}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -74,7 +82,8 @@
     .share-link-input{width:100%;border:2px solid var(--border);border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;color:var(--text);background:#fff8fc;margin-bottom:12px}
     .share-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
     .share-wa{background:#16a34a;color:#fff;box-shadow:none}
-    @media(max-width:850px){.grid{grid-template-columns:1fr}.template-list{grid-template-columns:1fr}.event-item{align-items:flex-start;flex-direction:column}.event-actions{justify-content:flex-start}}
+    @media(max-width:960px){.template-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:850px){.grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.card-sticky{position:static;max-height:none}.template-list{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -99,27 +108,36 @@
 
   <div id="eventApp" class="grid" style="display:none">
     <div class="card">
-      <h2 id="formTitle">Create Event</h2>
-      <input type="hidden" id="eventId">
-      <div class="form-group">
-        <label>Nama Event</label>
-        <input id="eventName" type="text" placeholder="contoh: Wedding Amel & Raka">
-      </div>
-
-      <div class="form-group">
-        <label>Welcome Screen PNG</label>
-        <div class="upload" id="welcomeUpload" onclick="document.getElementById('welcomeInput').click()">
-          <img id="welcomePreview" alt="Welcome preview">
-          <div id="welcomeUploadText">Klik untuk upload PNG welcome screen</div>
-          <div style="font-size:11px;margin-top:5px;line-height:1.45">Saran: PNG transparan 1080×1920, nanti kamera bisa kelihatan di belakang.</div>
+      <div class="card-head">
+        <h2 id="formTitle">Create Event</h2>
+        <div style="display:flex;gap:7px;align-items:center">
+          <button class="btn secondary sm" id="btnCancelEdit" onclick="resetForm()" style="display:none">Batal Edit</button>
+          <button class="btn" id="btnSaveEvent" onclick="saveEvent()">Simpan Event</button>
         </div>
-        <input id="welcomeInput" type="file" accept="image/png,image/webp,image/jpeg">
+      </div>
+      <input type="hidden" id="eventId">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Event</label>
+          <input id="eventName" type="text" placeholder="contoh: Wedding Amel & Raka">
+        </div>
+        <div class="form-group">
+          <label>Welcome Screen PNG</label>
+          <div class="upload" id="welcomeUpload" onclick="document.getElementById('welcomeInput').click()">
+            <img id="welcomePreview" alt="Welcome preview">
+            <div class="upload-copy">
+              <div id="welcomeUploadText">Upload PNG welcome screen</div>
+              <div class="upload-sub">Saran: PNG transparan 1080×1920</div>
+            </div>
+          </div>
+          <input id="welcomeInput" type="file" accept="image/png,image/webp,image/jpeg">
+        </div>
       </div>
 
       <div class="switch-row">
         <div>
           <div class="switch-title">Tampilkan welcome di atas kamera</div>
-          <div class="switch-sub">Kalau ON, saat event dimulai kamera kebuka dan PNG welcome jadi overlay transparan.</div>
+          <div class="switch-sub">PNG welcome tampil sebagai overlay transparan di atas layar kamera.</div>
         </div>
         <label class="toggle">
           <input type="checkbox" id="welcomeOverlay" checked>
@@ -127,21 +145,23 @@
         </label>
       </div>
 
-      <div class="form-group">
-        <label>Pilih Template yang Dimunculkan</label>
+      <div class="form-group" style="margin-bottom:0">
+        <label>
+          <span>Pilih Template yang Dimunculkan</span>
+          <span class="sel-pill" id="selectedTplCount">0 dipilih</span>
+        </label>
         <div class="template-tools">
           <input id="templateSearch" type="text" placeholder="Cari template..." oninput="renderTemplates()">
-          <button class="btn secondary" onclick="toggleAllTemplates()" type="button">Pilih Semua</button>
+          <button class="btn secondary sm" onclick="toggleAllTemplates()" type="button">Pilih Semua</button>
         </div>
         <div class="template-list" id="templateList"></div>
       </div>
-
-      <button class="btn" id="btnSaveEvent" onclick="saveEvent()">Simpan Event</button>
-      <button class="btn secondary" id="btnCancelEdit" onclick="resetForm()" style="display:none;margin-left:8px">Batal Edit</button>
     </div>
 
-    <div class="card">
-      <h2>Mulai Event</h2>
+    <div class="card card-sticky">
+      <div class="card-head">
+        <h2>Mulai Event</h2>
+      </div>
       <div id="eventList" class="event-list"></div>
     </div>
   </div>
@@ -207,6 +227,8 @@
 
   function renderTemplates() {
     const q = document.getElementById('templateSearch').value.trim().toLowerCase();
+    const countBadge = document.getElementById('selectedTplCount');
+    if (countBadge) countBadge.textContent = `${selectedTemplateIds.size} dipilih`;
     const list = document.getElementById('templateList');
     const filtered = templates.filter(t => !q || String(t.name || '').toLowerCase().includes(q) || String(t.category || '').toLowerCase().includes(q));
     if (!filtered.length) {
@@ -268,10 +290,10 @@
           <div class="event-meta">${count} template · ${ev.welcome_screen_url ? 'welcome screen aktif' : 'tanpa welcome screen'}</div>
         </div>
         <div class="event-actions">
-          <button class="btn" type="button" onclick="startEvent('${ev.id}', this)">Mulai</button>
-          <button class="btn secondary" type="button" onclick="openShareGalleryModal('${ev.id}')">Share Galeri</button>
-          <button class="btn secondary" onclick="editEvent('${ev.id}')">Edit</button>
-          <button class="btn danger" onclick="deleteEvent('${ev.id}')">Hapus</button>
+          <button class="btn sm" type="button" onclick="startEvent('${ev.id}', this)">Mulai</button>
+          <button class="btn secondary sm" type="button" onclick="openShareGalleryModal('${ev.id}')">Share Galeri</button>
+          <button class="btn secondary sm" onclick="editEvent('${ev.id}')">Edit</button>
+          <button class="btn danger sm" onclick="deleteEvent('${ev.id}')">Hapus</button>
         </div>
       </div>`;
     }).join('');

@@ -269,6 +269,10 @@
       "destination": "/event-run.html"
     },
     {
+      "source": "/event-gallery",
+      "destination": "/event-gallery.html"
+    },
+    {
       "source": "/login",
       "destination": "/login.html"
     },

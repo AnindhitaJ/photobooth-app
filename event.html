@@ -12,6 +12,7 @@
   <title>Event - Lux Photobooth</title>
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root{--orange:#D84B7E;--yellow:#E5B842;--navy:#1D3557;--bg:#FFF8FC;--card:#fff;--border:#fad0e4;--text:#1D3557;--text2:#6b7fa3;--green:#10b981;--red:#ef4444}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -64,6 +65,15 @@
     .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(18px);background:var(--text);color:white;border-radius:999px;padding:12px 18px;font-weight:900;font-size:13px;opacity:0;transition:.2s;z-index:50;max-width:calc(100vw - 28px);text-align:center}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
     .toast.err{background:var(--red)}
+    .share-modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .share-modal.open{display:flex}
+    .share-box{width:100%;max-width:420px;background:#fff;border:2px solid var(--border);border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.28);text-align:center}
+    .share-box h3{font-size:19px;font-weight:950;margin-bottom:4px}
+    .share-box p{font-size:12.5px;color:var(--text2);font-weight:600;line-height:1.45;margin-bottom:14px}
+    .share-qr{display:inline-flex;align-items:center;justify-content:center;padding:14px;background:#fff8fc;border:2px solid var(--border);border-radius:18px;margin-bottom:14px;min-width:196px;min-height:196px}
+    .share-link-input{width:100%;border:2px solid var(--border);border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;color:var(--text);background:#fff8fc;margin-bottom:12px}
+    .share-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+    .share-wa{background:#16a34a;color:#fff;box-shadow:none}
     @media(max-width:850px){.grid{grid-template-columns:1fr}.template-list{grid-template-columns:1fr}.event-item{align-items:flex-start;flex-direction:column}.event-actions{justify-content:flex-start}}
   </style>
 </head>
@@ -259,6 +269,7 @@
         </div>
         <div class="event-actions">
           <button class="btn" type="button" onclick="startEvent('${ev.id}', this)">Mulai</button>
+          <button class="btn secondary" type="button" onclick="openShareGalleryModal('${ev.id}')">Share Galeri</button>
           <button class="btn secondary" onclick="editEvent('${ev.id}')">Edit</button>
           <button class="btn danger" onclick="deleteEvent('${ev.id}')">Hapus</button>
         </div>
@@ -529,6 +540,75 @@
       toast('Gagal load data. Pastikan SQL event sudah dijalankan.', true);
     }
   })();
+
+  let shareGalleryUrl = '';
+  let shareGalleryName = '';
+
+  function openShareGalleryModal(id) {
+    const ev = events.find(e => String(e.id) === String(id));
+    if (!ev) return toast('Data event tidak ditemukan.', true);
+    shareGalleryName = String(ev.name || 'Event Photobooth').trim();
+    shareGalleryUrl = `${location.origin}/event-gallery?id=${encodeURIComponent(ev.id)}`;
+    document.getElementById('shareGalleryTitle').textContent = `Galeri Event: ${shareGalleryName}`;
+    document.getElementById('shareGalleryInput').value = shareGalleryUrl;
+    const qrBox = document.getElementById('shareGalleryQr');
+    qrBox.innerHTML = '';
+    if (typeof QRCode === 'function') {
+      new QRCode(qrBox, {
+        text: shareGalleryUrl,
+        width: 170,
+        height: 170,
+        colorDark: '#1D3557',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+    document.getElementById('shareGalleryModal').classList.add('open');
+  }
+
+  function closeShareGalleryModal() {
+    document.getElementById('shareGalleryModal').classList.remove('open');
+  }
+
+  async function copyShareGalleryLink() {
+    if (!shareGalleryUrl) return;
+    try {
+      await navigator.clipboard.writeText(shareGalleryUrl);
+      toast('Link galeri event berhasil disalin!');
+    } catch (_) {
+      const inp = document.getElementById('shareGalleryInput');
+      inp.select();
+      document.execCommand('copy');
+      toast('Link galeri event disalin!');
+    }
+  }
+
+  function openShareGalleryTab() {
+    if (shareGalleryUrl) window.open(shareGalleryUrl, '_blank', 'noopener');
+  }
+
+  function shareGalleryWhatsApp() {
+    if (!shareGalleryUrl) return;
+    const text = `Halo! Ini link galeri foto khusus untuk acara *${shareGalleryName}*:\n${shareGalleryUrl}\n\nSemua tamu bisa langsung melihat & mengunduh foto dari acara ini tanpa login.`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  }
 </script>
+
+<div class="share-modal" id="shareGalleryModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeShareGalleryModal()">
+  <div class="share-box">
+    <h3 id="shareGalleryTitle">Galeri Event</h3>
+    <p>Link ini hanya menampilkan foto-foto dari event ini saja (terpisah dari event lain &amp; sesi reguler). Tamu bisa buka &amp; download tanpa login.</p>
+    <div class="share-qr" id="shareGalleryQr"></div>
+    <input type="text" id="shareGalleryInput" class="share-link-input" readonly onclick="this.select()">
+    <div class="share-btns">
+      <button type="button" class="btn" onclick="copyShareGalleryLink()">Salin Link</button>
+      <button type="button" class="btn share-wa" onclick="shareGalleryWhatsApp()">Share WhatsApp</button>
+    </div>
+    <div class="share-btns" style="margin-bottom:0">
+      <button type="button" class="btn secondary" onclick="openShareGalleryTab()">Buka Galeri</button>
+      <button type="button" class="btn secondary" onclick="closeShareGalleryModal()">Tutup</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>

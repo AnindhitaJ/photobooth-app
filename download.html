@@ -1209,7 +1209,7 @@
     const id = ownerId || getOwnerIdFromURL(photoURL);
     if (!id) return;
     try {
-      const res = await fetch(`/api/booth-brand?owner=${encodeURIComponent(id)}`);
+      const res = await fetch(`/api/admin-contact?owner=${encodeURIComponent(id)}`);
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data?.ok || !data.brand) return;
       const b = data.brand;

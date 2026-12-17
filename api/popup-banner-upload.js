@@ -33,7 +33,7 @@ async function verifySuperAdmin(accessToken) {
     throw err;
   }
   if (String(user.email).trim().toLowerCase() !== SUPER_ADMIN_EMAIL) {
-    const err = new Error('Akses ditolak. Hanya operator Lux Photobooth yang dapat mengunggah banner.');
+    const err = new Error('Akses ditolak. Hanya admin Lux Photobooth yang dapat mengunggah banner.');
     err.status = 403;
     throw err;
   }

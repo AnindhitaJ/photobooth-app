@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lux-photobooth-v1.68-fix-event-user-filter';
+const CACHE_NAME = 'lux-photobooth-v1.69-cleanup';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [
@@ -15,7 +15,7 @@ const CORE_ASSETS = [
   '/local-camera.js', '/shutter-sound.js', '/cekrek.mp3', '/beautify.js', '/product-photobooth.js',
   '/cover-maker.js', '/ganci-utils.js', '/ganci-print.js', '/photo-storage.js',
   '/product-photo-flow.js', '/media-fetch.js',
-  '/manifest.json', '/holidays/2026.json', '/logo.png', '/logo.svg',
+  '/manifest.json', '/holidays/2026.json', '/logo.png',
   '/icon-192.png', '/icon-512.png'
 ];
 

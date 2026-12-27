@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lux-photobooth-v1.70-magazine-10-concepts';
+const CACHE_NAME = 'lux-photobooth-v1.71-magazine-exact-ref';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [

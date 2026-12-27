@@ -200,6 +200,17 @@
     return size;
   }
 
+  function fitSingleLineFont(ctx, text, maxWidth, start, min, weight='900', family='Georgia, serif') {
+    let size = start;
+    while (size > min) {
+      ctx.font = `${weight} ${size}px ${family}`;
+      if (ctx.measureText(text).width <= maxWidth) break;
+      size -= 4;
+    }
+    ctx.font = `${weight} ${size}px ${family}`;
+    return size;
+  }
+
   function drawWrapped(ctx, text, x, y, maxWidth, lineHeight, maxLines, align='left') {
     ctx.textAlign = align;
     ctx.textBaseline = 'top';
@@ -337,6 +348,44 @@
     ctx.restore();
   }
 
+  function drawDancingSilhouette(ctx, x, y, w, h, variant = 0) {
+    ctx.save();
+    ctx.translate(x + w / 2, y + h);
+    ctx.fillStyle = '#0D0B12';
+    // Head
+    const headX = variant % 2 === 0 ? -4 : 4;
+    ctx.beginPath();
+    ctx.arc(headX, -h * 0.72, w * 0.13, 0, Math.PI * 2);
+    ctx.fill();
+    // Torso + hips
+    ctx.beginPath();
+    ctx.moveTo(headX - w * 0.14, -h * 0.58);
+    ctx.lineTo(headX + w * 0.15, -h * 0.58);
+    ctx.lineTo(w * 0.18, -h * 0.28);
+    ctx.lineTo(-w * 0.18, -h * 0.28);
+    ctx.closePath();
+    ctx.fill();
+    // Legs
+    ctx.lineWidth = w * 0.12;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#0D0B12';
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.08, -h * 0.30);
+    ctx.lineTo(variant % 2 === 0 ? -w * 0.22 : -w * 0.14, 4);
+    ctx.moveTo(w * 0.08, -h * 0.30);
+    ctx.lineTo(variant % 2 === 0 ? w * 0.16 : w * 0.24, 4);
+    ctx.stroke();
+    // Raised dancing arms
+    ctx.lineWidth = w * 0.095;
+    ctx.beginPath();
+    ctx.moveTo(headX - w * 0.12, -h * 0.54);
+    ctx.quadraticCurveTo(-w * 0.34, -h * 0.68, variant === 1 ? -w * 0.28 : -w * 0.36, -h * (variant === 2 ? 0.88 : 0.84));
+    ctx.moveTo(headX + w * 0.12, -h * 0.54);
+    ctx.quadraticCurveTo(w * 0.34, -h * 0.68, variant === 0 ? w * 0.36 : w * 0.26, -h * (variant === 1 ? 0.90 : 0.76));
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function drawMagazine(state, photoImg) {
     const ctx = state.ctx;
     const theme = byId(MAGAZINE_THEMES, state.selectedTheme);
@@ -356,12 +405,11 @@
     ctx.fillStyle = c.bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Determine photo bounding area per concept
+    // Determine photo bounding area per concept (full-bleed for vogue, bride, newstyle, bohemian, rolling, forbes, harajuku)
     let px = 0, py = 0, pw = W, ph = H;
-    if (d === 'time') { px = 54; py = 54; pw = W - 108; ph = H - 108; }
+    if (d === 'time') { px = 52; py = 52; pw = W - 104; ph = H - 104; }
     else if (d === 'natgeo') { px = 66; py = 66; pw = W - 132; ph = H - 132; }
-    else if (d === 'photobooth') { px = 0; py = 250; pw = W; ph = H - 250; }
-    else if (d === 'newstyle') { px = 0; py = 215; pw = W; ph = H - 215; }
+    else if (d === 'photobooth') { px = 0; py = 232; pw = W; ph = H - 232; }
 
     ctx.save();
     ctx.beginPath();
@@ -374,411 +422,422 @@
     }
     ctx.restore();
 
-    // ── 1. VOGUE CLASSIC FASHION ──
+    // ── 1. VOGUE CLASSIC FASHION (Matches Top-Left Reference) ──
     if (d === 'vogue') {
-      const topG = ctx.createLinearGradient(0, 0, 0, 380);
-      topG.addColorStop(0, 'rgba(0,0,0,0.78)');
+      // Subtle top vignette only behind masthead so photo stays crisp
+      const topG = ctx.createLinearGradient(0, 0, 0, 310);
+      topG.addColorStop(0, 'rgba(0,0,0,0.48)');
       topG.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = topG;
-      ctx.fillRect(0, 0, W, 380);
+      ctx.fillRect(0, 0, W, 310);
 
-      const botG = ctx.createLinearGradient(0, 1080, 0, H);
-      botG.addColorStop(0, 'rgba(0,0,0,0)');
-      botG.addColorStop(1, 'rgba(0,0,0,0.82)');
-      ctx.fillStyle = botG;
-      ctx.fillRect(0, 1080, W, H - 1080);
-
-      // Red serif VOGUE masthead
+      // Edge-to-edge crimson Didone serif VOGUE
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      ctx.shadowColor = 'rgba(0,0,0,0.55)';
-      ctx.shadowBlur = 18;
-      ctx.fillStyle = '#E11D2E';
-      fitFont(ctx, magTitle.toUpperCase(), 1080, 220, 96, '700', '"Playfair Display", Georgia, "Times New Roman", serif');
-      ctx.fillText(magTitle.toUpperCase(), W / 2, 46);
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = '#E52323';
+      const vSize = fitSingleLineFont(ctx, magTitle.toUpperCase(), 1100, 290, 110, '700', '"Playfair Display", Georgia, "Times New Roman", serif');
+      ctx.fillText(magTitle.toUpperCase(), W / 2, 26);
       ctx.shadowBlur = 0;
       ctx.textAlign = 'right';
-      ctx.font = '600 34px "Playfair Display", Georgia, serif';
-      ctx.fillStyle = '#E11D2E';
-      ctx.fillText(nameTxt || 'Magazine', W - 76, 256);
+      ctx.font = '700 34px "Playfair Display", Georgia, serif';
+      ctx.fillStyle = '#E52323';
+      ctx.fillText(nameTxt || 'Magazine', W - 64, 24 + vSize * 0.92);
       ctx.restore();
 
-      // Left column editorial callouts
+      // Narrow left & right editorial columns framing the center subjects
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.72)';
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
       ctx.shadowBlur = 10;
-      ctx.fillStyle = '#E11D2E';
+
+      // Left top block
+      ctx.fillStyle = '#E52323';
+      ctx.font = '800 54px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, dateTxt, 48, 390, 280, 56, 2, 'left');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 28px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t1, 48, 514, 270, 34, 4, 'left');
+
+      // Left middle big stacked red headline
+      ctx.fillStyle = '#E52323';
+      ctx.font = '800 66px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, headline, 48, 820, 310, 68, 4, 'left');
+
+      // Left lower white blurb
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 26px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, subheadline, 48, 1280, 310, 34, 4, 'left');
+
+      // Right side blocks
+      ctx.fillStyle = '#E52323';
       ctx.font = '800 50px "Playfair Display", Georgia, serif';
-      drawWrapped(ctx, dateTxt, 58, 430, 340, 56, 2, 'left');
+      drawWrapped(ctx, t2, W - 48, 820, 290, 54, 2, 'right');
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 32px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, t1, 58, 560, 330, 40, 3, 'left');
-
-      ctx.fillStyle = '#E11D2E';
-      ctx.font = '800 62px "Playfair Display", Georgia, serif';
-      drawWrapped(ctx, headline, 58, 860, 360, 68, 4, 'left');
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 30px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, subheadline, 58, 1280, 360, 38, 4, 'left');
-
-      // Right column callouts
-      ctx.fillStyle = '#E11D2E';
-      ctx.font = '800 46px "Playfair Display", Georgia, serif';
-      drawWrapped(ctx, t2, W - 58, 820, 340, 52, 2, 'right');
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 30px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, t3, W - 58, 955, 330, 38, 3, 'right');
+      ctx.font = '700 27px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t3, W - 48, 945, 280, 34, 3, 'right');
       ctx.restore();
 
-      drawBarcodeBox(ctx, 56, H - 156, 224, 108, 'rgba(255,255,255,0.92)', '#111111');
+      drawBarcodeBox(ctx, 48, H - 152, 214, 106, '#FFFFFF', '#111111');
       return;
     }
 
-    // ── 2. BRIDE TO BE WEDDING ──
+    // ── 2. BRIDE TO BE WEDDING (Matches Top-Middle Reference) ──
     if (d === 'bride') {
-      const topG = ctx.createLinearGradient(0, 0, 0, 360);
-      topG.addColorStop(0, 'rgba(248,242,233,0.88)');
-      topG.addColorStop(1, 'rgba(248,242,233,0)');
+      // Very light airy top glow behind gold masthead
+      const topG = ctx.createLinearGradient(0, 0, 0, 280);
+      topG.addColorStop(0, 'rgba(255,252,246,0.55)');
+      topG.addColorStop(1, 'rgba(255,252,246,0)');
       ctx.fillStyle = topG;
-      ctx.fillRect(0, 0, W, 360);
+      ctx.fillRect(0, 0, W, 280);
 
-      const botG = ctx.createLinearGradient(0, 1240, 0, H);
-      botG.addColorStop(0, 'rgba(248,242,233,0)');
-      botG.addColorStop(1, 'rgba(246,239,230,0.88)');
-      ctx.fillStyle = botG;
-      ctx.fillRect(0, 1240, W, H - 1240);
-
-      // Condensed champagne-gold masthead
+      // Edge-to-edge tall condensed champagne-gold BRIDE TO BE
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      ctx.fillStyle = '#A8895C';
-      fitFont(ctx, magTitle.toUpperCase(), 1090, 186, 86, '700', '"Bebas Neue", Oswald, Impact, sans-serif');
-      ctx.fillText(magTitle.toUpperCase(), W / 2, 46);
+      ctx.shadowColor = 'rgba(255,255,255,0.7)';
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = '#9E825B';
+      const bSize = fitSingleLineFont(ctx, magTitle.toUpperCase(), 1100, 250, 96, '700', '"Bebas Neue", Oswald, Impact, sans-serif');
+      ctx.fillText(magTitle.toUpperCase(), W / 2, 34);
       ctx.textAlign = 'right';
-      ctx.font = '700 34px "Playfair Display", Georgia, serif';
+      ctx.font = '700 32px Montserrat, "Segoe UI", sans-serif';
       ctx.fillStyle = '#8C6D46';
-      ctx.fillText(nameTxt || 'Magazine', W - 74, 228);
+      ctx.fillText(nameTxt || 'Magazine', W - 56, 30 + bSize * 0.88);
       ctx.restore();
 
-      // Left romantic copy
+      // Narrow left & right airy wedding callouts
       ctx.save();
-      ctx.shadowColor = 'rgba(255,255,255,0.85)';
-      ctx.shadowBlur = 12;
-      ctx.fillStyle = '#9C7E54';
-      ctx.font = '800 52px "Playfair Display", Georgia, serif';
-      drawWrapped(ctx, dateTxt, 56, 520, 340, 56, 2, 'left');
-      ctx.fillStyle = '#3F352B';
-      ctx.font = '700 28px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, t1, 56, 650, 320, 36, 3, 'left');
+      ctx.shadowColor = 'rgba(255,255,255,0.92)';
+      ctx.shadowBlur = 10;
 
-      ctx.fillStyle = '#9C7E54';
+      ctx.fillStyle = '#9E825B';
+      ctx.font = '800 54px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, dateTxt, 48, 520, 285, 56, 2, 'left');
+      ctx.fillStyle = '#3B3026';
+      ctx.font = '700 25px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t1, 48, 646, 275, 32, 4, 'left');
+
+      ctx.fillStyle = '#9E825B';
       ctx.font = '800 60px "Playfair Display", Georgia, serif';
-      drawWrapped(ctx, headline, 56, 980, 360, 66, 3, 'left');
-      ctx.fillStyle = '#3F352B';
-      ctx.font = '700 28px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, subheadline, 56, 1220, 360, 36, 4, 'left');
+      drawWrapped(ctx, headline, 48, 990, 300, 62, 3, 'left');
+      ctx.fillStyle = '#3B3026';
+      ctx.font = '700 25px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, subheadline, 48, 1230, 300, 32, 4, 'left');
 
-      // Right copy
-      ctx.fillStyle = '#9C7E54';
+      ctx.fillStyle = '#3B3026';
       ctx.font = '800 44px "Playfair Display", Georgia, serif';
-      drawWrapped(ctx, t2, W - 56, 840, 320, 50, 2, 'right');
-      ctx.fillStyle = '#3F352B';
-      ctx.font = '800 40px "Playfair Display", Georgia, serif';
-      drawWrapped(ctx, t3, W - 56, 1140, 320, 46, 3, 'right');
+      drawWrapped(ctx, t2, W - 48, 860, 285, 48, 2, 'right');
+      ctx.fillStyle = '#9E825B';
+      ctx.font = '800 46px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, t3, W - 48, 1140, 290, 50, 3, 'right');
       ctx.restore();
 
-      drawBarcodeBox(ctx, 56, H - 154, 224, 108, 'rgba(255,255,255,0.9)', '#3F352B');
+      drawBarcodeBox(ctx, 48, H - 150, 214, 106, '#FFFFFF', '#2D241E');
       return;
     }
 
-    // ── 3. TIME PERSON OF THE YEAR ──
+    // ── 3. TIME PERSON OF THE YEAR (Matches Top-Right Reference) ──
     if (d === 'time') {
-      const topG = ctx.createLinearGradient(0, 54, 0, 480);
-      topG.addColorStop(0, 'rgba(0,0,0,0.82)');
+      const topG = ctx.createLinearGradient(0, 52, 0, 460);
+      topG.addColorStop(0, 'rgba(0,0,0,0.72)');
       topG.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = topG;
-      ctx.fillRect(54, 54, W - 108, 426);
-
-      const botG = ctx.createLinearGradient(0, 1260, 0, H - 54);
-      botG.addColorStop(0, 'rgba(0,0,0,0)');
-      botG.addColorStop(1, 'rgba(0,0,0,0.84)');
-      ctx.fillStyle = botG;
-      ctx.fillRect(54, 1260, W - 108, H - 54 - 1260);
+      ctx.fillRect(52, 52, W - 104, 408);
 
       // Iconic thick red border + crisp white inner pinstripe
       ctx.save();
       ctx.strokeStyle = '#DC2626';
-      ctx.lineWidth = 54;
-      ctx.strokeRect(27, 27, W - 54, H - 54);
+      ctx.lineWidth = 52;
+      ctx.strokeRect(26, 26, W - 52, H - 52);
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 4;
-      ctx.strokeRect(56, 56, W - 112, H - 112);
+      ctx.strokeRect(54, 54, W - 108, H - 108);
 
-      // Eyebrow + TIME serif masthead
-      ctx.textAlign = 'center';
+      // Centered "PERSON of the YEAR" eyebrow with italic "of the"
       ctx.textBaseline = 'top';
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '600 48px "Playfair Display", Georgia, serif';
-      ctx.fillText(dateTxt || 'PERSON of the YEAR', W / 2, 82);
+      ctx.shadowColor = 'rgba(0,0,0,0.65)';
+      ctx.shadowBlur = 10;
+      const eyebrow = dateTxt || 'PERSON of the YEAR';
+      if (/person\s+of\s+the\s+year/i.test(eyebrow)) {
+        ctx.font = '700 56px "Playfair Display", Georgia, serif';
+        const w1 = ctx.measureText('PERSON ').width;
+        ctx.font = 'italic 600 46px "Playfair Display", Georgia, serif';
+        const w2 = ctx.measureText('of the ').width;
+        ctx.font = '700 56px "Playfair Display", Georgia, serif';
+        const w3 = ctx.measureText('YEAR').width;
+        let curX = (W - (w1 + w2 + w3)) / 2;
+        ctx.textAlign = 'left';
+        ctx.fillText('PERSON ', curX, 74); curX += w1;
+        ctx.font = 'italic 600 46px "Playfair Display", Georgia, serif';
+        ctx.fillText('of the ', curX, 82); curX += w2;
+        ctx.font = '700 56px "Playfair Display", Georgia, serif';
+        ctx.fillText('YEAR', curX, 74);
+      } else {
+        ctx.textAlign = 'center';
+        fitSingleLineFont(ctx, eyebrow, 960, 56, 32, '700', '"Playfair Display", Georgia, serif');
+        ctx.fillText(eyebrow, W / 2, 74);
+      }
 
+      // Massive edge-to-edge classic red serif TIME
+      ctx.textAlign = 'center';
       ctx.fillStyle = '#DC2626';
-      ctx.shadowColor = 'rgba(0,0,0,0.5)';
-      ctx.shadowBlur = 14;
-      fitFont(ctx, magTitle.toUpperCase(), 960, 235, 110, '700', '"Playfair Display", Georgia, "Times New Roman", serif');
-      ctx.fillText(magTitle.toUpperCase(), W / 2, 138);
-      ctx.shadowBlur = 0;
+      fitSingleLineFont(ctx, magTitle.toUpperCase(), 1000, 310, 120, '700', '"Playfair Display", Georgia, "Times New Roman", serif');
+      ctx.fillText(magTitle.toUpperCase(), W / 2, 134);
 
-      // Bottom-left quote/headline block
+      // Clean white quote bottom-left (uncluttered portrait like reference!)
+      ctx.shadowColor = 'rgba(0,0,0,0.9)';
+      ctx.shadowBlur = 14;
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'italic 700 38px "Playfair Display", Georgia, serif';
-      drawWrapped(ctx, `"${headline}"`, 96, H - 320, 680, 48, 3, 'left');
-      ctx.font = '700 24px Montserrat, "Segoe UI", sans-serif';
-      ctx.fillStyle = '#E5E7EB';
-      drawWrapped(ctx, subheadline, 96, H - 154, 660, 32, 2, 'left');
+      ctx.font = '700 34px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, `"${headline}"`, 86, H - 300, 660, 44, 4, 'left');
       ctx.restore();
 
-      drawBarcodeBox(ctx, W - 304, H - 196, 210, 106, '#FFFFFF', '#111111');
+      drawBarcodeBox(ctx, W - 294, H - 190, 206, 102, '#FFFFFF', '#111111');
       return;
     }
 
-    // ── 4. NEWSTYLE EDITORIAL ──
+    // ── 4. NEWSTYLE EDITORIAL (Matches Bottom-Left Reference) ──
     if (d === 'newstyle') {
-      // Solid black top masthead header
+      // Full-bleed photo with subtle dark top gradient for crisp white NEWSTYLE
+      const topG = ctx.createLinearGradient(0, 0, 0, 320);
+      topG.addColorStop(0, 'rgba(5,10,18,0.82)');
+      topG.addColorStop(1, 'rgba(5,10,18,0)');
+      ctx.fillStyle = topG;
+      ctx.fillRect(0, 0, W, 320);
+
+      // Massive bold condensed white NEWSTYLE edge-to-edge
       ctx.save();
-      ctx.fillStyle = '#070A10';
-      ctx.fillRect(0, 0, W, 224);
-      ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      fitFont(ctx, magTitle.toUpperCase(), 1060, 178, 86, '800', '"Bebas Neue", Oswald, Impact, sans-serif');
-      ctx.fillText(magTitle.toUpperCase(), W / 2, 18);
+      ctx.shadowColor = 'rgba(0,0,0,0.65)';
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = '#FFFFFF';
+      const nsSize = fitSingleLineFont(ctx, magTitle.toUpperCase(), 1100, 250, 100, '700', '"Bebas Neue", Oswald, Impact, sans-serif');
+      ctx.fillText(magTitle.toUpperCase(), W / 2, 22);
 
-      // Cyan edition bar
+      // Cyan URL / edition line directly beneath masthead + small MAGAZINE right
+      const barY = 22 + nsSize * 0.88;
+      ctx.shadowBlur = 6;
       ctx.fillStyle = '#38BDF8';
-      ctx.fillRect(0, 198, W, 6);
-      ctx.font = '700 26px Montserrat, "Segoe UI", sans-serif';
+      ctx.font = '700 28px Montserrat, "Segoe UI", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(dateTxt || 'www.lux-photo.web.id', 48, 168);
+      ctx.fillText(dateTxt || 'www.lux-photo.web.id', 52, barY);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 24px Montserrat, "Segoe UI", sans-serif';
-      ctx.fillText((nameTxt || 'MAGAZINE').toUpperCase(), W - 48, 168);
+      ctx.font = '800 26px Montserrat, "Segoe UI", sans-serif';
+      ctx.fillText((nameTxt || 'MAGAZINE').toUpperCase(), W - 52, barY);
       ctx.restore();
 
-      // Subtle side readability vignette
-      const botG = ctx.createLinearGradient(0, 1180, 0, H);
-      botG.addColorStop(0, 'rgba(7,10,16,0)');
-      botG.addColorStop(1, 'rgba(7,10,16,0.82)');
-      ctx.fillStyle = botG;
-      ctx.fillRect(0, 1180, W, H - 1180);
-
-      // Expressive italic/script callouts left & right
+      // Expressive brush-script callouts on left & right edges (like reference!)
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowColor = 'rgba(0,0,0,0.92)';
       ctx.shadowBlur = 14;
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 58px "Dancing Script", Georgia, cursive';
-      drawWrapped(ctx, t1, 52, 540, 380, 62, 3, 'left');
-      ctx.fillStyle = '#38BDF8';
-      ctx.font = '700 52px "Dancing Script", Georgia, cursive';
-      drawWrapped(ctx, t2, 52, 920, 380, 56, 3, 'left');
+      ctx.strokeStyle = 'rgba(0,0,0,0.75)';
+      ctx.lineWidth = 6;
 
-      ctx.fillStyle = '#FACC15';
+      // Left script column
       ctx.font = '700 62px "Dancing Script", Georgia, cursive';
-      drawWrapped(ctx, headline, W - 52, 960, 420, 66, 2, 'right');
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 28px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, subheadline, W - 52, 1130, 400, 36, 3, 'right');
+      drawWrapped(ctx, t1, 46, 540, 310, 62, 3, 'left');
       ctx.fillStyle = '#38BDF8';
+      ctx.font = '700 54px "Dancing Script", Georgia, cursive';
+      drawWrapped(ctx, t2, 46, 940, 310, 56, 3, 'left');
+
+      // Right script column
+      ctx.fillStyle = '#FACC15';
+      ctx.font = '700 56px "Dancing Script", Georgia, cursive';
+      drawWrapped(ctx, t3, W - 46, 760, 320, 58, 3, 'right');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 60px "Dancing Script", Georgia, cursive';
+      drawWrapped(ctx, headline, W - 46, 1020, 340, 62, 2, 'right');
+      ctx.fillStyle = '#E11D48';
       ctx.font = '800 28px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, t3.toUpperCase(), W - 52, 620, 340, 36, 2, 'right');
+      drawWrapped(ctx, subheadline, W - 46, 1200, 320, 34, 3, 'right');
       ctx.restore();
 
-      drawBarcodeBox(ctx, 52, H - 152, 220, 106, 'rgba(255,255,255,0.92)', '#070A10');
+      drawBarcodeBox(ctx, 48, H - 152, 214, 106, '#FFFFFF', '#070A10');
       return;
     }
 
-    // ── 5. PHOTOBOOTH PARTY MAGAZINE ──
+    // ── 5. PHOTOBOOTH PARTY MAGAZINE (Matches Bottom-Middle Reference) ──
     if (d === 'photobooth') {
-      // Crisp white top header band
+      // Crisp white top header band (~13% height)
       ctx.save();
       ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, W, 256);
+      ctx.fillRect(0, 0, W, 236);
 
-      // Warm orange script masthead
+      // Vibrant orange script Photobooth masthead
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.fillStyle = '#EA580C';
-      fitFont(ctx, magTitle, 1040, 168, 84, '700', '"Dancing Script", Georgia, cursive');
-      ctx.fillText(magTitle, W / 2, 18);
+      fitSingleLineFont(ctx, magTitle, 1040, 178, 86, '700', '"Dancing Script", Georgia, cursive');
+      ctx.fillText(magTitle, W / 2, 10);
 
-      // Signature green horizontal accent rule
+      // Signature bright green underline rule + left/right sub-labels
       ctx.fillStyle = '#22C55E';
-      ctx.fillRect(62, 196, W - 124, 8);
+      ctx.fillRect(54, 182, W - 108, 7);
       ctx.fillStyle = '#EA580C';
-      ctx.font = '700 32px "Dancing Script", Georgia, cursive';
+      ctx.font = '700 30px "Dancing Script", Georgia, cursive';
       ctx.textAlign = 'left';
-      ctx.fillText(dateTxt || 'Now on the web', 66, 212);
+      ctx.fillText(dateTxt || 'Now on the web', 58, 196);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#DC2626';
-      ctx.font = '800 30px "Playfair Display", Georgia, serif';
-      ctx.fillText(nameTxt || 'Magazine', W - 66, 212);
+      ctx.font = 'italic 800 30px "Playfair Display", Georgia, serif';
+      ctx.fillText(nameTxt || 'Magazine', W - 58, 194);
       ctx.restore();
 
-      // Side callouts in bright party orange + white
+      // Side party callouts (narrow left & right columns so subjects stay clear)
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.8)';
+      ctx.shadowColor = 'rgba(0,0,0,0.88)';
       ctx.shadowBlur = 12;
+
       ctx.fillStyle = '#FB923C';
       ctx.font = '900 44px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, t1, 50, 310, 420, 50, 2, 'left');
+      drawWrapped(ctx, t1, 46, 272, 340, 48, 2, 'left');
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 28px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, t2, 50, 426, 360, 36, 3, 'left');
+      ctx.font = '700 25px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t2, 46, 376, 300, 32, 3, 'left');
 
       ctx.fillStyle = '#FB923C';
       ctx.font = '900 54px "Playfair Display", Georgia, serif';
-      drawWrapped(ctx, headline, 50, 900, 380, 60, 3, 'left');
+      drawWrapped(ctx, headline, 46, 860, 310, 58, 4, 'left');
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 28px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, subheadline, 50, 1150, 380, 36, 3, 'left');
+      ctx.font = '700 25px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, subheadline, 46, 1170, 310, 32, 4, 'left');
 
       ctx.fillStyle = '#FB923C';
-      ctx.font = '900 42px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, t3, W - 50, 900, 360, 48, 3, 'right');
+      ctx.font = '900 44px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t3, W - 46, 880, 300, 48, 4, 'right');
       ctx.restore();
 
-      // Bottom colorful neon party panel strip + white barcode banner
+      // Bottom 5 vibrant neon gradient tiles with real dancing silhouettes!
       ctx.save();
-      const stripY = H - 230;
-      const stripColors = ['#EC4899', '#F97316', '#EAB308', '#06B6D4', '#A855F7'];
-      const bw = 112;
-      const startX = W - 50 - bw * stripColors.length;
-      stripColors.forEach((col, i) => {
-        ctx.fillStyle = col;
-        ctx.fillRect(startX + i * bw, stripY, bw - 8, 180);
-        // Subtle party silhouette figure inside each color tile
-        ctx.fillStyle = 'rgba(15,15,20,0.72)';
-        ctx.beginPath();
-        ctx.arc(startX + i * bw + (bw - 8) / 2, stripY + 46, 16, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(startX + i * bw + 26, stripY + 180);
-        ctx.lineTo(startX + i * bw + 38, stripY + 72);
-        ctx.lineTo(startX + i * bw + 66, stripY + 72);
-        ctx.lineTo(startX + i * bw + 78, stripY + 180);
-        ctx.closePath();
-        ctx.fill();
+      const tileH = 220;
+      const tileY = H - tileH - 18;
+      const tileW = 104;
+      const tileColors = [
+        ['#FDE047', '#F97316'],
+        ['#FB923C', '#EC4899'],
+        ['#EC4899', '#A855F7'],
+        ['#A855F7', '#3B82F6'],
+        ['#38BDF8', '#22C55E']
+      ];
+      const stripStartX = W - 36 - tileColors.length * (tileW + 8);
+      tileColors.forEach(([c1, c2], i) => {
+        const tx = stripStartX + i * (tileW + 8);
+        const tg = ctx.createLinearGradient(tx, tileY, tx, tileY + tileH);
+        tg.addColorStop(0, c1);
+        tg.addColorStop(1, c2);
+        ctx.fillStyle = tg;
+        ctx.fillRect(tx, tileY, tileW, tileH);
+        drawDancingSilhouette(ctx, tx, tileY, tileW, tileH, i % 3);
       });
 
-      // White bottom-left barcode + red promo tag
+      // Bottom-left white barcode + red "Wow - Great photos!" promo box
       ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, H - 152, startX - 18, 152);
-      drawBarcodeBox(ctx, 26, H - 134, 200, 102, '#FFFFFF', '#111111');
+      ctx.fillRect(0, H - 156, stripStartX - 18, 156);
+      drawBarcodeBox(ctx, 20, H - 140, 190, 108, '#FFFFFF', '#111111');
+      const boxX = 224;
+      const boxW = Math.max(180, stripStartX - 256);
       ctx.fillStyle = '#DC2626';
-      ctx.fillRect(240, H - 134, startX - 278, 38);
+      ctx.fillRect(boxX, H - 140, boxW, 38);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '800 20px Montserrat, "Segoe UI", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('GREAT PHOTOS!', 240 + (startX - 278) / 2, H - 115);
+      ctx.fillText('Wow - Great photos!', boxX + boxW / 2, H - 121);
       ctx.fillStyle = '#111111';
-      ctx.font = '800 22px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, 'Check out our snaps & share!', 244, H - 84, startX - 286, 26, 2, 'left');
+      ctx.font = '800 21px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, 'Check out our snaps & share!', boxX, H - 90, boxW, 25, 2, 'left');
       ctx.restore();
       return;
     }
 
-    // ── 6. BOHEMIAN DREAM (BOHO FLORAL) ──
+    // ── 6. BOHEMIAN DREAM (Matches Bottom-Right Reference) ──
     if (d === 'bohemian') {
-      const topG = ctx.createLinearGradient(0, 0, 0, 420);
-      topG.addColorStop(0, 'rgba(22,17,14,0.86)');
-      topG.addColorStop(1, 'rgba(22,17,14,0)');
+      const topG = ctx.createLinearGradient(0, 0, 0, 340);
+      topG.addColorStop(0, 'rgba(18,14,11,0.72)');
+      topG.addColorStop(1, 'rgba(18,14,11,0)');
       ctx.fillStyle = topG;
-      ctx.fillRect(0, 0, W, 420);
-
-      const botG = ctx.createLinearGradient(0, 1260, 0, H);
-      botG.addColorStop(0, 'rgba(22,17,14,0)');
-      botG.addColorStop(1, 'rgba(22,17,14,0.88)');
-      ctx.fillStyle = botG;
-      ctx.fillRect(0, 1260, W, H - 1260);
+      ctx.fillRect(0, 0, W, 340);
 
       drawFairyLights(ctx);
 
-      // Golden boho script masthead + floral cluster
+      // Delicate gold script Bohemian Dream edge-to-edge + floral bouquet center
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      ctx.shadowColor = 'rgba(0,0,0,0.75)';
-      ctx.shadowBlur = 14;
+      ctx.shadowColor = 'rgba(0,0,0,0.82)';
+      ctx.shadowBlur = 12;
       ctx.fillStyle = '#E8C68E';
-      fitFont(ctx, magTitle, 1060, 146, 72, '700', '"Dancing Script", Georgia, cursive');
-      ctx.fillText(magTitle, W / 2, 74);
-      ctx.shadowBlur = 0;
+      const bhSize = fitSingleLineFont(ctx, magTitle, 1100, 174, 80, '700', '"Dancing Script", Georgia, cursive');
+      ctx.fillText(magTitle, W / 2, 62);
       ctx.textAlign = 'right';
       ctx.font = 'italic 700 34px "Playfair Display", Georgia, serif';
       ctx.fillStyle = '#F5E6D3';
-      ctx.fillText(nameTxt || 'Magazine', W - 74, 220);
+      ctx.fillText(nameTxt || 'Magazine', W - 56, 62 + bhSize * 0.90);
       ctx.restore();
 
-      drawFlowerCluster(ctx, W / 2, 245, 1.35);
+      drawFlowerCluster(ctx, W / 2, 62 + bhSize * 1.02, 1.55);
 
-      // Boho left & right script callouts
+      // Delicate narrow left & right gold script callouts
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.8)';
-      ctx.shadowBlur = 12;
+      ctx.shadowColor = 'rgba(0,0,0,0.88)';
+      ctx.shadowBlur = 10;
       ctx.fillStyle = '#E8C68E';
       ctx.font = '700 54px "Dancing Script", Georgia, cursive';
-      drawWrapped(ctx, t1, 56, 480, 360, 58, 2, 'left');
+      drawWrapped(ctx, t1, 48, 470, 310, 56, 2, 'left');
       ctx.fillStyle = '#F5E6D3';
-      ctx.font = '600 28px "Playfair Display", Georgia, serif';
-      drawWrapped(ctx, t2, 56, 610, 340, 36, 3, 'left');
+      ctx.font = '600 26px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, t2, 48, 594, 290, 34, 3, 'left');
 
       ctx.fillStyle = '#E8C68E';
       ctx.font = '700 58px "Dancing Script", Georgia, cursive';
-      drawWrapped(ctx, headline, 56, 980, 380, 62, 3, 'left');
+      drawWrapped(ctx, headline, 48, 940, 320, 60, 3, 'left');
 
-      ctx.fillStyle = '#F5E6D3';
-      ctx.font = 'italic 700 34px "Playfair Display", Georgia, serif';
-      drawWrapped(ctx, subheadline, W - 56, 1140, 380, 42, 4, 'right');
       ctx.fillStyle = '#E8C68E';
-      ctx.font = '700 30px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, t3, W - 56, 1040, 340, 36, 2, 'right');
+      ctx.font = '700 44px "Dancing Script", Georgia, cursive';
+      drawWrapped(ctx, t3, W - 48, 1040, 300, 48, 2, 'right');
+      ctx.fillStyle = '#F5E6D3';
+      ctx.font = 'italic 600 28px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, subheadline, W - 48, 1165, 310, 36, 4, 'right');
       ctx.restore();
 
-      // Floral bottom tapestry border + corner bouquets
+      // Rich floral tapestry bottom strip + lush corner flowers
       ctx.save();
-      const bGrad = ctx.createLinearGradient(0, H - 86, W, H);
+      const bGrad = ctx.createLinearGradient(0, H - 92, W, H);
       bGrad.addColorStop(0, '#9D4EDD');
-      bGrad.addColorStop(0.35, '#D4AF37');
-      bGrad.addColorStop(0.7, '#E07A5F');
+      bGrad.addColorStop(0.28, '#E07A5F');
+      bGrad.addColorStop(0.55, '#D4AF37');
+      bGrad.addColorStop(0.8, '#F472B6');
       bGrad.addColorStop(1, '#81B29A');
       ctx.fillStyle = bGrad;
-      ctx.fillRect(0, H - 72, W, 72);
-      ctx.fillStyle = 'rgba(255,248,236,0.22)';
-      ctx.fillRect(0, H - 76, W, 6);
+      ctx.fillRect(0, H - 84, W, 84);
+      ctx.fillStyle = 'rgba(255,248,236,0.35)';
+      ctx.fillRect(0, H - 88, W, 5);
       ctx.restore();
-      drawFlowerCluster(ctx, 130, H - 108, 1.8);
-      drawFlowerCluster(ctx, W - 120, H - 90, 1.3);
+      drawFlowerCluster(ctx, 130, H - 122, 2.25);
+      drawFlowerCluster(ctx, 290, H - 64, 1.35);
+      drawFlowerCluster(ctx, W - 110, H - 86, 1.55);
       return;
     }
 
     // ── 7. NATIONAL TRAVEL (YELLOW FRAME DOCUMENTARY) ──
     if (d === 'natgeo') {
-      const topG = ctx.createLinearGradient(0, 66, 0, 380);
-      topG.addColorStop(0, 'rgba(0,0,0,0.72)');
+      const topG = ctx.createLinearGradient(0, 66, 0, 360);
+      topG.addColorStop(0, 'rgba(0,0,0,0.68)');
       topG.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = topG;
-      ctx.fillRect(66, 66, W - 132, 314);
+      ctx.fillRect(66, 66, W - 132, 294);
 
-      const botG = ctx.createLinearGradient(0, 1160, 0, H - 66);
+      const botG = ctx.createLinearGradient(0, 1220, 0, H - 66);
       botG.addColorStop(0, 'rgba(0,0,0,0)');
-      botG.addColorStop(1, 'rgba(0,0,0,0.88)');
+      botG.addColorStop(1, 'rgba(0,0,0,0.84)');
       ctx.fillStyle = botG;
-      ctx.fillRect(66, 1160, W - 132, H - 66 - 1160);
+      ctx.fillRect(66, 1220, W - 132, H - 66 - 1220);
 
       // Iconic thick golden-yellow documentary border
       ctx.save();
@@ -786,22 +845,19 @@
       ctx.lineWidth = 66;
       ctx.strokeRect(33, 33, W - 66, H - 66);
 
-      // Masthead
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.fillStyle = '#FFFFFF';
-      fitFont(ctx, magTitle.toUpperCase(), 980, 118, 60, '900', 'Montserrat, "Segoe UI", sans-serif');
+      fitSingleLineFont(ctx, magTitle.toUpperCase(), 980, 126, 56, '900', 'Montserrat, "Segoe UI", sans-serif');
       ctx.fillText(magTitle.toUpperCase(), W / 2, 98);
 
-      // Date / Explorer bar
       ctx.fillStyle = '#FACC15';
       ctx.font = '800 26px Montserrat, "Segoe UI", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(dateTxt.toUpperCase(), 104, 240);
+      ctx.fillText(dateTxt.toUpperCase(), 104, 238);
       ctx.textAlign = 'right';
-      ctx.fillText(nameTxt.toUpperCase(), W - 104, 240);
+      ctx.fillText(nameTxt.toUpperCase(), W - 104, 238);
 
-      // Bottom documentary headline with yellow vertical bar
       ctx.fillStyle = '#FACC15';
       ctx.fillRect(102, 1280, 12, 210);
       ctx.fillStyle = '#FFFFFF';
@@ -811,7 +867,6 @@
       ctx.font = '600 30px Montserrat, "Segoe UI", sans-serif';
       drawWrapped(ctx, subheadline, 134, 1446, 680, 38, 2, 'left');
 
-      // Right mini teasers
       ctx.fillStyle = '#FACC15';
       ctx.font = '800 24px Montserrat, "Segoe UI", sans-serif';
       ctx.fillText(`▪ ${t1.toUpperCase()}`, 104, 1560);
@@ -825,39 +880,37 @@
 
     // ── 8. ROLLING BEAT (MUSIC & ROCK CULTURE) ──
     if (d === 'rolling') {
-      const topG = ctx.createLinearGradient(0, 0, 0, 390);
-      topG.addColorStop(0, 'rgba(18,8,12,0.84)');
+      const topG = ctx.createLinearGradient(0, 0, 0, 360);
+      topG.addColorStop(0, 'rgba(18,8,12,0.78)');
       topG.addColorStop(1, 'rgba(18,8,12,0)');
       ctx.fillStyle = topG;
-      ctx.fillRect(0, 0, W, 390);
+      ctx.fillRect(0, 0, W, 360);
 
-      const botG = ctx.createLinearGradient(0, 1150, 0, H);
+      const botG = ctx.createLinearGradient(0, 1200, 0, H);
       botG.addColorStop(0, 'rgba(18,8,12,0)');
-      botG.addColorStop(1, 'rgba(18,8,12,0.92)');
+      botG.addColorStop(1, 'rgba(18,8,12,0.88)');
       ctx.fillStyle = botG;
-      ctx.fillRect(0, 1150, W, H - 1150);
+      ctx.fillRect(0, 1200, W, H - 1200);
 
-      // Retro 3D shadowed rock masthead
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      const rSize = fitFont(ctx, magTitle.toUpperCase(), 1060, 166, 76, '900', '"Playfair Display", Georgia, serif');
+      const rSize = fitSingleLineFont(ctx, magTitle.toUpperCase(), 1080, 196, 80, '900', '"Playfair Display", Georgia, serif');
       ctx.font = `900 ${rSize}px "Playfair Display", Georgia, serif`;
       ctx.fillStyle = '#FACC15';
-      ctx.fillText(magTitle.toUpperCase(), W / 2 + 8, 66);
+      ctx.fillText(magTitle.toUpperCase(), W / 2 + 8, 56);
       ctx.fillStyle = '#E11D48';
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 5;
-      ctx.strokeText(magTitle.toUpperCase(), W / 2, 58);
-      ctx.fillText(magTitle.toUpperCase(), W / 2, 58);
+      ctx.strokeText(magTitle.toUpperCase(), W / 2, 48);
+      ctx.fillText(magTitle.toUpperCase(), W / 2, 48);
 
-      // Circular sticker badge top-right
       ctx.save();
-      ctx.translate(W - 150, 345);
+      ctx.translate(W - 146, 335);
       ctx.rotate(0.14);
       ctx.fillStyle = '#FACC15';
       ctx.beginPath();
-      ctx.arc(0, 0, 96, 0, Math.PI * 2);
+      ctx.arc(0, 0, 92, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = '#111111';
       ctx.lineWidth = 5;
@@ -866,139 +919,132 @@
       ctx.font = '900 24px Montserrat, "Segoe UI", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      drawWrapped(ctx, (nameTxt || 'SPECIAL ISSUE').toUpperCase(), 0, -24, 150, 28, 2, 'center');
+      drawWrapped(ctx, (nameTxt || 'SPECIAL ISSUE').toUpperCase(), 0, -24, 146, 28, 2, 'center');
       ctx.restore();
 
-      // Tilted highlighter-tape callouts
       const drawTape = (txt, x, y, bg, fg, rot) => {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(rot);
         ctx.font = '900 32px "Bebas Neue", Oswald, Impact, sans-serif';
-        const tw = Math.min(420, ctx.measureText(txt).width + 40);
+        const tw = Math.min(380, ctx.measureText(txt).width + 36);
         ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, tw, 52);
+        ctx.fillRect(0, 0, tw, 50);
         ctx.fillStyle = fg;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText(txt, 18, 28);
+        ctx.fillText(txt, 16, 26);
         ctx.restore();
       };
-      drawTape(t1.toUpperCase(), 52, 420, '#E11D48', '#FFFFFF', -0.04);
-      drawTape(t2.toUpperCase(), 52, 500, '#FACC15', '#111111', 0.03);
-      drawTape(t3.toUpperCase(), 52, 580, '#FFFFFF', '#111111', -0.02);
+      drawTape(t1.toUpperCase(), 48, 420, '#E11D48', '#FFFFFF', -0.04);
+      drawTape(t2.toUpperCase(), 48, 498, '#FACC15', '#111111', 0.03);
+      drawTape(t3.toUpperCase(), 48, 576, '#FFFFFF', '#111111', -0.02);
 
-      // Loud bottom headline
       ctx.fillStyle = '#FACC15';
       ctx.font = '900 26px Montserrat, "Segoe UI", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(dateTxt.toUpperCase(), 62, 1260);
+      ctx.fillText(dateTxt.toUpperCase(), 58, 1260);
       ctx.fillStyle = '#FFFFFF';
       fitFont(ctx, headline.toUpperCase(), 800, 96, 48, '900', '"Bebas Neue", Oswald, Impact, sans-serif');
-      drawWrapped(ctx, headline.toUpperCase(), 60, 1300, 820, 94, 3, 'left');
+      drawWrapped(ctx, headline.toUpperCase(), 56, 1300, 820, 94, 3, 'left');
       ctx.fillStyle = '#E5E7EB';
       ctx.font = '700 30px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, subheadline, 62, 1595, 780, 38, 2, 'left');
+      drawWrapped(ctx, subheadline, 58, 1595, 780, 38, 2, 'left');
       ctx.restore();
 
-      drawBarcodeBox(ctx, W - 274, H - 166, 214, 108, '#FFFFFF', '#111111');
+      drawBarcodeBox(ctx, W - 270, H - 164, 214, 106, '#FFFFFF', '#111111');
       return;
     }
 
     // ── 9. FORBES ICON (EXECUTIVE / POWER PORTRAIT) ──
     if (d === 'forbes') {
-      const topG = ctx.createLinearGradient(0, 0, 0, 380);
-      topG.addColorStop(0, 'rgba(11,19,43,0.88)');
+      const topG = ctx.createLinearGradient(0, 0, 0, 350);
+      topG.addColorStop(0, 'rgba(11,19,43,0.82)');
       topG.addColorStop(1, 'rgba(11,19,43,0)');
       ctx.fillStyle = topG;
-      ctx.fillRect(0, 0, W, 380);
+      ctx.fillRect(0, 0, W, 350);
 
-      const botG = ctx.createLinearGradient(0, 1100, 0, H);
+      const botG = ctx.createLinearGradient(0, 1150, 0, H);
       botG.addColorStop(0, 'rgba(11,19,43,0)');
-      botG.addColorStop(1, 'rgba(11,19,43,0.92)');
+      botG.addColorStop(1, 'rgba(11,19,43,0.90)');
       ctx.fillStyle = botG;
-      ctx.fillRect(0, 1100, W, H - 1100);
+      ctx.fillRect(0, 1150, W, H - 1150);
 
-      // Classic prestigious serif masthead + gold hairline
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.fillStyle = '#FFFFFF';
-      fitFont(ctx, magTitle, 1060, 210, 96, '700', '"Playfair Display", Georgia, serif');
-      ctx.fillText(magTitle, W / 2, 42);
+      const fSize = fitSingleLineFont(ctx, magTitle, 1080, 260, 100, '700', '"Playfair Display", Georgia, serif');
+      ctx.fillText(magTitle, W / 2, 28);
 
+      const lineY = 28 + fSize * 0.94;
       ctx.fillStyle = '#D4AF37';
-      ctx.fillRect(68, 268, W - 136, 4);
+      ctx.fillRect(62, lineY, W - 124, 4);
       ctx.font = '800 24px Montserrat, "Segoe UI", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(dateTxt.toUpperCase(), 68, 286);
+      ctx.fillText(dateTxt.toUpperCase(), 62, lineY + 14);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(t1.toUpperCase(), W - 68, 286);
+      ctx.fillText(t1.toUpperCase(), W - 62, lineY + 14);
 
-      // Gold "30 UNDER 30" executive ribbon pill
       ctx.fillStyle = '#D4AF37';
-      drawRoundRect(ctx, 68, 1140, 320, 56, 8);
+      drawRoundRect(ctx, 62, 1140, 310, 56, 8);
       ctx.fill();
       ctx.fillStyle = '#0B132B';
       ctx.font = '900 28px Montserrat, "Segoe UI", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText((nameTxt || '30 UNDER 30').toUpperCase(), 228, 1168);
+      ctx.fillText((nameTxt || '30 UNDER 30').toUpperCase(), 217, 1168);
 
-      // Authoritative bottom headline
       ctx.fillStyle = '#FFFFFF';
       fitFont(ctx, headline.toUpperCase(), 800, 82, 44, '700', '"Playfair Display", Georgia, serif');
-      drawWrapped(ctx, headline.toUpperCase(), 68, 1222, 820, 86, 3, 'left');
+      drawWrapped(ctx, headline.toUpperCase(), 62, 1222, 820, 86, 3, 'left');
       ctx.fillStyle = '#CBD5E1';
       ctx.font = '600 30px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, subheadline, 68, 1500, 780, 38, 3, 'left');
+      drawWrapped(ctx, subheadline, 62, 1500, 780, 38, 3, 'left');
 
-      // Right mini callouts
       ctx.fillStyle = '#D4AF37';
       ctx.font = '800 26px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, t2.toUpperCase(), W - 68, 520, 300, 34, 2, 'right');
+      drawWrapped(ctx, t2.toUpperCase(), W - 62, 520, 290, 34, 2, 'right');
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '700 24px Montserrat, "Segoe UI", sans-serif';
-      drawWrapped(ctx, t3, W - 68, 596, 300, 32, 2, 'right');
+      drawWrapped(ctx, t3, W - 62, 596, 290, 32, 2, 'right');
       ctx.restore();
 
-      drawBarcodeBox(ctx, W - 278, H - 164, 210, 106, '#FFFFFF', '#0B132B');
+      drawBarcodeBox(ctx, W - 274, H - 162, 210, 106, '#FFFFFF', '#0B132B');
       return;
     }
 
     // ── 10. TOKYO POP ZINE (Y2K / STREET FASHION) ──
-    const topG = ctx.createLinearGradient(0, 0, 0, 360);
-    topG.addColorStop(0, 'rgba(255,240,247,0.88)');
+    const topG = ctx.createLinearGradient(0, 0, 0, 320);
+    topG.addColorStop(0, 'rgba(255,240,247,0.75)');
     topG.addColorStop(1, 'rgba(255,240,247,0)');
     ctx.fillStyle = topG;
-    ctx.fillRect(0, 0, W, 360);
+    ctx.fillRect(0, 0, W, 320);
 
-    const botG = ctx.createLinearGradient(0, 1220, 0, H);
+    const botG = ctx.createLinearGradient(0, 1260, 0, H);
     botG.addColorStop(0, 'rgba(255,240,247,0)');
-    botG.addColorStop(1, 'rgba(255,240,247,0.92)');
+    botG.addColorStop(1, 'rgba(255,240,247,0.88)');
     ctx.fillStyle = botG;
-    ctx.fillRect(0, 1220, W, H - 1220);
+    ctx.fillRect(0, 1260, W, H - 1260);
 
     ctx.save();
-    // Playful outlined pop masthead
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    const pSize = fitFont(ctx, magTitle.toUpperCase(), 1040, 176, 84, '900', 'Montserrat, "Segoe UI", sans-serif');
+    const pSize = fitSingleLineFont(ctx, magTitle.toUpperCase(), 1080, 210, 84, '900', 'Montserrat, "Segoe UI", sans-serif');
     ctx.font = `900 ${pSize}px Montserrat, "Segoe UI", sans-serif`;
     ctx.lineWidth = 18;
     ctx.strokeStyle = '#FFFFFF';
-    ctx.strokeText(magTitle.toUpperCase(), W / 2, 48);
+    ctx.strokeText(magTitle.toUpperCase(), W / 2, 40);
     ctx.fillStyle = '#EC4899';
-    ctx.fillText(magTitle.toUpperCase(), W / 2, 48);
+    ctx.fillText(magTitle.toUpperCase(), W / 2, 40);
 
-    // Colorful sticker pills
     const drawStickerPill = (txt, x, y, bg, fg, rot) => {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(rot);
       ctx.font = '900 28px Montserrat, "Segoe UI", sans-serif';
-      const pw2 = Math.min(420, ctx.measureText(txt).width + 42);
+      const pw2 = Math.min(390, ctx.measureText(txt).width + 42);
       ctx.fillStyle = bg;
       drawRoundRect(ctx, 0, 0, pw2, 54, 27);
       ctx.fill();
@@ -1011,16 +1057,15 @@
       ctx.fillText(txt, 20, 28);
       ctx.restore();
     };
-    drawStickerPill(t1, 52, 340, '#FDE047', '#1E1B4B', -0.05);
-    drawStickerPill(t2, 52, 422, '#38BDF8', '#FFFFFF', 0.04);
-    drawStickerPill(t3, W - 330, 340, '#EC4899', '#FFFFFF', 0.06);
+    drawStickerPill(t1, 48, 330, '#FDE047', '#1E1B4B', -0.05);
+    drawStickerPill(t2, 48, 412, '#38BDF8', '#FFFFFF', 0.04);
+    drawStickerPill(t3, W - 320, 330, '#EC4899', '#FFFFFF', 0.06);
 
-    // Vertical zine edition ribbon on right edge
     ctx.fillStyle = '#1E1B4B';
-    drawRoundRect(ctx, W - 92, 560, 56, 360, 28);
+    drawRoundRect(ctx, W - 90, 560, 56, 360, 28);
     ctx.fill();
     ctx.save();
-    ctx.translate(W - 64, 740);
+    ctx.translate(W - 62, 740);
     ctx.rotate(-Math.PI / 2);
     ctx.fillStyle = '#FDE047';
     ctx.font = '900 24px Montserrat, "Segoe UI", sans-serif';
@@ -1029,18 +1074,16 @@
     ctx.fillText(`${dateTxt.toUpperCase()} · ${nameTxt.toUpperCase()}`, 0, 0);
     ctx.restore();
 
-    // Pop headline bottom-left
     ctx.fillStyle = '#1E1B4B';
     fitFont(ctx, headline.toUpperCase(), 800, 82, 44, '900', 'Montserrat, "Segoe UI", sans-serif');
-    drawWrapped(ctx, headline.toUpperCase(), 58, 1280, 820, 86, 3, 'left');
+    drawWrapped(ctx, headline.toUpperCase(), 54, 1280, 820, 86, 3, 'left');
     ctx.fillStyle = '#EC4899';
     ctx.font = '800 32px Montserrat, "Segoe UI", sans-serif';
-    drawWrapped(ctx, subheadline, 60, 1560, 780, 40, 2, 'left');
+    drawWrapped(ctx, subheadline, 56, 1560, 780, 40, 2, 'left');
     ctx.restore();
 
-    // Tilted barcode sticker
     ctx.save();
-    ctx.translate(W - 280, H - 170);
+    ctx.translate(W - 278, H - 168);
     ctx.rotate(-0.04);
     ctx.strokeStyle = '#EC4899';
     ctx.lineWidth = 6;

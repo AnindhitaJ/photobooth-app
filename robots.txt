@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /supabase/
 
 Sitemap: https://lux-photo.web.id/sitemap.xml

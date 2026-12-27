@@ -16,64 +16,64 @@
 
   const MAGAZINE_THEMES = [
     {
-      id:'bestie', name:'Bestie Edition', target:'friends', recommendedFilter:'pastel',
-      colors:{ bg:'#F8C8DC', text:'#3A1F3D', secondary:'#FFFFFF', accent:'#FF9F6E', accent2:'#C8B6FF' },
-      defaultText:{ magazineName:'BESTIE MAG', headline:'the chaotic duo everyone loves', subheadline:'friendship, laughter, and iconic little moments', name:'bestie club', date:'SUMMER ISSUE 2026', teaser1:'best looks of the day', teaser2:'memories worth saving', teaser3:'certified bestie energy' },
-      decor:'bestie'
+      id:'vogue', name:'VOGUE Fashion', target:'fashion', recommendedFilter:'cinematic',
+      colors:{ bg:'#0D0D10', text:'#FFFFFF', secondary:'#1B1B22', accent:'#DC2626', accent2:'#F87171' },
+      defaultText:{ magazineName:'VOGUE', headline:'Crazy Cool Summer Style', subheadline:'Wild parties to celebrate in style. See your snaps here.', name:'Magazine', date:'BE THE BEST!', teaser1:'Guests looking absolutely stunning!', teaser2:'Picture Perfect!', teaser3:'Memories to last a lifetime' },
+      decor:'vogue'
     },
     {
-      id:'couple', name:'Couple Spotlight', target:'couple', recommendedFilter:'softWarm',
-      colors:{ bg:'#FFF0F2', text:'#4B1626', secondary:'#FFE4E6', accent:'#9F1239', accent2:'#FDA4AF' },
-      defaultText:{ magazineName:'LOVE ISSUE', headline:'two hearts, one story', subheadline:'a little love captured forever', name:'sweethearts', date:'ROMANCE EDITION', teaser1:'couple spotlight', teaser2:'sweet moments only', teaser3:'the romance edit' },
-      decor:'couple'
+      id:'bride', name:'BRIDE TO BE', target:'wedding', recommendedFilter:'softWarm',
+      colors:{ bg:'#F6EFE6', text:'#3F352B', secondary:'#FFFBF5', accent:'#B89B72', accent2:'#D6C2A5' },
+      defaultText:{ magazineName:'BRIDE TO BE', headline:'Classic Cool!', subheadline:'All the best photos of the stunning guests captured here.', name:'Magazine', date:'BE THE BEST!', teaser1:'Beautiful moments & endless love', teaser2:'Picture Perfect!', teaser3:'Memories to Keep!' },
+      decor:'bride'
     },
     {
-      id:'family', name:'Family Portrait', target:'family', recommendedFilter:'softWarm',
-      colors:{ bg:'#F8EBDD', text:'#4B2E1F', secondary:'#FFF8ED', accent:'#C26A35', accent2:'#E7B78A' },
-      defaultText:{ magazineName:'FAMILY JOURNAL', headline:'home is wherever we are together', subheadline:'today’s warmest memory', name:'family edition', date:'SPECIAL ISSUE', teaser1:'family day', teaser2:'little moments, big love', teaser3:'together is the story' },
-      decor:'family'
+      id:'time', name:'TIME Person of the Year', target:'icon', recommendedFilter:'bw',
+      colors:{ bg:'#111111', text:'#FFFFFF', secondary:'#1F1F1F', accent:'#DC2626', accent2:'#FFFFFF' },
+      defaultText:{ magazineName:'TIME', headline:'An unforgettable moment captured in monochrome.', subheadline:'The story behind today’s most iconic portrait.', name:'SPECIAL EDITION', date:'PERSON of the YEAR', teaser1:'Exclusive Cover Feature', teaser2:'The Iconic Portrait', teaser3:'Collector’s Print' },
+      decor:'time'
     },
     {
-      id:'main', name:'Main Character', target:'solo', recommendedFilter:'highContrast',
-      colors:{ bg:'#FFFFFF', text:'#0A0A0A', secondary:'#F4F4F5', accent:'#DC2626', accent2:'#111827' },
-      defaultText:{ magazineName:'ICON', headline:'born to stand out', subheadline:'main character energy, captured', name:'cover star', date:'THE CONFIDENCE ISSUE', teaser1:'the confidence issue', teaser2:'style report', teaser3:'one look, full impact' },
-      decor:'main'
+      id:'newstyle', name:'NEWSTYLE Editorial', target:'editorial', recommendedFilter:'highContrast',
+      colors:{ bg:'#0A101C', text:'#FFFFFF', secondary:'#162238', accent:'#38BDF8', accent2:'#0EA5E9' },
+      defaultText:{ magazineName:'NEWSTYLE', headline:'What an Event!', subheadline:'Great memories made tonight — bold, stylish, unforgettable.', name:'MAGAZINE', date:'www.lux-photo.web.id', teaser1:'New Style, Great Photos!', teaser2:'Be Bold, Be Brave, Be You', teaser3:'Amazing Vibes Inside' },
+      decor:'newstyle'
     },
     {
-      id:'grad', name:'Graduation Issue', target:'graduation', recommendedFilter:'cleanBright',
-      colors:{ bg:'#F8FAFC', text:'#0F2747', secondary:'#FFFFFF', accent:'#C9972A', accent2:'#1D3557' },
-      defaultText:{ magazineName:'GRAD ISSUE', headline:'the future starts here', subheadline:'a celebration of hard work and new beginnings', name:'achievement unlocked', date:'PROUD MOMENT', teaser1:'achievement unlocked', teaser2:'proud moment', teaser3:'next chapter begins' },
-      decor:'grad'
+      id:'photobooth', name:'Photobooth Party', target:'party', recommendedFilter:'cleanBright',
+      colors:{ bg:'#121216', text:'#FFFFFF', secondary:'#FFFFFF', accent:'#F97316', accent2:'#22C55E' },
+      defaultText:{ magazineName:'Photobooth', headline:'Make memories for LIFE!', subheadline:'Wild parties to celebrate in style. Check out our best snaps!', name:'Magazine', date:'Now on the web', teaser1:'Amazing photos Everytime!', teaser2:'Guests loving the booth!', teaser3:'Something special for any event!' },
+      decor:'photobooth'
     },
     {
-      id:'birthday', name:'Birthday Special', target:'birthday', recommendedFilter:'pastel',
-      colors:{ bg:'#F3E8FF', text:'#4C1D95', secondary:'#DBEAFE', accent:'#EC4899', accent2:'#FDE68A' },
-      defaultText:{ magazineName:'BIRTHDAY STAR', headline:'today is all about you', subheadline:'another iconic year begins', name:'birthday edition', date:'PARTY ISSUE', teaser1:'birthday mood', teaser2:'wish list inside', teaser3:'party edition' },
-      decor:'birthday'
+      id:'bohemian', name:'Bohemian Dream', target:'boho', recommendedFilter:'softWarm',
+      colors:{ bg:'#1E1916', text:'#F5E6D3', secondary:'#2D241E', accent:'#D4AF37', accent2:'#E8B4BC' },
+      defaultText:{ magazineName:'Bohemian Dream', headline:'Dance like nobody’s watching!', subheadline:'The best things happen here — another great celebration.', name:'Magazine', date:'WILD SOUL EDITION', teaser1:'Wild soul, wild parties!', teaser2:'Great People, Great Times', teaser3:'Golden Hour Memories' },
+      decor:'bohemian'
     },
     {
-      id:'kpop', name:'K-Pop Idol Cover', target:'fans', recommendedFilter:'coolTone',
-      colors:{ bg:'#E0F2FE', text:'#0F172A', secondary:'#F8FAFC', accent:'#EC4899', accent2:'#A5F3FC' },
-      defaultText:{ magazineName:'IDOL ZINE', headline:'the new era begins', subheadline:'shining brighter than the spotlight', name:'debut team', date:'DEBUT ISSUE', teaser1:'comeback ready', teaser2:'visual of the day', teaser3:'stage presence: 100%' },
-      decor:'kpop'
+      id:'natgeo', name:'NATIONAL Travel', target:'travel', recommendedFilter:'cinematic',
+      colors:{ bg:'#0C0F14', text:'#FFFFFF', secondary:'#1C2430', accent:'#FACC15', accent2:'#FEF08A' },
+      defaultText:{ magazineName:'NATIONAL TRAVEL', headline:'DISCOVERING THE BEST DAY EVER', subheadline:'A visual journey through laughter, places, and unforgettable company.', name:'EXPLORER ISSUE', date:'DESTINATION 2026', teaser1:'HIDDEN GEMS INSIDE', teaser2:'FIELD NOTES & SNAPSHOTS', teaser3:'OFFICIAL EXPEDITION' },
+      decor:'natgeo'
     },
     {
-      id:'luxury', name:'Luxury Fashion', target:'formal', recommendedFilter:'cinematic',
-      colors:{ bg:'#0B0B0D', text:'#F9E8C9', secondary:'#1F1F22', accent:'#D6B56D', accent2:'#FFFFFF' },
-      defaultText:{ magazineName:'LUXE', headline:'elegance never fades', subheadline:'the art of looking effortlessly iconic', name:'luxury edit', date:'EVENING ISSUE', teaser1:'luxury edit', teaser2:'timeless style', teaser3:'evening issue' },
-      decor:'luxury'
+      id:'rolling', name:'ROLLING Beat', target:'music', recommendedFilter:'grainyFilm',
+      colors:{ bg:'#140B0E', text:'#FFFFFF', secondary:'#271218', accent:'#E11D48', accent2:'#FACC15' },
+      defaultText:{ magazineName:'ROLLING BEAT', headline:'THE SOUNDTRACK OF TONIGHT', subheadline:'Loud laughs, backstage energy, and pure rockstar charisma.', name:'SPECIAL ISSUE', date:'MUSIC & CULTURE', teaser1:'BACKSTAGE EXCLUSIVE', teaser2:'MAIN STAGE ENERGY', teaser3:'TOP 10 ICONIC POSES' },
+      decor:'rolling'
     },
     {
-      id:'travel', name:'Travel Diary', target:'travel', recommendedFilter:'cinematic',
-      colors:{ bg:'#E0F2FE', text:'#164E63', secondary:'#FFF7ED', accent:'#2F855A', accent2:'#F6C177' },
-      defaultText:{ magazineName:'TRAVEL NOTE', headline:'memories from the best day', subheadline:'a little adventure worth keeping', name:'postcard moment', date:'TODAY’S DESTINATION', teaser1:'travel diary', teaser2:'today’s destination', teaser3:'postcard moment' },
-      decor:'travel'
+      id:'forbes', name:'FORBES Icon', target:'business', recommendedFilter:'highContrast',
+      colors:{ bg:'#0B132B', text:'#FFFFFF', secondary:'#1C2541', accent:'#D4AF37', accent2:'#93C5FD' },
+      defaultText:{ magazineName:'FORBES', headline:'THE NEW GENERATION OF ICONS', subheadline:'Inside the style, confidence, and unstoppable energy of today’s cover star.', name:'30 UNDER 30', date:'EXECUTIVE EDITION', teaser1:'POWER LIST 2026', teaser2:'STYLE & LEADERSHIP', teaser3:'EXCLUSIVE PROFILE' },
+      decor:'forbes'
     },
     {
-      id:'softlife', name:'Soft Life', target:'aesthetic', recommendedFilter:'pastel',
-      colors:{ bg:'#F5E8FF', text:'#53305D', secondary:'#FCE7F3', accent:'#93C5FD', accent2:'#FBCFE8' },
-      defaultText:{ magazineName:'SOFT LIFE', headline:'romanticizing every little moment', subheadline:'a dreamy little memory in 4r', name:'soft mood', date:'DREAMY ISSUE', teaser1:'soft mood', teaser2:'pretty little things', teaser3:'gentle days' },
-      decor:'soft'
+      id:'harajuku', name:'TOKYO POP Zine', target:'pop', recommendedFilter:'pastel',
+      colors:{ bg:'#FFF0F7', text:'#1E1B4B', secondary:'#FCE7F3', accent:'#EC4899', accent2:'#38BDF8' },
+      defaultText:{ magazineName:'TOKYO POP', headline:'CUTEST LOOK OF THE SEASON!', subheadline:'Street style, pastel vibes, and main character energy all day.', name:'VOL. 26', date:'STREET FASHION ZINE', teaser1:'★ BEST OUTFIT CHECK', teaser2:'KAWAIICORE TREND', teaser3:'LIMITED PRINT!' },
+      decor:'harajuku'
     }
   ];
 
@@ -249,158 +249,803 @@
     ctx.restore();
   }
 
-  function drawMagazineDecor(ctx, theme) {
-    const c = theme.colors;
+  function drawBarcodeBox(ctx, x, y, w, h, bg = '#FFFFFF', fg = '#111111') {
     ctx.save();
-    ctx.fillStyle = c.bg;
-    ctx.fillRect(0,0,W,H);
-    const grad = ctx.createLinearGradient(0,0,W,H);
-    grad.addColorStop(0, c.bg);
-    grad.addColorStop(.55, c.secondary || c.bg);
-    grad.addColorStop(1, c.accent2 || c.accent);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = bg;
+    ctx.fillRect(x, y, w, h);
+    drawBarcode(ctx, x + 12, y + 10, w - 24, h - 26, fg);
+    ctx.fillStyle = fg;
+    ctx.font = '700 14px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('0 74820 88261 4', x + w / 2, y + h - 4);
+    ctx.restore();
+  }
 
-    ctx.globalAlpha = .23;
-    ctx.fillStyle = c.accent;
-    if (theme.decor === 'bestie' || theme.decor === 'birthday') {
-      for (let i=0;i<18;i++) {
+  function drawFlowerCluster(ctx, cx, cy, scale = 1) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    // Leaves
+    ctx.fillStyle = 'rgba(74, 124, 89, 0.85)';
+    [[-36, 8, -0.5], [38, 10, 0.6], [-24, -20, -0.9], [28, -18, 0.8]].forEach(([lx, ly, rot]) => {
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 22, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+    // Main bloom
+    const petals = ['#F9A8D4', '#FBCFE8', '#FDE68A', '#F472B6', '#FFF1F2'];
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2;
+      ctx.fillStyle = petals[i % petals.length];
+      ctx.beginPath();
+      ctx.ellipse(Math.cos(a) * 16, Math.sin(a) * 16, 14, 10, a, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#D97706';
+    ctx.beginPath();
+    ctx.arc(0, 0, 8, 0, Math.PI * 2);
+    ctx.fill();
+    // Side mini blooms
+    [[-32, 16, '#E879F9'], [34, -8, '#FDA4AF']].forEach(([bx, by, col]) => {
+      ctx.fillStyle = col;
+      for (let j = 0; j < 5; j++) {
+        const a = (j / 5) * Math.PI * 2;
         ctx.beginPath();
-        ctx.arc(Math.random()*W, Math.random()*H, 30 + Math.random()*80, 0, Math.PI*2);
+        ctx.arc(bx + Math.cos(a) * 8, by + Math.sin(a) * 8, 6, 0, Math.PI * 2);
         ctx.fill();
       }
-    } else if (theme.decor === 'luxury') {
-      ctx.globalAlpha = .95;
-      ctx.fillStyle = c.bg;
-      ctx.fillRect(0,0,W,H);
-      ctx.strokeStyle = c.accent;
-      ctx.lineWidth = 4;
-      ctx.strokeRect(58,58,W-116,H-116);
-      ctx.globalAlpha = .15;
-      ctx.fillStyle = c.accent;
-      ctx.fillRect(0,0,W,240);
-    } else if (theme.decor === 'travel') {
-      ctx.strokeStyle = c.accent;
-      ctx.lineWidth = 5;
-      for(let i=0;i<5;i++){
-        ctx.beginPath();
-        ctx.moveTo(80, 260+i*260);
-        ctx.bezierCurveTo(320,160+i*240,700,380+i*140,1120,220+i*260);
-        ctx.stroke();
-      }
-    } else {
-      ctx.beginPath(); ctx.arc(150,220,220,0,Math.PI*2); ctx.fill();
-      ctx.beginPath(); ctx.arc(1080,1580,260,0,Math.PI*2); ctx.fill();
-    }
+      ctx.fillStyle = '#FEF08A';
+      ctx.beginPath();
+      ctx.arc(bx, by, 4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawFairyLights(ctx) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 232, 180, 0.38)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(0, 46);
+    ctx.quadraticCurveTo(W * 0.25, 118, W * 0.5, 62);
+    ctx.quadraticCurveTo(W * 0.75, 118, W, 42);
+    ctx.stroke();
+    const bulbs = [
+      [90, 68], [210, 86], [330, 88], [460, 76], [590, 64],
+      [720, 78], [850, 88], [980, 82], [1100, 60]
+    ];
+    bulbs.forEach(([bx, by]) => {
+      const g = ctx.createRadialGradient(bx, by, 2, bx, by, 34);
+      g.addColorStop(0, 'rgba(255, 248, 210, 0.95)');
+      g.addColorStop(0.35, 'rgba(253, 211, 106, 0.55)');
+      g.addColorStop(1, 'rgba(253, 211, 106, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(bx, by, 34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFBEB';
+      ctx.beginPath();
+      ctx.arc(bx, by, 6, 0, Math.PI * 2);
+      ctx.fill();
+    });
     ctx.restore();
   }
 
   function drawMagazine(state, photoImg) {
-    const ctx = state.ctx, canvas = state.canvas;
+    const ctx = state.ctx;
     const theme = byId(MAGAZINE_THEMES, state.selectedTheme);
-    const c = theme.colors, t = state.text;
-    ctx.clearRect(0,0,W,H);
-    drawMagazineDecor(ctx, theme);
+    const c = theme.colors;
+    const t = state.text || {};
+    const d = theme.decor;
+    const magTitle = String(t.magazineName || '').trim();
+    const headline = String(t.headline || '').trim();
+    const subheadline = String(t.subheadline || '').trim();
+    const nameTxt = String(t.name || '').trim();
+    const dateTxt = String(t.date || '').trim();
+    const t1 = String(t.teaser1 || '').trim();
+    const t2 = String(t.teaser2 || '').trim();
+    const t3 = String(t.teaser3 || '').trim();
 
-    // Real magazine-style: full-bleed cover photo, not a framed photo box.
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = c.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Determine photo bounding area per concept
+    let px = 0, py = 0, pw = W, ph = H;
+    if (d === 'time') { px = 54; py = 54; pw = W - 108; ph = H - 108; }
+    else if (d === 'natgeo') { px = 66; py = 66; pw = W - 132; ph = H - 132; }
+    else if (d === 'photobooth') { px = 0; py = 250; pw = W; ph = H - 250; }
+    else if (d === 'newstyle') { px = 0; py = 215; pw = W; ph = H - 215; }
+
     ctx.save();
+    ctx.beginPath();
+    ctx.rect(px, py, pw, ph);
+    ctx.clip();
     if (photoImg) {
-      applyPhotoFilter(ctx, photoImg, 0, 0, W, H, state.filter, state.zoom, state.photoX, state.photoY);
+      applyPhotoFilter(ctx, photoImg, px, py, pw, ph, state.filter, state.zoom, state.photoX, state.photoY);
     } else {
-      drawPlaceholder(ctx, 0, 0, W, H, c, state.lang === 'id' ? 'ambil foto untuk cover majalah' : 'take a photo to complete your cover');
+      drawPlaceholder(ctx, px, py, pw, ph, c, state.lang === 'id' ? 'ambil foto untuk cover majalah' : 'take a photo to complete your cover');
     }
     ctx.restore();
 
-    // readable editorial overlays
-    const topOverlay = ctx.createLinearGradient(0, 0, 0, 360);
-    topOverlay.addColorStop(0, theme.decor === 'luxury' ? 'rgba(0,0,0,.82)' : 'rgba(255,255,255,.72)');
-    topOverlay.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = topOverlay;
-    ctx.fillRect(0, 0, W, 390);
+    // ── 1. VOGUE CLASSIC FASHION ──
+    if (d === 'vogue') {
+      const topG = ctx.createLinearGradient(0, 0, 0, 380);
+      topG.addColorStop(0, 'rgba(0,0,0,0.78)');
+      topG.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = topG;
+      ctx.fillRect(0, 0, W, 380);
 
-    const overlay = ctx.createLinearGradient(0, 920, 0, H);
-    overlay.addColorStop(0, 'rgba(0,0,0,0)');
-    overlay.addColorStop(.50, theme.decor === 'luxury' ? 'rgba(0,0,0,.62)' : 'rgba(255,255,255,.64)');
-    overlay.addColorStop(1, theme.decor === 'luxury' ? 'rgba(0,0,0,.90)' : 'rgba(255,255,255,.94)');
-    ctx.fillStyle = overlay;
-    ctx.fillRect(0, 900, W, H-900);
+      const botG = ctx.createLinearGradient(0, 1080, 0, H);
+      botG.addColorStop(0, 'rgba(0,0,0,0)');
+      botG.addColorStop(1, 'rgba(0,0,0,0.82)');
+      ctx.fillStyle = botG;
+      ctx.fillRect(0, 1080, W, H - 1080);
 
-    // Magazine name
+      // Red serif VOGUE masthead
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.shadowColor = 'rgba(0,0,0,0.55)';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = '#E11D2E';
+      fitFont(ctx, magTitle.toUpperCase(), 1080, 220, 96, '700', '"Playfair Display", Georgia, "Times New Roman", serif');
+      ctx.fillText(magTitle.toUpperCase(), W / 2, 46);
+      ctx.shadowBlur = 0;
+      ctx.textAlign = 'right';
+      ctx.font = '600 34px "Playfair Display", Georgia, serif';
+      ctx.fillStyle = '#E11D2E';
+      ctx.fillText(nameTxt || 'Magazine', W - 76, 256);
+      ctx.restore();
+
+      // Left column editorial callouts
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.72)';
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = '#E11D2E';
+      ctx.font = '800 50px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, dateTxt, 58, 430, 340, 56, 2, 'left');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 32px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t1, 58, 560, 330, 40, 3, 'left');
+
+      ctx.fillStyle = '#E11D2E';
+      ctx.font = '800 62px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, headline, 58, 860, 360, 68, 4, 'left');
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 30px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, subheadline, 58, 1280, 360, 38, 4, 'left');
+
+      // Right column callouts
+      ctx.fillStyle = '#E11D2E';
+      ctx.font = '800 46px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, t2, W - 58, 820, 340, 52, 2, 'right');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 30px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t3, W - 58, 955, 330, 38, 3, 'right');
+      ctx.restore();
+
+      drawBarcodeBox(ctx, 56, H - 156, 224, 108, 'rgba(255,255,255,0.92)', '#111111');
+      return;
+    }
+
+    // ── 2. BRIDE TO BE WEDDING ──
+    if (d === 'bride') {
+      const topG = ctx.createLinearGradient(0, 0, 0, 360);
+      topG.addColorStop(0, 'rgba(248,242,233,0.88)');
+      topG.addColorStop(1, 'rgba(248,242,233,0)');
+      ctx.fillStyle = topG;
+      ctx.fillRect(0, 0, W, 360);
+
+      const botG = ctx.createLinearGradient(0, 1240, 0, H);
+      botG.addColorStop(0, 'rgba(248,242,233,0)');
+      botG.addColorStop(1, 'rgba(246,239,230,0.88)');
+      ctx.fillStyle = botG;
+      ctx.fillRect(0, 1240, W, H - 1240);
+
+      // Condensed champagne-gold masthead
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#A8895C';
+      fitFont(ctx, magTitle.toUpperCase(), 1090, 186, 86, '700', '"Bebas Neue", Oswald, Impact, sans-serif');
+      ctx.fillText(magTitle.toUpperCase(), W / 2, 46);
+      ctx.textAlign = 'right';
+      ctx.font = '700 34px "Playfair Display", Georgia, serif';
+      ctx.fillStyle = '#8C6D46';
+      ctx.fillText(nameTxt || 'Magazine', W - 74, 228);
+      ctx.restore();
+
+      // Left romantic copy
+      ctx.save();
+      ctx.shadowColor = 'rgba(255,255,255,0.85)';
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = '#9C7E54';
+      ctx.font = '800 52px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, dateTxt, 56, 520, 340, 56, 2, 'left');
+      ctx.fillStyle = '#3F352B';
+      ctx.font = '700 28px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t1, 56, 650, 320, 36, 3, 'left');
+
+      ctx.fillStyle = '#9C7E54';
+      ctx.font = '800 60px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, headline, 56, 980, 360, 66, 3, 'left');
+      ctx.fillStyle = '#3F352B';
+      ctx.font = '700 28px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, subheadline, 56, 1220, 360, 36, 4, 'left');
+
+      // Right copy
+      ctx.fillStyle = '#9C7E54';
+      ctx.font = '800 44px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, t2, W - 56, 840, 320, 50, 2, 'right');
+      ctx.fillStyle = '#3F352B';
+      ctx.font = '800 40px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, t3, W - 56, 1140, 320, 46, 3, 'right');
+      ctx.restore();
+
+      drawBarcodeBox(ctx, 56, H - 154, 224, 108, 'rgba(255,255,255,0.9)', '#3F352B');
+      return;
+    }
+
+    // ── 3. TIME PERSON OF THE YEAR ──
+    if (d === 'time') {
+      const topG = ctx.createLinearGradient(0, 54, 0, 480);
+      topG.addColorStop(0, 'rgba(0,0,0,0.82)');
+      topG.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = topG;
+      ctx.fillRect(54, 54, W - 108, 426);
+
+      const botG = ctx.createLinearGradient(0, 1260, 0, H - 54);
+      botG.addColorStop(0, 'rgba(0,0,0,0)');
+      botG.addColorStop(1, 'rgba(0,0,0,0.84)');
+      ctx.fillStyle = botG;
+      ctx.fillRect(54, 1260, W - 108, H - 54 - 1260);
+
+      // Iconic thick red border + crisp white inner pinstripe
+      ctx.save();
+      ctx.strokeStyle = '#DC2626';
+      ctx.lineWidth = 54;
+      ctx.strokeRect(27, 27, W - 54, H - 54);
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(56, 56, W - 112, H - 112);
+
+      // Eyebrow + TIME serif masthead
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '600 48px "Playfair Display", Georgia, serif';
+      ctx.fillText(dateTxt || 'PERSON of the YEAR', W / 2, 82);
+
+      ctx.fillStyle = '#DC2626';
+      ctx.shadowColor = 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = 14;
+      fitFont(ctx, magTitle.toUpperCase(), 960, 235, 110, '700', '"Playfair Display", Georgia, "Times New Roman", serif');
+      ctx.fillText(magTitle.toUpperCase(), W / 2, 138);
+      ctx.shadowBlur = 0;
+
+      // Bottom-left quote/headline block
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'italic 700 38px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, `"${headline}"`, 96, H - 320, 680, 48, 3, 'left');
+      ctx.font = '700 24px Montserrat, "Segoe UI", sans-serif';
+      ctx.fillStyle = '#E5E7EB';
+      drawWrapped(ctx, subheadline, 96, H - 154, 660, 32, 2, 'left');
+      ctx.restore();
+
+      drawBarcodeBox(ctx, W - 304, H - 196, 210, 106, '#FFFFFF', '#111111');
+      return;
+    }
+
+    // ── 4. NEWSTYLE EDITORIAL ──
+    if (d === 'newstyle') {
+      // Solid black top masthead header
+      ctx.save();
+      ctx.fillStyle = '#070A10';
+      ctx.fillRect(0, 0, W, 224);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      fitFont(ctx, magTitle.toUpperCase(), 1060, 178, 86, '800', '"Bebas Neue", Oswald, Impact, sans-serif');
+      ctx.fillText(magTitle.toUpperCase(), W / 2, 18);
+
+      // Cyan edition bar
+      ctx.fillStyle = '#38BDF8';
+      ctx.fillRect(0, 198, W, 6);
+      ctx.font = '700 26px Montserrat, "Segoe UI", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(dateTxt || 'www.lux-photo.web.id', 48, 168);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 24px Montserrat, "Segoe UI", sans-serif';
+      ctx.fillText((nameTxt || 'MAGAZINE').toUpperCase(), W - 48, 168);
+      ctx.restore();
+
+      // Subtle side readability vignette
+      const botG = ctx.createLinearGradient(0, 1180, 0, H);
+      botG.addColorStop(0, 'rgba(7,10,16,0)');
+      botG.addColorStop(1, 'rgba(7,10,16,0.82)');
+      ctx.fillStyle = botG;
+      ctx.fillRect(0, 1180, W, H - 1180);
+
+      // Expressive italic/script callouts left & right
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 58px "Dancing Script", Georgia, cursive';
+      drawWrapped(ctx, t1, 52, 540, 380, 62, 3, 'left');
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = '700 52px "Dancing Script", Georgia, cursive';
+      drawWrapped(ctx, t2, 52, 920, 380, 56, 3, 'left');
+
+      ctx.fillStyle = '#FACC15';
+      ctx.font = '700 62px "Dancing Script", Georgia, cursive';
+      drawWrapped(ctx, headline, W - 52, 960, 420, 66, 2, 'right');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 28px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, subheadline, W - 52, 1130, 400, 36, 3, 'right');
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = '800 28px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t3.toUpperCase(), W - 52, 620, 340, 36, 2, 'right');
+      ctx.restore();
+
+      drawBarcodeBox(ctx, 52, H - 152, 220, 106, 'rgba(255,255,255,0.92)', '#070A10');
+      return;
+    }
+
+    // ── 5. PHOTOBOOTH PARTY MAGAZINE ──
+    if (d === 'photobooth') {
+      // Crisp white top header band
+      ctx.save();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, 256);
+
+      // Warm orange script masthead
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#EA580C';
+      fitFont(ctx, magTitle, 1040, 168, 84, '700', '"Dancing Script", Georgia, cursive');
+      ctx.fillText(magTitle, W / 2, 18);
+
+      // Signature green horizontal accent rule
+      ctx.fillStyle = '#22C55E';
+      ctx.fillRect(62, 196, W - 124, 8);
+      ctx.fillStyle = '#EA580C';
+      ctx.font = '700 32px "Dancing Script", Georgia, cursive';
+      ctx.textAlign = 'left';
+      ctx.fillText(dateTxt || 'Now on the web', 66, 212);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#DC2626';
+      ctx.font = '800 30px "Playfair Display", Georgia, serif';
+      ctx.fillText(nameTxt || 'Magazine', W - 66, 212);
+      ctx.restore();
+
+      // Side callouts in bright party orange + white
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.8)';
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = '#FB923C';
+      ctx.font = '900 44px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t1, 50, 310, 420, 50, 2, 'left');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 28px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t2, 50, 426, 360, 36, 3, 'left');
+
+      ctx.fillStyle = '#FB923C';
+      ctx.font = '900 54px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, headline, 50, 900, 380, 60, 3, 'left');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 28px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, subheadline, 50, 1150, 380, 36, 3, 'left');
+
+      ctx.fillStyle = '#FB923C';
+      ctx.font = '900 42px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t3, W - 50, 900, 360, 48, 3, 'right');
+      ctx.restore();
+
+      // Bottom colorful neon party panel strip + white barcode banner
+      ctx.save();
+      const stripY = H - 230;
+      const stripColors = ['#EC4899', '#F97316', '#EAB308', '#06B6D4', '#A855F7'];
+      const bw = 112;
+      const startX = W - 50 - bw * stripColors.length;
+      stripColors.forEach((col, i) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(startX + i * bw, stripY, bw - 8, 180);
+        // Subtle party silhouette figure inside each color tile
+        ctx.fillStyle = 'rgba(15,15,20,0.72)';
+        ctx.beginPath();
+        ctx.arc(startX + i * bw + (bw - 8) / 2, stripY + 46, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(startX + i * bw + 26, stripY + 180);
+        ctx.lineTo(startX + i * bw + 38, stripY + 72);
+        ctx.lineTo(startX + i * bw + 66, stripY + 72);
+        ctx.lineTo(startX + i * bw + 78, stripY + 180);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      // White bottom-left barcode + red promo tag
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, H - 152, startX - 18, 152);
+      drawBarcodeBox(ctx, 26, H - 134, 200, 102, '#FFFFFF', '#111111');
+      ctx.fillStyle = '#DC2626';
+      ctx.fillRect(240, H - 134, startX - 278, 38);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 20px Montserrat, "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('GREAT PHOTOS!', 240 + (startX - 278) / 2, H - 115);
+      ctx.fillStyle = '#111111';
+      ctx.font = '800 22px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, 'Check out our snaps & share!', 244, H - 84, startX - 286, 26, 2, 'left');
+      ctx.restore();
+      return;
+    }
+
+    // ── 6. BOHEMIAN DREAM (BOHO FLORAL) ──
+    if (d === 'bohemian') {
+      const topG = ctx.createLinearGradient(0, 0, 0, 420);
+      topG.addColorStop(0, 'rgba(22,17,14,0.86)');
+      topG.addColorStop(1, 'rgba(22,17,14,0)');
+      ctx.fillStyle = topG;
+      ctx.fillRect(0, 0, W, 420);
+
+      const botG = ctx.createLinearGradient(0, 1260, 0, H);
+      botG.addColorStop(0, 'rgba(22,17,14,0)');
+      botG.addColorStop(1, 'rgba(22,17,14,0.88)');
+      ctx.fillStyle = botG;
+      ctx.fillRect(0, 1260, W, H - 1260);
+
+      drawFairyLights(ctx);
+
+      // Golden boho script masthead + floral cluster
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.shadowColor = 'rgba(0,0,0,0.75)';
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = '#E8C68E';
+      fitFont(ctx, magTitle, 1060, 146, 72, '700', '"Dancing Script", Georgia, cursive');
+      ctx.fillText(magTitle, W / 2, 74);
+      ctx.shadowBlur = 0;
+      ctx.textAlign = 'right';
+      ctx.font = 'italic 700 34px "Playfair Display", Georgia, serif';
+      ctx.fillStyle = '#F5E6D3';
+      ctx.fillText(nameTxt || 'Magazine', W - 74, 220);
+      ctx.restore();
+
+      drawFlowerCluster(ctx, W / 2, 245, 1.35);
+
+      // Boho left & right script callouts
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.8)';
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = '#E8C68E';
+      ctx.font = '700 54px "Dancing Script", Georgia, cursive';
+      drawWrapped(ctx, t1, 56, 480, 360, 58, 2, 'left');
+      ctx.fillStyle = '#F5E6D3';
+      ctx.font = '600 28px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, t2, 56, 610, 340, 36, 3, 'left');
+
+      ctx.fillStyle = '#E8C68E';
+      ctx.font = '700 58px "Dancing Script", Georgia, cursive';
+      drawWrapped(ctx, headline, 56, 980, 380, 62, 3, 'left');
+
+      ctx.fillStyle = '#F5E6D3';
+      ctx.font = 'italic 700 34px "Playfair Display", Georgia, serif';
+      drawWrapped(ctx, subheadline, W - 56, 1140, 380, 42, 4, 'right');
+      ctx.fillStyle = '#E8C68E';
+      ctx.font = '700 30px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t3, W - 56, 1040, 340, 36, 2, 'right');
+      ctx.restore();
+
+      // Floral bottom tapestry border + corner bouquets
+      ctx.save();
+      const bGrad = ctx.createLinearGradient(0, H - 86, W, H);
+      bGrad.addColorStop(0, '#9D4EDD');
+      bGrad.addColorStop(0.35, '#D4AF37');
+      bGrad.addColorStop(0.7, '#E07A5F');
+      bGrad.addColorStop(1, '#81B29A');
+      ctx.fillStyle = bGrad;
+      ctx.fillRect(0, H - 72, W, 72);
+      ctx.fillStyle = 'rgba(255,248,236,0.22)';
+      ctx.fillRect(0, H - 76, W, 6);
+      ctx.restore();
+      drawFlowerCluster(ctx, 130, H - 108, 1.8);
+      drawFlowerCluster(ctx, W - 120, H - 90, 1.3);
+      return;
+    }
+
+    // ── 7. NATIONAL TRAVEL (YELLOW FRAME DOCUMENTARY) ──
+    if (d === 'natgeo') {
+      const topG = ctx.createLinearGradient(0, 66, 0, 380);
+      topG.addColorStop(0, 'rgba(0,0,0,0.72)');
+      topG.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = topG;
+      ctx.fillRect(66, 66, W - 132, 314);
+
+      const botG = ctx.createLinearGradient(0, 1160, 0, H - 66);
+      botG.addColorStop(0, 'rgba(0,0,0,0)');
+      botG.addColorStop(1, 'rgba(0,0,0,0.88)');
+      ctx.fillStyle = botG;
+      ctx.fillRect(66, 1160, W - 132, H - 66 - 1160);
+
+      // Iconic thick golden-yellow documentary border
+      ctx.save();
+      ctx.strokeStyle = '#FACC15';
+      ctx.lineWidth = 66;
+      ctx.strokeRect(33, 33, W - 66, H - 66);
+
+      // Masthead
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#FFFFFF';
+      fitFont(ctx, magTitle.toUpperCase(), 980, 118, 60, '900', 'Montserrat, "Segoe UI", sans-serif');
+      ctx.fillText(magTitle.toUpperCase(), W / 2, 98);
+
+      // Date / Explorer bar
+      ctx.fillStyle = '#FACC15';
+      ctx.font = '800 26px Montserrat, "Segoe UI", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(dateTxt.toUpperCase(), 104, 240);
+      ctx.textAlign = 'right';
+      ctx.fillText(nameTxt.toUpperCase(), W - 104, 240);
+
+      // Bottom documentary headline with yellow vertical bar
+      ctx.fillStyle = '#FACC15';
+      ctx.fillRect(102, 1280, 12, 210);
+      ctx.fillStyle = '#FFFFFF';
+      fitFont(ctx, headline.toUpperCase(), 920, 74, 42, '900', 'Montserrat, "Segoe UI", sans-serif');
+      drawWrapped(ctx, headline.toUpperCase(), 134, 1278, 920, 78, 2, 'left');
+      ctx.fillStyle = '#E5E7EB';
+      ctx.font = '600 30px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, subheadline, 134, 1446, 680, 38, 2, 'left');
+
+      // Right mini teasers
+      ctx.fillStyle = '#FACC15';
+      ctx.font = '800 24px Montserrat, "Segoe UI", sans-serif';
+      ctx.fillText(`▪ ${t1.toUpperCase()}`, 104, 1560);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(`▪ ${t2.toUpperCase()}`, 104, 1600);
+      ctx.restore();
+
+      drawBarcodeBox(ctx, W - 308, H - 208, 206, 102, '#FFFFFF', '#111111');
+      return;
+    }
+
+    // ── 8. ROLLING BEAT (MUSIC & ROCK CULTURE) ──
+    if (d === 'rolling') {
+      const topG = ctx.createLinearGradient(0, 0, 0, 390);
+      topG.addColorStop(0, 'rgba(18,8,12,0.84)');
+      topG.addColorStop(1, 'rgba(18,8,12,0)');
+      ctx.fillStyle = topG;
+      ctx.fillRect(0, 0, W, 390);
+
+      const botG = ctx.createLinearGradient(0, 1150, 0, H);
+      botG.addColorStop(0, 'rgba(18,8,12,0)');
+      botG.addColorStop(1, 'rgba(18,8,12,0.92)');
+      ctx.fillStyle = botG;
+      ctx.fillRect(0, 1150, W, H - 1150);
+
+      // Retro 3D shadowed rock masthead
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      const rSize = fitFont(ctx, magTitle.toUpperCase(), 1060, 166, 76, '900', '"Playfair Display", Georgia, serif');
+      ctx.font = `900 ${rSize}px "Playfair Display", Georgia, serif`;
+      ctx.fillStyle = '#FACC15';
+      ctx.fillText(magTitle.toUpperCase(), W / 2 + 8, 66);
+      ctx.fillStyle = '#E11D48';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 5;
+      ctx.strokeText(magTitle.toUpperCase(), W / 2, 58);
+      ctx.fillText(magTitle.toUpperCase(), W / 2, 58);
+
+      // Circular sticker badge top-right
+      ctx.save();
+      ctx.translate(W - 150, 345);
+      ctx.rotate(0.14);
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath();
+      ctx.arc(0, 0, 96, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.fillStyle = '#111111';
+      ctx.font = '900 24px Montserrat, "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      drawWrapped(ctx, (nameTxt || 'SPECIAL ISSUE').toUpperCase(), 0, -24, 150, 28, 2, 'center');
+      ctx.restore();
+
+      // Tilted highlighter-tape callouts
+      const drawTape = (txt, x, y, bg, fg, rot) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.font = '900 32px "Bebas Neue", Oswald, Impact, sans-serif';
+        const tw = Math.min(420, ctx.measureText(txt).width + 40);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, tw, 52);
+        ctx.fillStyle = fg;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(txt, 18, 28);
+        ctx.restore();
+      };
+      drawTape(t1.toUpperCase(), 52, 420, '#E11D48', '#FFFFFF', -0.04);
+      drawTape(t2.toUpperCase(), 52, 500, '#FACC15', '#111111', 0.03);
+      drawTape(t3.toUpperCase(), 52, 580, '#FFFFFF', '#111111', -0.02);
+
+      // Loud bottom headline
+      ctx.fillStyle = '#FACC15';
+      ctx.font = '900 26px Montserrat, "Segoe UI", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(dateTxt.toUpperCase(), 62, 1260);
+      ctx.fillStyle = '#FFFFFF';
+      fitFont(ctx, headline.toUpperCase(), 800, 96, 48, '900', '"Bebas Neue", Oswald, Impact, sans-serif');
+      drawWrapped(ctx, headline.toUpperCase(), 60, 1300, 820, 94, 3, 'left');
+      ctx.fillStyle = '#E5E7EB';
+      ctx.font = '700 30px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, subheadline, 62, 1595, 780, 38, 2, 'left');
+      ctx.restore();
+
+      drawBarcodeBox(ctx, W - 274, H - 166, 214, 108, '#FFFFFF', '#111111');
+      return;
+    }
+
+    // ── 9. FORBES ICON (EXECUTIVE / POWER PORTRAIT) ──
+    if (d === 'forbes') {
+      const topG = ctx.createLinearGradient(0, 0, 0, 380);
+      topG.addColorStop(0, 'rgba(11,19,43,0.88)');
+      topG.addColorStop(1, 'rgba(11,19,43,0)');
+      ctx.fillStyle = topG;
+      ctx.fillRect(0, 0, W, 380);
+
+      const botG = ctx.createLinearGradient(0, 1100, 0, H);
+      botG.addColorStop(0, 'rgba(11,19,43,0)');
+      botG.addColorStop(1, 'rgba(11,19,43,0.92)');
+      ctx.fillStyle = botG;
+      ctx.fillRect(0, 1100, W, H - 1100);
+
+      // Classic prestigious serif masthead + gold hairline
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#FFFFFF';
+      fitFont(ctx, magTitle, 1060, 210, 96, '700', '"Playfair Display", Georgia, serif');
+      ctx.fillText(magTitle, W / 2, 42);
+
+      ctx.fillStyle = '#D4AF37';
+      ctx.fillRect(68, 268, W - 136, 4);
+      ctx.font = '800 24px Montserrat, "Segoe UI", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(dateTxt.toUpperCase(), 68, 286);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(t1.toUpperCase(), W - 68, 286);
+
+      // Gold "30 UNDER 30" executive ribbon pill
+      ctx.fillStyle = '#D4AF37';
+      drawRoundRect(ctx, 68, 1140, 320, 56, 8);
+      ctx.fill();
+      ctx.fillStyle = '#0B132B';
+      ctx.font = '900 28px Montserrat, "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText((nameTxt || '30 UNDER 30').toUpperCase(), 228, 1168);
+
+      // Authoritative bottom headline
+      ctx.fillStyle = '#FFFFFF';
+      fitFont(ctx, headline.toUpperCase(), 800, 82, 44, '700', '"Playfair Display", Georgia, serif');
+      drawWrapped(ctx, headline.toUpperCase(), 68, 1222, 820, 86, 3, 'left');
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '600 30px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, subheadline, 68, 1500, 780, 38, 3, 'left');
+
+      // Right mini callouts
+      ctx.fillStyle = '#D4AF37';
+      ctx.font = '800 26px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t2.toUpperCase(), W - 68, 520, 300, 34, 2, 'right');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 24px Montserrat, "Segoe UI", sans-serif';
+      drawWrapped(ctx, t3, W - 68, 596, 300, 32, 2, 'right');
+      ctx.restore();
+
+      drawBarcodeBox(ctx, W - 278, H - 164, 210, 106, '#FFFFFF', '#0B132B');
+      return;
+    }
+
+    // ── 10. TOKYO POP ZINE (Y2K / STREET FASHION) ──
+    const topG = ctx.createLinearGradient(0, 0, 0, 360);
+    topG.addColorStop(0, 'rgba(255,240,247,0.88)');
+    topG.addColorStop(1, 'rgba(255,240,247,0)');
+    ctx.fillStyle = topG;
+    ctx.fillRect(0, 0, W, 360);
+
+    const botG = ctx.createLinearGradient(0, 1220, 0, H);
+    botG.addColorStop(0, 'rgba(255,240,247,0)');
+    botG.addColorStop(1, 'rgba(255,240,247,0.92)');
+    ctx.fillStyle = botG;
+    ctx.fillRect(0, 1220, W, H - 1220);
+
     ctx.save();
+    // Playful outlined pop masthead
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.fillStyle = c.text;
-    const titleFamily = theme.decor === 'luxury' ? 'Georgia, Times New Roman, serif' : 'Segoe UI, system-ui, sans-serif';
-    fitFont(ctx, t.magazineName, 1080, theme.decor === 'luxury' ? 150 : 132, 64, '950', titleFamily);
-    ctx.fillText((t.magazineName || '').toUpperCase(), W/2, 70);
+    const pSize = fitFont(ctx, magTitle.toUpperCase(), 1040, 176, 84, '900', 'Montserrat, "Segoe UI", sans-serif');
+    ctx.font = `900 ${pSize}px Montserrat, "Segoe UI", sans-serif`;
+    ctx.lineWidth = 18;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.strokeText(magTitle.toUpperCase(), W / 2, 48);
+    ctx.fillStyle = '#EC4899';
+    ctx.fillText(magTitle.toUpperCase(), W / 2, 48);
+
+    // Colorful sticker pills
+    const drawStickerPill = (txt, x, y, bg, fg, rot) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.font = '900 28px Montserrat, "Segoe UI", sans-serif';
+      const pw2 = Math.min(420, ctx.measureText(txt).width + 42);
+      ctx.fillStyle = bg;
+      drawRoundRect(ctx, 0, 0, pw2, 54, 27);
+      ctx.fill();
+      ctx.strokeStyle = '#1E1B4B';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.fillStyle = fg;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(txt, 20, 28);
+      ctx.restore();
+    };
+    drawStickerPill(t1, 52, 340, '#FDE047', '#1E1B4B', -0.05);
+    drawStickerPill(t2, 52, 422, '#38BDF8', '#FFFFFF', 0.04);
+    drawStickerPill(t3, W - 330, 340, '#EC4899', '#FFFFFF', 0.06);
+
+    // Vertical zine edition ribbon on right edge
+    ctx.fillStyle = '#1E1B4B';
+    drawRoundRect(ctx, W - 92, 560, 56, 360, 28);
+    ctx.fill();
+    ctx.save();
+    ctx.translate(W - 64, 740);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = '#FDE047';
+    ctx.font = '900 24px Montserrat, "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`${dateTxt.toUpperCase()} · ${nameTxt.toUpperCase()}`, 0, 0);
     ctx.restore();
 
-    // Date + name
-    ctx.save();
-    ctx.fillStyle = c.text;
-    ctx.globalAlpha = .82;
-    ctx.font = '900 28px Segoe UI, system-ui, sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText((t.date || '').toUpperCase(), 68, 245);
-    ctx.textAlign = 'right';
-    ctx.fillText((t.name || '').toUpperCase(), W-68, 245);
+    // Pop headline bottom-left
+    ctx.fillStyle = '#1E1B4B';
+    fitFont(ctx, headline.toUpperCase(), 800, 82, 44, '900', 'Montserrat, "Segoe UI", sans-serif');
+    drawWrapped(ctx, headline.toUpperCase(), 58, 1280, 820, 86, 3, 'left');
+    ctx.fillStyle = '#EC4899';
+    ctx.font = '800 32px Montserrat, "Segoe UI", sans-serif';
+    drawWrapped(ctx, subheadline, 60, 1560, 780, 40, 2, 'left');
     ctx.restore();
 
-    // Teasers
+    // Tilted barcode sticker
     ctx.save();
-    ctx.fillStyle = c.accent;
-    ctx.font = '900 32px Segoe UI, system-ui, sans-serif';
-    const teasers = [t.teaser1, t.teaser2, t.teaser3].filter(Boolean);
-    teasers.forEach((teaser, i) => {
-      const y = 390 + i*158;
-      ctx.fillStyle = i % 2 ? c.text : c.accent;
-      ctx.globalAlpha = .92;
-      drawWrapped(ctx, teaser.toUpperCase(), i%2 ? 755 : 70, y, 360, 36, 2, 'left');
-    });
-    ctx.restore();
-
-    // Headline
-    ctx.save();
-    ctx.fillStyle = c.text;
-    const hFamily = theme.decor === 'luxury' ? 'Georgia, Times New Roman, serif' : 'Segoe UI, system-ui, sans-serif';
-    fitFont(ctx, t.headline, 1040, 96, 44, '950', hFamily);
-    const hLines = wrapLines(ctx, (t.headline || '').toUpperCase(), 1040, 3);
-    ctx.textAlign = 'left';
-    hLines.forEach((line, i) => ctx.fillText(line, 70, 1260 + i*104));
-    ctx.fillStyle = c.accent;
-    ctx.font = '850 35px Segoe UI, system-ui, sans-serif';
-    drawWrapped(ctx, t.subheadline, 74, 1530, 900, 42, 2);
-    drawBarcode(ctx, 70, 1682, 185, 58, c.text);
-    ctx.textAlign = 'right';
-    ctx.font = '900 24px Segoe UI, system-ui, sans-serif';
-    ctx.fillText('4R COVER EDITION', W-70, 1700);
-    ctx.restore();
-
-    drawForegroundDecor(ctx, theme);
-  }
-
-  function drawForegroundDecor(ctx, theme) {
-    const c = theme.colors;
-    ctx.save();
-    ctx.fillStyle = c.accent;
-    ctx.strokeStyle = c.accent;
-    ctx.lineWidth = 5;
-    ctx.font = '900 48px Segoe UI, sans-serif';
-    if (['bestie','birthday','soft','kpop'].includes(theme.decor)) {
-      ['✦','♡','★','✧','✿'].forEach((s,i) => {
-        ctx.globalAlpha = .75;
-        ctx.fillText(s, [82,1040,990,130,920][i], [124,360,880,1490,1180][i]);
-      });
-    }
-    if (theme.decor === 'grad') {
-      ctx.strokeRect(62,62,W-124,H-124);
-      ctx.fillText('★', 80, 1680);
-    }
-    if (theme.decor === 'travel') {
-      ctx.font = '900 34px Segoe UI, sans-serif';
-      ctx.fillText('POSTCARD', 76, 118);
-      ctx.strokeRect(890, 105, 210, 130);
-    }
+    ctx.translate(W - 280, H - 170);
+    ctx.rotate(-0.04);
+    ctx.strokeStyle = '#EC4899';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(-4, -4, 218, 114);
+    drawBarcodeBox(ctx, 0, 0, 210, 106, '#FFFFFF', '#1E1B4B');
     ctx.restore();
   }
 
@@ -791,16 +1436,16 @@ function drawNewspaperDecor(ctx, theme) {
   const BILINGUAL_DEFAULTS = {
     magazine: {
       id: {
-        bestie: { magazineName:'BESTIE MAG', headline:'duo rusuh yang selalu jadi legenda', subheadline:'ketawa, chaos, tapi tetap gemes maksimal', name:'tim anti jaim', date:'EDISI BESTIE 2026', teaser1:'fit check paling niat', teaser2:'memori wajib dicetak', teaser3:'vibes: tidak tertandingi' },
-        couple: { magazineName:'LOVE ISSUE', headline:'dua hati, satu cerita lucu', subheadline:'sedikit bucin, banyak gemesnya', name:'couple spotlight', date:'EDISI SAYANG', teaser1:'couple paling niat', teaser2:'momen manis only', teaser3:'romance edit' },
-        family: { magazineName:'FAMILY JOURNAL', headline:'rumah itu tempat kita kumpul', subheadline:'momen hangat yang layak dipajang', name:'family edition', date:'EDISI KELUARGA', teaser1:'hari keluarga', teaser2:'kecil momennya besar sayangnya', teaser3:'bareng-bareng lebih seru' },
-        main: { magazineName:'ICON', headline:'hari ini auranya mahal', subheadline:'main character energy tercetak jelas', name:'cover star', date:'THE CONFIDENCE ISSUE', teaser1:'percaya diri naik 200%', teaser2:'style report', teaser3:'satu pose langsung iconic' },
-        grad: { magazineName:'GRAD ISSUE', headline:'akhirnya sampai juga di sini', subheadline:'kerja keras, drama, dan bangga jadi satu', name:'achievement unlocked', date:'EDISI BANGGA', teaser1:'achievement unlocked', teaser2:'momen paling proud', teaser3:'chapter baru dimulai' },
-        birthday: { magazineName:'BIRTHDAY STAR', headline:'hari ini semua tentang kamu', subheadline:'umur nambah, pesona juga ikut naik', name:'birthday edition', date:'PARTY ISSUE', teaser1:'birthday mood', teaser2:'wish list inside', teaser3:'party edition' },
-        kpop: { magazineName:'IDOL ZINE', headline:'era baru telah debut', subheadline:'visual hari ini tidak bisa dibantah', name:'debut team', date:'DEBUT ISSUE', teaser1:'comeback ready', teaser2:'visual of the day', teaser3:'stage presence: 100%' },
-        luxury: { magazineName:'LUXE', headline:'elegan tanpa banyak usaha', subheadline:'diam-diam mahal, terang-terangan iconic', name:'luxury edit', date:'EVENING ISSUE', teaser1:'luxury edit', teaser2:'timeless style', teaser3:'evening issue' },
-        travel: { magazineName:'TRAVEL NOTE', headline:'hari yang pantas jadi kenangan', subheadline:'petualangan kecil, ceritanya panjang', name:'postcard moment', date:'DESTINASI HARI INI', teaser1:'travel diary', teaser2:'today’s destination', teaser3:'postcard moment' },
-        softlife: { magazineName:'SOFT LIFE', headline:'romantisasi hal kecil dulu', subheadline:'momen dreamy dalam ukuran 4R', name:'soft mood', date:'DREAMY ISSUE', teaser1:'soft mood', teaser2:'pretty little things', teaser3:'gentle days' }
+        vogue: { magazineName:'VOGUE', headline:'Gaya Pesta Paling Ikonik', subheadline:'Momen meriah penuh gaya yang pantas masuk halaman utama.', name:'Magazine', date:'TAMPIL TERBAIK!', teaser1:'Tamu tampil memukau malam ini!', teaser2:'Pose Sempurna!', teaser3:'Kenangan indah sepanjang masa' },
+        bride: { magazineName:'BRIDE TO BE', headline:'Klasik & Romantis!', subheadline:'Momen terindah para tamu & pasangan diabadikan hari ini.', name:'Magazine', date:'HARI SPESIAL!', teaser1:'Cerita cinta penuh kehangatan', teaser2:'Pose Sempurna!', teaser3:'Kenangan Abadi!' },
+        time: { magazineName:'TIME', headline:'Satu potret monokrom yang terlalu ikonik untuk dilupakan.', subheadline:'Kisah di balik bintang sampul paling berkesan tahun ini.', name:'EDISI KHUSUS', date:'PERSON of the YEAR', teaser1:'Liputan Eksklusif', teaser2:'Potret Ikonik', teaser3:'Edisi Kolektor' },
+        newstyle: { magazineName:'NEWSTYLE', headline:'Acara Paling Seru!', subheadline:'Kenangan keren malam ini — berani, stylish, tak terlupakan.', name:'MAGAZINE', date:'www.lux-photo.web.id', teaser1:'Gaya Baru, Foto Keren!', teaser2:'Berani Tampil Beda', teaser3:'Vibes Paling Pecah' },
+        photobooth: { magazineName:'Photobooth', headline:'Bikin Kenangan SEUMUR HIDUP!', subheadline:'Pesta makin meriah dengan hasil foto instan paling seru!', name:'Magazine', date:'Tersedia di web', teaser1:'Foto Keren Setiap Saat!', teaser2:'Semua tamu betah foto!', teaser3:'Spesial untuk setiap acara!' },
+        bohemian: { magazineName:'Bohemian Dream', headline:'Nikmati momen tanpa ragu!', subheadline:'Hal-hal terbaik terjadi di sini — perayaan penuh kehangatan.', name:'Magazine', date:'EDISI BOHO', teaser1:'Jiwa bebas, pesta hangat!', teaser2:'Orang Hebat, Waktu Indah', teaser3:'Momen Golden Hour' },
+        natgeo: { magazineName:'NATIONAL TRAVEL', headline:'MENEMUKAN HARI TERBAIK', subheadline:'Perjalanan visual penuh tawa, destinasi indah, dan teman terbaik.', name:'EDISI EKSPLORER', date:'DESTINASI 2026', teaser1:'SURGA TERSEMBUNYI', teaser2:'CATATAN PERJALANAN', teaser3:'EKSPEDISI RESMI' },
+        rolling: { magazineName:'ROLLING BEAT', headline:'SOUNDTRACK MALAM INI', subheadline:'Tawa keras, energi panggung, dan karisma bintang rock.', name:'EDISI SPESIAL', date:'MUSIK & KULTUR', teaser1:'EKSKLUSIF BACKSTAGE', teaser2:'ENERGI PANGGUNG UTAMA', teaser3:'10 POSE PALING IKONIK' },
+        forbes: { magazineName:'FORBES', headline:'GENERASI IKON BARU', subheadline:'Di balik gaya, percaya diri, dan energi tak terhentikan bintang sampul.', name:'30 UNDER 30', date:'EDISI EKSEKUTIF', teaser1:'DAFTAR PENGARUH 2026', teaser2:'GAYA & KARISMA', teaser3:'PROFIL EKSKLUSIF' },
+        harajuku: { magazineName:'TOKYO POP', headline:'OUTFIT PALING GEMES!', subheadline:'Gaya jalanan, vibes pastel, dan energi main character seharian.', name:'VOL. 26', date:'STREET FASHION ZINE', teaser1:'★ OUTFIT TERBAIK', teaser2:'TREN PASTEL', teaser3:'CETAK TERBATAS!' }
       },
       en: {}
     },

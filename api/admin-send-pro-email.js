@@ -87,16 +87,17 @@ function formatDateTimeID(value) {
 function buildEmailPayload(data) {
   const isExtend = data.actionType === 'extend_pro';
   const email = String(data.email || '').trim().toLowerCase();
-  const boothName = String(data.boothName || '').trim();
-  const greeting = boothName ? `Halo Kak ${boothName},` : 'Halo Kak,';
-  const actionTitle = isExtend ? 'Perpanjangan Paket Pro Berhasil' : 'Paket Pro Anda Sudah Aktif';
+  const rawBoothName = String(data.boothName || '').trim();
+  const hasCustomBoothName = rawBoothName && rawBoothName.toLowerCase() !== 'photobooth';
+  const greeting = hasCustomBoothName ? `Halo Kak ${rawBoothName},` : 'Halo Kak,';
+  const actionTitle = isExtend ? 'Perpanjangan Paket Pro Berhasil' : 'Paket Pro Sudah Aktif!';
   const subject = isExtend
     ? 'Konfirmasi Perpanjangan Paket Pro — LUX Photobooth'
-    : 'Selamat! Paket Pro LUX Photobooth Anda Sudah Aktif';
+    : 'Paket Pro LUX Photobooth Sudah Aktif!';
 
   const intro = isExtend
-    ? 'Terima kasih telah memperpanjang langganan paket Pro LUX Photobooth! Masa aktif Pro untuk akun kakak sudah berhasil kami perpanjang.'
-    : 'Selamat! Akun LUX Photobooth kakak kini sudah resmi aktif dengan paket Pro. Sekarang kakak bisa menggunakan seluruh fitur Pro untuk kebutuhan booth dan event.';
+    ? 'Terima kasih telah memperpanjang langganan paket Pro LUX Photobooth! Masa aktif Pro untuk akun Kakak sudah berhasil diperbarui.'
+    : 'Selamat! Akun LUX Photobooth Kakak kini sudah resmi aktif dengan paket Pro. Seluruh fitur Pro sekarang siap digunakan untuk kebutuhan booth dan event.';
 
   const previousDaysLeft = Number(data.previousDaysLeft || 0);
   const newDaysLeft = Number(data.newDaysLeft || 0);
@@ -104,7 +105,7 @@ function buildEmailPayload(data) {
   const previousStatus = data.wasPro
     ? `Pro aktif (sisa ${previousDaysLeft} hari, s.d. ${formatDateTimeID(data.previousProEndsAt)})`
     : String(data.previousPlanLabel || 'Free');
-  const newStatus = `Sisa ${newDaysLeft} hari (berlaku s.d. ${formatDateTimeID(data.newProEndsAt)})`;
+  const newStatus = `Aktif ${newDaysLeft} hari (berlaku s.d. ${formatDateTimeID(data.newProEndsAt)})`;
   const processedAt = formatDateTimeID(data.performedAt || new Date().toISOString());
 
   const text = [
@@ -112,17 +113,17 @@ function buildEmailPayload(data) {
     '',
     intro,
     '',
-    'Berikut rincian layanan kakak:',
-    `- Akun Email      : ${email || '-'}`,
-    `- Nama Photobooth : ${boothName || '-'}`,
-    `- Paket           : Pro (${durationLabel})`,
-    `- Status Sebelum  : ${previousStatus}`,
-    `- Masa Aktif Baru : ${newStatus}`,
-    `- Waktu Proses    : ${processedAt}`,
+    'Berikut rincian layanan Kakak:',
+    `- Akun Email        : ${email || '-'}`,
+    `- Nama Photobooth   : ${rawBoothName || '-'}`,
+    `- Paket             : Pro (${durationLabel})`,
+    `- Status Sebelumnya : ${previousStatus}`,
+    `- Masa Aktif Baru   : ${newStatus}`,
+    `- Waktu Proses      : ${processedAt}`,
     '',
-    `Silakan login atau refresh halaman LUX Photobooth (${APP_URL}) jika status Pro belum otomatis terbarui.`,
+    `Silakan login atau refresh halaman LUX Photobooth (${APP_URL}) apabila status Pro belum otomatis terbarui.`,
     '',
-    'Jika ada pertanyaan atau kendala seputar fitur Pro, silakan balas email ini ya Kak. Kami siap membantu!',
+    'Jika ada pertanyaan atau kendala seputar fitur Pro, cukup balas email ini ya Kak. Tim kami siap membantu!',
     '',
     'Terima kasih telah mempercayakan LUX Photobooth.',
     '',
@@ -132,9 +133,9 @@ function buildEmailPayload(data) {
 
   const rows = [
     ['Akun Email', email || '-'],
-    ['Nama Photobooth', boothName || '-'],
+    ['Nama Photobooth', rawBoothName || '-'],
     ['Paket', `Pro (${durationLabel})`],
-    ['Status Sebelum', previousStatus],
+    ['Status Sebelumnya', previousStatus],
     ['Masa Aktif Baru', newStatus],
     ['Waktu Proses', processedAt]
   ];
@@ -184,8 +185,8 @@ function buildEmailPayload(data) {
                 </tr>
               </table>
 
-              <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#475569;">Silakan login atau refresh halaman LUX Photobooth jika status Pro belum otomatis terbarui.</p>
-              <p style="margin:0 0 18px;font-size:13px;line-height:1.6;color:#475569;">Jika ada pertanyaan atau kendala seputar fitur Pro, silakan balas email ini ya Kak. Kami siap membantu!</p>
+              <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#475569;">Silakan login atau refresh halaman LUX Photobooth apabila status Pro belum otomatis terbarui.</p>
+              <p style="margin:0 0 18px;font-size:13px;line-height:1.6;color:#475569;">Jika ada pertanyaan atau kendala seputar fitur Pro, cukup balas email ini ya Kak. Tim kami siap membantu!</p>
 
               <p style="margin:0;font-size:13px;line-height:1.6;color:#0f172a;">
                 Terima kasih telah mempercayakan LUX Photobooth.<br>

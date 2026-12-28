@@ -619,7 +619,7 @@
     const after = `Sekarang: Pro aktif, sisa ${r.newDaysLeft} hari, berlaku sampai ${formatDateTimeID(r.newProEndsAt)}`;
 
     return [
-      `Bukti ${actionLabel} Lux Photobooth`,
+      `Bukti ${actionLabel} — LUX Photobooth`,
       ``,
       `Akun Owner       : ${r.email || '-'}`,
       `Nama Photobooth  : ${r.boothName || '-'}`,
@@ -631,7 +631,7 @@
       `Diproses oleh    : ${r.performedByEmail || '-'}`,
       `Waktu proses     : ${formatDateTimeID(r.performedAt)}`,
       ``,
-      `Catatan: bukti ini dibuat otomatis dari CMS Lux Photobooth sebagai bukti perubahan status akun owner.`
+      `Catatan: Bukti ini dibuat otomatis oleh sistem LUX Photobooth sebagai konfirmasi perubahan status akun owner.`
     ].join('\n');
   }
 
@@ -684,15 +684,16 @@
 
   function buildProEmailContent(r) {
     const isExtend = r.actionType === 'extend_pro';
-    const boothName = String(r.boothName || '').trim();
-    const greeting = boothName ? `Halo Kak ${boothName},` : 'Halo Kak,';
+    const rawBoothName = String(r.boothName || '').trim();
+    const hasCustomBoothName = rawBoothName && rawBoothName.toLowerCase() !== 'photobooth';
+    const greeting = hasCustomBoothName ? `Halo Kak ${rawBoothName},` : 'Halo Kak,';
     const subject = isExtend
       ? 'Konfirmasi Perpanjangan Paket Pro — LUX Photobooth'
-      : 'Selamat! Paket Pro LUX Photobooth Anda Sudah Aktif';
+      : 'Paket Pro LUX Photobooth Sudah Aktif!';
 
     const intro = isExtend
-      ? 'Terima kasih telah memperpanjang langganan paket Pro LUX Photobooth! Masa aktif Pro untuk akun kakak sudah berhasil kami perpanjang.'
-      : 'Selamat! Akun LUX Photobooth kakak kini sudah resmi aktif dengan paket Pro. Sekarang kakak bisa menggunakan seluruh fitur Pro untuk kebutuhan booth dan event.';
+      ? 'Terima kasih telah memperpanjang langganan paket Pro LUX Photobooth! Masa aktif Pro untuk akun Kakak sudah berhasil diperbarui.'
+      : 'Selamat! Akun LUX Photobooth Kakak kini sudah resmi aktif dengan paket Pro. Seluruh fitur Pro sekarang siap digunakan untuk kebutuhan booth dan event.';
 
     const previousStatus = r.wasPro
       ? `Pro aktif (sisa ${r.previousDaysLeft} hari, s.d. ${formatDateTimeID(r.previousProEndsAt)})`
@@ -703,17 +704,17 @@
       '',
       intro,
       '',
-      'Berikut rincian layanan kakak:',
-      `- Akun Email      : ${r.email || '-'}`,
-      `- Nama Photobooth : ${boothName || '-'}`,
-      `- Paket           : Pro (${r.durationLabel})`,
-      `- Status Sebelum  : ${previousStatus}`,
-      `- Masa Aktif Baru : Sisa ${r.newDaysLeft} hari (berlaku s.d. ${formatDateTimeID(r.newProEndsAt)})`,
-      `- Waktu Proses    : ${formatDateTimeID(r.performedAt)}`,
+      'Berikut rincian layanan Kakak:',
+      `- Akun Email        : ${r.email || '-'}`,
+      `- Nama Photobooth   : ${rawBoothName || '-'}`,
+      `- Paket             : Pro (${r.durationLabel})`,
+      `- Status Sebelumnya : ${previousStatus}`,
+      `- Masa Aktif Baru   : Aktif ${r.newDaysLeft} hari (berlaku s.d. ${formatDateTimeID(r.newProEndsAt)})`,
+      `- Waktu Proses      : ${formatDateTimeID(r.performedAt)}`,
       '',
-      'Silakan login atau refresh halaman LUX Photobooth (https://lux-photo.web.id) jika status Pro belum otomatis terbarui.',
+      'Silakan login atau refresh halaman LUX Photobooth (https://lux-photo.web.id) apabila status Pro belum otomatis terbarui.',
       '',
-      'Jika ada pertanyaan atau kendala seputar fitur Pro, silakan balas email ini ya Kak. Kami siap membantu!',
+      'Jika ada pertanyaan atau kendala seputar fitur Pro, cukup balas email ini ya Kak. Tim kami siap membantu!',
       '',
       'Terima kasih telah mempercayakan LUX Photobooth.',
       '',
@@ -777,7 +778,7 @@
         throw new Error(data?.error || `HTTP ${res.status}`);
       }
 
-      setProEmailStatus('sent', `Email konfirmasi otomatis terkirim ke ${receipt.email}.`);
+      setProEmailStatus('sent', `Email konfirmasi terkirim ke ${receipt.email}.`);
       if (manual) {
         showToast(`Email konfirmasi terkirim ke ${receipt.email}`, 'success');
       }
@@ -785,7 +786,7 @@
     } catch (err) {
       console.error('sendProReceiptEmail error:', err);
       const errMsg = err?.message || 'Terjadi kesalahan saat mengirim email.';
-      setProEmailStatus('error', `Gagal kirim email otomatis: ${errMsg} (kamu bisa klik Kirim Ulang atau Buka Mailto)`);
+      setProEmailStatus('error', `Gagal kirim email otomatis: ${errMsg} (klik Kirim Ulang Email atau Buka Aplikasi Email)`);
       if (manual) {
         showToast('Gagal kirim email: ' + errMsg, 'error');
       }

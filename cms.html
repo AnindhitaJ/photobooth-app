@@ -628,7 +628,7 @@
 <div class="modal-wrap" id="proReceiptModal">
   <div class="modal-box modal-box-wide">
     <div class="modal-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Bukti Perpanjangan / Aktivasi Pro</div>
-    <div class="modal-sub">Email konfirmasi dikirim otomatis ke owner. Bukti ini juga bisa dicopy, didownload, atau dikirim ulang.</div>
+    <div class="modal-sub">Email konfirmasi dikirim otomatis ke owner. Simpan atau salin bukti di bawah jika diperlukan.</div>
 
     <div class="receipt-email-status" id="proReceiptEmailStatus">Menyiapkan pengiriman email konfirmasi...</div>
 
@@ -656,10 +656,10 @@
     <textarea class="receipt-textarea" id="proReceiptText" readonly></textarea>
 
     <div class="receipt-actions">
-      <button class="receipt-btn secondary" onclick="copyProReceipt()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button>
+      <button class="receipt-btn secondary" onclick="copyProReceipt()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Salin Bukti</button>
       <button class="receipt-btn primary" onclick="downloadProReceipt()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Download PDF</button>
       <button type="button" class="receipt-btn success" id="btnResendProEmail" onclick="resendProReceiptEmail()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Kirim Ulang Email</button>
-      <a class="receipt-btn dark" id="proReceiptEmailLink" href="#" target="_blank" rel="noopener"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Buka Mailto</a>
+      <a class="receipt-btn dark" id="proReceiptEmailLink" href="#" target="_blank" rel="noopener"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Buka Aplikasi Email</a>
     </div>
 
     <div class="modal-actions" style="margin-top:12px">

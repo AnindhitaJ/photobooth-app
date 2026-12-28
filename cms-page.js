@@ -724,6 +724,83 @@
     return { subject, body };
   }
 
+  function setProEmailStatus(state, message) {
+    const el = document.getElementById('proReceiptEmailStatus');
+    const btn = document.getElementById('btnResendProEmail');
+    if (el) {
+      el.className = `receipt-email-status ${state || ''}`.trim();
+      el.textContent = message;
+    }
+    if (btn) {
+      btn.disabled = state === 'sending';
+    }
+  }
+
+  async function sendProReceiptEmail(receipt, { manual = false } = {}) {
+    if (!receipt || !receipt.email) {
+      setProEmailStatus('error', 'Email owner tidak tersedia, tidak bisa mengirim email otomatis.');
+      return false;
+    }
+
+    const session = Auth.getSession();
+    if (!session?.access_token) {
+      setProEmailStatus('error', 'Session admin tidak ditemukan. Silakan login ulang atau pakai tombol Buka Mailto.');
+      return false;
+    }
+
+    setProEmailStatus('sending', `Mengirim email konfirmasi otomatis ke ${receipt.email}...`);
+
+    try {
+      const res = await fetch('/api/admin-send-pro-email', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${session.access_token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          email: receipt.email,
+          boothName: receipt.boothName,
+          actionType: receipt.actionType,
+          wasPro: receipt.wasPro,
+          previousPlanLabel: receipt.previousPlanLabel,
+          previousProEndsAt: receipt.previousProEndsAt,
+          previousDaysLeft: receipt.previousDaysLeft,
+          newProEndsAt: receipt.newProEndsAt,
+          newDaysLeft: receipt.newDaysLeft,
+          durationLabel: receipt.durationLabel,
+          performedAt: receipt.performedAt
+        })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || `HTTP ${res.status}`);
+      }
+
+      setProEmailStatus('sent', `Email konfirmasi otomatis terkirim ke ${receipt.email}.`);
+      if (manual) {
+        showToast(`Email konfirmasi terkirim ke ${receipt.email}`, 'success');
+      }
+      return true;
+    } catch (err) {
+      console.error('sendProReceiptEmail error:', err);
+      const errMsg = err?.message || 'Terjadi kesalahan saat mengirim email.';
+      setProEmailStatus('error', `Gagal kirim email otomatis: ${errMsg} (kamu bisa klik Kirim Ulang atau Buka Mailto)`);
+      if (manual) {
+        showToast('Gagal kirim email: ' + errMsg, 'error');
+      }
+      return false;
+    }
+  }
+
+  async function resendProReceiptEmail() {
+    if (!currentProReceipt) {
+      showToast('Data bukti belum tersedia', 'error');
+      return;
+    }
+    await sendProReceiptEmail(currentProReceipt, { manual: true });
+  }
+
   function showProReceiptModal(receipt) {
     currentProReceipt = receipt;
     const summary = makeProReceiptSummary(receipt);
@@ -745,6 +822,7 @@
     const emailLink = document.getElementById('proReceiptEmailLink');
     emailLink.href = `mailto:${emailTo}?subject=${subject}&body=${body}`;
 
+    setProEmailStatus('sending', `Menyiapkan pengiriman email ke ${receipt.email || '-'}...`);
     document.getElementById('proReceiptModal').classList.add('open');
   }
 
@@ -998,6 +1076,7 @@
       closeProModal();
       showProReceiptModal(receipt);
       showToast(wasPro ? 'Perpanjangan Pro berhasil' : 'Aktivasi Pro berhasil', 'success');
+      sendProReceiptEmail(receipt);
       setTimeout(loadUsers, 800);
     } catch(e) {
       console.error('confirmActivatePro error:', e);

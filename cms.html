@@ -302,7 +302,7 @@
     }
     .receipt-actions {
       display:grid;
-      grid-template-columns:1fr 1fr 1fr;
+      grid-template-columns:1fr 1fr;
       gap:10px;
     }
     .receipt-btn {
@@ -320,9 +320,27 @@
       justify-content:center;
       gap:6px;
     }
+    .receipt-btn:disabled { opacity:0.6; cursor:not-allowed; }
     .receipt-btn.primary { background:linear-gradient(135deg,var(--pink),var(--purple)); color:white; }
     .receipt-btn.secondary { background:#e0f2fe; color:#0369a1; }
+    .receipt-btn.success { background:#dcfce7; color:#15803d; }
     .receipt-btn.dark { background:var(--navy); color:white; }
+    .receipt-email-status {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:12.5px;
+      font-weight:700;
+      padding:10px 13px;
+      border-radius:12px;
+      margin:0 0 12px;
+      border:1.5px solid var(--border);
+      background:var(--bg);
+      color:var(--text2);
+    }
+    .receipt-email-status.sending { background:#eff6ff; border-color:#bfdbfe; color:#1d4ed8; }
+    .receipt-email-status.sent { background:#f0fdf4; border-color:#bbf7d0; color:#15803d; }
+    .receipt-email-status.error { background:#fef2f2; border-color:#fecaca; color:#b91c1c; }
     .receipt-save-status {
       font-size:12px;
       font-weight:750;
@@ -610,7 +628,9 @@
 <div class="modal-wrap" id="proReceiptModal">
   <div class="modal-box modal-box-wide">
     <div class="modal-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Bukti Perpanjangan / Aktivasi Pro</div>
-    <div class="modal-sub">Bukti ini bisa dicopy, didownload, atau dibuka ke draft email owner.</div>
+    <div class="modal-sub">Email konfirmasi dikirim otomatis ke owner. Bukti ini juga bisa dicopy, didownload, atau dikirim ulang.</div>
+
+    <div class="receipt-email-status" id="proReceiptEmailStatus">Menyiapkan pengiriman email konfirmasi...</div>
 
     <div class="receipt-summary" id="proReceiptSummary">—</div>
 
@@ -638,7 +658,8 @@
     <div class="receipt-actions">
       <button class="receipt-btn secondary" onclick="copyProReceipt()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button>
       <button class="receipt-btn primary" onclick="downloadProReceipt()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Download PDF</button>
-      <a class="receipt-btn dark" id="proReceiptEmailLink" href="#" target="_blank" rel="noopener"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Buka Email</a>
+      <button type="button" class="receipt-btn success" id="btnResendProEmail" onclick="resendProReceiptEmail()"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Kirim Ulang Email</button>
+      <a class="receipt-btn dark" id="proReceiptEmailLink" href="#" target="_blank" rel="noopener"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Buka Mailto</a>
     </div>
 
     <div class="modal-actions" style="margin-top:12px">

@@ -8,6 +8,8 @@
     "node": ">=20"
   },
   "scripts": {
+    "dev": "node dev-server.mjs",
+    "start": "node dev-server.mjs",
     "validate": "node -e \"process.exit(0)\""
   },
   "dependencies": {

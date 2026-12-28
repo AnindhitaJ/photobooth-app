@@ -682,6 +682,48 @@
     }
   }
 
+  function buildProEmailContent(r) {
+    const isExtend = r.actionType === 'extend_pro';
+    const boothName = String(r.boothName || '').trim();
+    const greeting = boothName ? `Halo Kak ${boothName},` : 'Halo Kak,';
+    const subject = isExtend
+      ? 'Konfirmasi Perpanjangan Paket Pro — LUX Photobooth'
+      : 'Selamat! Paket Pro LUX Photobooth Anda Sudah Aktif';
+
+    const intro = isExtend
+      ? 'Terima kasih telah memperpanjang langganan paket Pro LUX Photobooth! Masa aktif Pro untuk akun kakak sudah berhasil kami perpanjang.'
+      : 'Selamat! Akun LUX Photobooth kakak kini sudah resmi aktif dengan paket Pro. Sekarang kakak bisa menggunakan seluruh fitur Pro untuk kebutuhan booth dan event.';
+
+    const previousStatus = r.wasPro
+      ? `Pro aktif (sisa ${r.previousDaysLeft} hari, s.d. ${formatDateTimeID(r.previousProEndsAt)})`
+      : r.previousPlanLabel;
+
+    const body = [
+      greeting,
+      '',
+      intro,
+      '',
+      'Berikut rincian layanan kakak:',
+      `- Akun Email      : ${r.email || '-'}`,
+      `- Nama Photobooth : ${boothName || '-'}`,
+      `- Paket           : Pro (${r.durationLabel})`,
+      `- Status Sebelum  : ${previousStatus}`,
+      `- Masa Aktif Baru : Sisa ${r.newDaysLeft} hari (berlaku s.d. ${formatDateTimeID(r.newProEndsAt)})`,
+      `- Waktu Proses    : ${formatDateTimeID(r.performedAt)}`,
+      '',
+      'Silakan login atau refresh halaman LUX Photobooth (https://lux-photo.web.id) jika status Pro belum otomatis terbarui.',
+      '',
+      'Jika ada pertanyaan atau kendala seputar fitur Pro, silakan balas email ini ya Kak. Kami siap membantu!',
+      '',
+      'Terima kasih telah mempercayakan LUX Photobooth.',
+      '',
+      'Salam hangat,',
+      'Tim LUX Photobooth'
+    ].join('\r\n');
+
+    return { subject, body };
+  }
+
   function showProReceiptModal(receipt) {
     currentProReceipt = receipt;
     const summary = makeProReceiptSummary(receipt);
@@ -696,8 +738,9 @@
     document.getElementById('proReceiptAfter').textContent = `Pro, sisa ${receipt.newDaysLeft} hari`;
     document.getElementById('proReceiptText').value = text;
 
-    const subject = encodeURIComponent(`Konfirmasi ${receipt.actionType === 'extend_pro' ? 'Perpanjangan' : 'Aktivasi'} Pro Lux Photobooth`);
-    const body = encodeURIComponent(text);
+    const emailDraft = buildProEmailContent(receipt);
+    const subject = encodeURIComponent(emailDraft.subject);
+    const body = encodeURIComponent(emailDraft.body);
     const emailTo = encodeURIComponent(receipt.email || '');
     const emailLink = document.getElementById('proReceiptEmailLink');
     emailLink.href = `mailto:${emailTo}?subject=${subject}&body=${body}`;

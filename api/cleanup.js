@@ -316,8 +316,8 @@ export function evaluateUserReminder(user, context) {
 
   const daysSinceSignup = Math.floor((nowMs - createdMs) / DAY_MS);
 
-  // H+3 setelah daftar (jendela s/d H+7 sebagai catch-up jika cron sempat terlewat; tetap aman anti-dobel via dedupeKey)
-  if (daysSinceSignup >= 3 && daysSinceSignup <= 7) {
+  // H+3 setelah daftar
+  if (daysSinceSignup >= 3 && daysSinceSignup <= 4) {
     const reminderType = 'never_pro_h3';
     const cycleKey = 'never_pro:h3';
     const dedupeKey = `${user.id}|${reminderType}|${cycleKey}`;

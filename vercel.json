@@ -184,6 +184,18 @@
   ],
   "rewrites": [
     {
+      "source": "/api/admin-create-user",
+      "destination": "/api/admin-actions?action=create-user"
+    },
+    {
+      "source": "/api/admin-update-permissions",
+      "destination": "/api/admin-actions?action=update-permissions"
+    },
+    {
+      "source": "/api/admin-send-pro-email",
+      "destination": "/api/admin-actions?action=send-pro-email"
+    },
+    {
       "source": "/about",
       "destination": "/about.html"
     },

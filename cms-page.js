@@ -69,7 +69,7 @@
     btn.disabled = true;
     btn.textContent = 'Membuat...';
     try {
-      const response = await fetch('/api/admin-create-user', {
+      const response = await fetch('/api/admin-actions?action=create-user', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${session.access_token}`,
@@ -338,7 +338,7 @@
     try {
       const session = Auth.getSession();
       if (!session?.access_token) throw new Error('Session admin habis. Login ulang.');
-      const response = await fetch('/api/admin-update-permissions', {
+      const response = await fetch('/api/admin-actions?action=update-permissions', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${session.access_token}`,
@@ -752,7 +752,7 @@
     setProEmailStatus('sending', `Mengirim email konfirmasi otomatis ke ${receipt.email}...`);
 
     try {
-      const res = await fetch('/api/admin-send-pro-email', {
+      const res = await fetch('/api/admin-actions?action=send-pro-email', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${session.access_token}`,

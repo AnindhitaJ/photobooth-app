@@ -15,10 +15,10 @@
  *
  * Optional environment variables:
  * - MIDTRANS_IS_PRODUCTION ("true" for production, default "false" = Sandbox)
- * - PRO_PRICE_7D   (default 35000)
- * - PRO_PRICE_30D  (default 99000)
- * - PRO_PRICE_90D  (default 249000)
- * - PRO_PRICE_365D (default 799000)
+ * - PRO_PRICE_7D   (default 7000)
+ * - PRO_PRICE_30D  (default 19000)
+ * - PRO_PRICE_90D  (default 57000)
+ * - PRO_PRICE_365D (default 228000)
  * - APP_URL        (default https://lux-photo.web.id)
  * - RESEND_API_KEY, EMAIL_FROM, EMAIL_REPLY_TO (optional auto email after paid)
  */
@@ -68,7 +68,7 @@ function getPlans() {
       badge: 'Event',
       duration_days: 7,
       duration_label: '7 hari (1 minggu)',
-      price: positiveInt(process.env.PRO_PRICE_7D, 35000),
+      price: positiveInt(process.env.PRO_PRICE_7D, 7000),
       description: 'Cocok untuk 1x event / weekend'
     },
     {
@@ -77,26 +77,26 @@ function getPlans() {
       badge: 'Populer',
       duration_days: 30,
       duration_label: '30 hari (1 bulan)',
-      price: positiveInt(process.env.PRO_PRICE_30D, 99000),
+      price: positiveInt(process.env.PRO_PRICE_30D, 19000),
       description: 'Akses penuh semua fitur Pro 30 hari'
     },
     {
       id: 'pro_90d',
       name: 'Pro 3 Bulan',
-      badge: 'Hemat',
+      badge: '3 Bulan',
       duration_days: 90,
       duration_label: '90 hari (3 bulan)',
-      price: positiveInt(process.env.PRO_PRICE_90D, 249000),
-      description: 'Lebih hemat untuk operasional rutin'
+      price: positiveInt(process.env.PRO_PRICE_90D, 57000),
+      description: 'Untuk operasional 3 bulan penuh'
     },
     {
       id: 'pro_365d',
       name: 'Pro 1 Tahun',
-      badge: 'Best Value',
+      badge: '12 Bulan',
       duration_days: 365,
       duration_label: '365 hari (1 tahun)',
-      price: positiveInt(process.env.PRO_PRICE_365D, 799000),
-      description: 'Langganan tahunan paling hemat'
+      price: positiveInt(process.env.PRO_PRICE_365D, 228000),
+      description: 'Langganan 1 tahun penuh tanpa ribet'
     }
   ];
 }

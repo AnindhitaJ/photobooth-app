@@ -37,7 +37,7 @@
     var s = document.createElement('style');
     s.id = 'lux-sub-modal-styles';
     s.textContent =
-      '.lux-sub-overlay{display:none;position:fixed;inset:0;z-index:2147483100;background:rgba(29,53,87,0.50);' +
+      '.lux-sub-overlay{display:none;position:fixed;inset:0;z-index:9990;background:rgba(29,53,87,0.50);' +
         'backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px;}' +
       '.lux-sub-overlay.open{display:flex;}' +
       '.lux-sub-box{width:100%;max-width:468px;max-height:calc(100dvh - 32px);overflow-y:auto;background:#fff;' +

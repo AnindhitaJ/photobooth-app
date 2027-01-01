@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lux-photobooth-v1.73-pro-email-copy';
+const CACHE_NAME = 'lux-photobooth-v1.74-midtrans-snap';
 const NAVIGATION_TIMEOUT_MS = 8000;
 
 const CORE_ASSETS = [
